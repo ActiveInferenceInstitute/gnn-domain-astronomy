@@ -1,0 +1,156 @@
+{
+  "primary": {
+    "phases": {
+      "mechanism": {
+        "break_even": null,
+        "deletion": {
+          "count": 7,
+          "excess": "9/9007199254740992",
+          "removed": "31525197391593473/4503599627370496",
+          "status": "erasable",
+          "survives": 6,
+          "threshold": "9007199254740991/9007199254740992",
+          "total": "108086391056891911/18014398509481984",
+          "witness_sha256": "ceaadef6322db4d7909867fadf55c63011b2d7985b7c1fb4a483557dc5f02685"
+        },
+        "gain": "-108086391056891911/9223372036854775808",
+        "recovery": "54024383670751587/4611686018427387904",
+        "recovery_deletion": {
+          "count": 17,
+          "excess": "10321984526204883/4503599627370496",
+          "removed": "13851252611036429/2251799813685248",
+          "status": "erasable",
+          "survives": 16,
+          "threshold": "1022383570345175/4503599627370496",
+          "total": "54024383670751587/9007199254740992",
+          "witness_sha256": "db11c610e66a86a934a83134cc70d97e8462d55ef68cfcec1857c7a809559405"
+        },
+        "regime": "baseline",
+        "theorem": "StudyMargins.astronomy_primary_mechanism"
+      },
+      "restored": {
+        "break_even": null,
+        "deletion": {
+          "count": 0,
+          "status": "tied"
+        },
+        "gain": "0",
+        "recovery": "0",
+        "recovery_deletion": {
+          "count": 0,
+          "status": "tied"
+        },
+        "regime": "tie",
+        "theorem": "StudyMargins.astronomy_primary_restored"
+      },
+      "stress": {
+        "break_even": null,
+        "deletion": {
+          "count": 0,
+          "status": "tied"
+        },
+        "gain": "0",
+        "recovery": "0",
+        "recovery_deletion": {
+          "count": 0,
+          "status": "tied"
+        },
+        "regime": "tie",
+        "theorem": "StudyMargins.astronomy_primary_stress"
+      }
+    },
+    "question": "When do contingent and rolling schedules diverge under exposure caps and release deadlines?",
+    "recovery": "Mean absolute posterior error at the two classification deadlines.",
+    "study": "06.primary",
+    "unit": "classification, abstention and exposure loss per queue"
+  },
+  "second": {
+    "phases": {
+      "mechanism": {
+        "break_even": null,
+        "deletion": {
+          "count": 301,
+          "excess": "12116228692341854746591/9444732965739290427392",
+          "removed": "30867581774531127243487/9444732965739290427392",
+          "status": "erasable",
+          "survives": 300,
+          "threshold": "243347086303328391/36893488147419103232",
+          "total": "123371669110750327787633/37778931862957161709568",
+          "witness_sha256": "68b42e1674630efd5eed81db43f644649f61eb68d535273860274e1afe8928bc"
+        },
+        "gain": "123371669110750327787633/19342813113834066795298816",
+        "recovery": "-1988033150867582016993/37778931862957161709568",
+        "recovery_deletion": {
+          "count": 382,
+          "excess": "961150188007776867041/73786976294838206464",
+          "removed": "1988553411980185575137/73786976294838206464",
+          "status": "erasable",
+          "survives": 381,
+          "threshold": "5253002413144269/144115188075855872",
+          "total": "1988033150867582016993/73786976294838206464",
+          "witness_sha256": "ce398de5e97f3aa5760ef1842944ae1a3043aa0bfacd5cd0b2e6ecbbaae1d502"
+        },
+        "regime": "proposal",
+        "theorem": "StudyMargins.astronomy_second_mechanism"
+      },
+      "restored": {
+        "break_even": null,
+        "deletion": {
+          "count": 383,
+          "excess": "218727228076988417572482861/77371252455336267181195264",
+          "removed": "486705482714397058689281837/77371252455336267181195264",
+          "status": "erasable",
+          "survives": 382,
+          "threshold": "20852152317482921/2305843009213693952",
+          "total": "486074055563831081381736237/77371252455336267181195264",
+          "witness_sha256": "65f6ce63f5d4bc3d79e87123e7ad20bca24b6bbc60e64d60152563ea84ba1cf8"
+        },
+        "gain": "486074055563831081381736237/39614081257132168796771975168",
+        "recovery": "-359743201930567886101/4722366482869645213696",
+        "recovery_deletion": {
+          "count": 427,
+          "excess": "203683739761623251541/9223372036854775808",
+          "removed": "359968327257893709269/9223372036854775808",
+          "status": "erasable",
+          "survives": 426,
+          "threshold": "2859422341486213/72057594037927936",
+          "total": "359743201930567886101/9223372036854775808",
+          "witness_sha256": "ff34c9ecbf515e70cc0a0eb19c75e48875f4945816bc803e7ce1ccd6708e147c"
+        },
+        "regime": "proposal",
+        "theorem": "StudyMargins.astronomy_second_restored"
+      },
+      "stress": {
+        "break_even": null,
+        "deletion": {
+          "count": 130,
+          "excess": "73871571861587913183207/75557863725914323419136",
+          "removed": "249072727303811372752487/75557863725914323419136",
+          "status": "erasable",
+          "survives": 129,
+          "threshold": "21057831182959550429/1180591620717411303424",
+          "total": "248066744623567283403637/75557863725914323419136",
+          "witness_sha256": "a8a65fe7fa0c48fd4a619c133249dd48f5bf1dcc2646cee74237b4b24e516951"
+        },
+        "gain": "248066744623567283403637/38685626227668133590597632",
+        "recovery": "-200094518185891297097/4722366482869645213696",
+        "recovery_deletion": {
+          "count": 184,
+          "excess": "110071216819137055657/9223372036854775808",
+          "removed": "200277276655822663593/9223372036854775808",
+          "status": "erasable",
+          "survives": 183,
+          "threshold": "3830080665620143/72057594037927936",
+          "total": "200094518185891297097/9223372036854775808",
+          "witness_sha256": "b35e14b040ddb1c84996aac0ffe542017c563cb64f6006a4c311c4b8e2b5c65c"
+        },
+        "regime": "proposal",
+        "theorem": "StudyMargins.astronomy_second_stress"
+      }
+    },
+    "question": "Can calibrated follow-up propensities recover the rapid-transient population fraction?",
+    "recovery": "Absolute error against the realized full-field rapid-transient fraction.",
+    "study": "06.second",
+    "unit": "squared prevalence error per survey field"
+  }
+}

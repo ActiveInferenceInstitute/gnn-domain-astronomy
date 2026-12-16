@@ -1,0 +1,221 @@
+{
+  "arms": [
+    "rolling",
+    "contingent"
+  ],
+  "cells": [
+    {
+      "arms_differ": 0,
+      "between_contexts": null,
+      "context": 2,
+      "decisive": 0,
+      "finite_support": {
+        "contingent": 0.4575062090364969,
+        "distinct": 0.0,
+        "gain": 0.0,
+        "law": "weather_and_photometry",
+        "loss": 0.0,
+        "paths": 16384,
+        "rolling": 0.4575062090364969,
+        "win": 0.0
+      },
+      "gain": [
+        0.0,
+        0.0
+      ],
+      "rows_sha256": "c44df43d6f09a088e2657e42d2e063c266f2fade2c9d55496ca76e284ba01da6",
+      "value": 2,
+      "within_context": {
+        "changed": {
+          "gain": 0,
+          "observation": 0,
+          "output": 0,
+          "output_without_score": 0,
+          "score": 0,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "arms_differ": 0,
+      "between_contexts": null,
+      "context": 2,
+      "decisive": 0,
+      "finite_support": {
+        "contingent": 0.4561832658502064,
+        "distinct": 0.0,
+        "gain": 0.0,
+        "law": "weather_and_photometry",
+        "loss": 0.0,
+        "paths": 16384,
+        "rolling": 0.4561832658502064,
+        "win": 0.0
+      },
+      "gain": [
+        0.0,
+        0.0
+      ],
+      "rows_sha256": "f2786cc26c616e0a3f5ac02814583db642b22a6dd561fff60aefc153d652a575",
+      "value": 1,
+      "within_context": {
+        "changed": {
+          "gain": 0,
+          "observation": 366,
+          "output": 12,
+          "output_without_score": 0,
+          "score": 12,
+          "score_without_gain": 12,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "arms_differ": 0,
+      "between_contexts": {
+        "changed": {
+          "gain": 0,
+          "observation": 0,
+          "output": 339,
+          "output_without_score": 14,
+          "score": 325,
+          "score_without_gain": 325,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          0.0,
+          0.0
+        ]
+      },
+      "context": 1,
+      "decisive": 0,
+      "finite_support": {
+        "contingent": 0.477741628,
+        "distinct": 0.0,
+        "gain": 0.0,
+        "law": "weather_and_photometry",
+        "loss": 0.0,
+        "paths": 16384,
+        "rolling": 0.477741628,
+        "win": 0.0
+      },
+      "gain": [
+        0.0,
+        0.0
+      ],
+      "rows_sha256": "64d83985d11ecb699a74bcfc936cdd146ea1b8417b8a545d2e4a96dbabc26eee",
+      "value": 2,
+      "within_context": {
+        "changed": {
+          "gain": 0,
+          "observation": 0,
+          "output": 0,
+          "output_without_score": 0,
+          "score": 0,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "arms_differ": 0,
+      "between_contexts": {
+        "changed": {
+          "gain": 0,
+          "observation": 0,
+          "output": 351,
+          "output_without_score": 14,
+          "score": 337,
+          "score_without_gain": 337,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          0.0,
+          0.0
+        ]
+      },
+      "context": 1,
+      "decisive": 0,
+      "finite_support": {
+        "contingent": 0.477741628,
+        "distinct": 0.0,
+        "gain": 0.0,
+        "law": "weather_and_photometry",
+        "loss": 0.0,
+        "paths": 16384,
+        "rolling": 0.477741628,
+        "win": 0.0
+      },
+      "gain": [
+        0.0,
+        0.0
+      ],
+      "rows_sha256": "22783ed09c042c9b8755a68d38cb5099e086b0b6edace5d15e20efcc876ce6a3",
+      "value": 1,
+      "within_context": {
+        "changed": {
+          "gain": 0,
+          "observation": 366,
+          "output": 0,
+          "output_without_score": 0,
+          "score": 0,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "contexts": [
+    2,
+    1
+  ],
+  "direction": "min",
+  "exploratory": true,
+  "factor": "release_delay",
+  "interaction": [
+    0.0,
+    0.0
+  ],
+  "labels": "5cd0aae28e4e23dc8b7499f21e6ff543503077d3f7c4cc0d0e172fea473c5783",
+  "levels": [
+    2,
+    1
+  ],
+  "n": 512,
+  "nuisance": "capacity",
+  "protocol": "dc738a48603db44b39707055c02e10e872eac3b4101dc6d953bdd65b4df268c4",
+  "question": "Does allowing just one exposure reveal a scheduling difference?",
+  "registration": "bc7709a9b252a0ebb955f55c6bd5281f529f4c76",
+  "schema": "gnn-exploratory-sensitivity/v1",
+  "smoke": false,
+  "study": "06.primary",
+  "unit": "classification, abstention and exposure loss per queue"
+}

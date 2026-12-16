@@ -2,7 +2,7 @@ paper:
   title: Transient follow-up and population inference under selective observation
   cover:
     image: docs/manuscript/figures/cover.png
-    alt: Three candidate sources across six observing windows
+    alt: Paired mean gains with standard errors for Queue loss avoided and Prevalence error avoided under two alternative settings.
   frontmatter:
   - 00a_plate.md
   - 00b_plate.md
@@ -14,8 +14,8 @@ authors:
   email: daniel@activeinference.institute
   orcid: 0000-0001-6232-9096
 publication:
-  release_status: unreleased
-  doi_status: 10.5281/zenodo.25247908 (reserved)
+  release_status: published
+  doi: 10.5281/zenodo.25247908
 metadata:
   language: en
 manuscript_dir: docs/manuscript

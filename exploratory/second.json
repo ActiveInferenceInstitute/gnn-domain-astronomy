@@ -1,0 +1,406 @@
+{
+  "arms": [
+    "spectroscopic_fraction",
+    "weighted_fraction"
+  ],
+  "cells": [
+    {
+      "arms_differ": 508,
+      "between_contexts": null,
+      "context": 0.5,
+      "decisive": 508,
+      "gain": [
+        0.006412375055367433,
+        0.000917174308482092
+      ],
+      "rows_sha256": "343015c0077345f218f807b5bffedf4b9f2bb7d920a4f0290dca373429346216",
+      "value": 0.07,
+      "within_context": {
+        "changed": {
+          "gain": 0,
+          "observation": 0,
+          "output": 0,
+          "output_without_score": 0,
+          "score": 0,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "arms_differ": 511,
+      "between_contexts": null,
+      "context": 0.5,
+      "decisive": 511,
+      "gain": [
+        0.01267671360255574,
+        0.0005914736489119593
+      ],
+      "rows_sha256": "47235394a60fa7f6d1b485c9b5adfbb99efc74a1743b7310ee26498b7a87279a",
+      "value": 0.1375,
+      "within_context": {
+        "changed": {
+          "gain": 511,
+          "observation": 502,
+          "output": 511,
+          "output_without_score": 0,
+          "score": 511,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 51,
+          "world": 502
+        },
+        "delta": [
+          0.006264338547188308,
+          0.0006971331427443894
+        ]
+      }
+    },
+    {
+      "arms_differ": 511,
+      "between_contexts": null,
+      "context": 0.5,
+      "decisive": 511,
+      "gain": [
+        0.013035001590668576,
+        0.0004980519613167972
+      ],
+      "rows_sha256": "4c52a5b7f5e3b91fc608a1b4419209ff8c021ed29a7d7083cda26de90d6a5ecb",
+      "value": 0.205,
+      "within_context": {
+        "changed": {
+          "gain": 511,
+          "observation": 512,
+          "output": 511,
+          "output_without_score": 0,
+          "score": 511,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 73,
+          "world": 512
+        },
+        "delta": [
+          0.0066226265353011415,
+          0.0008061079285995461
+        ]
+      }
+    },
+    {
+      "arms_differ": 511,
+      "between_contexts": null,
+      "context": 0.5,
+      "decisive": 511,
+      "gain": [
+        0.01289117554585708,
+        0.00042159887796629594
+      ],
+      "rows_sha256": "523ed14437b89ef6b13a7c8acc3bdb12d93bbeafa211879051edb3bb720b6cb7",
+      "value": 0.2725,
+      "within_context": {
+        "changed": {
+          "gain": 511,
+          "observation": 512,
+          "output": 511,
+          "output_without_score": 0,
+          "score": 511,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 80,
+          "world": 512
+        },
+        "delta": [
+          0.006478800490489647,
+          0.0008274669466657939
+        ]
+      }
+    },
+    {
+      "arms_differ": 512,
+      "between_contexts": null,
+      "context": 0.5,
+      "decisive": 512,
+      "gain": [
+        0.01227023422324903,
+        0.00040280420596922615
+      ],
+      "rows_sha256": "0f527ac44f76c0e6bcbdbc5fc0830a8e53a374e5b8d8468fb4e3e9e6211999d5",
+      "value": 0.34,
+      "within_context": {
+        "changed": {
+          "gain": 512,
+          "observation": 512,
+          "output": 512,
+          "output_without_score": 0,
+          "score": 512,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 84,
+          "world": 512
+        },
+        "delta": [
+          0.005857859167881597,
+          0.0008401783691413742
+        ]
+      }
+    },
+    {
+      "arms_differ": 512,
+      "between_contexts": {
+        "changed": {
+          "gain": 512,
+          "observation": 435,
+          "output": 512,
+          "output_without_score": 0,
+          "score": 512,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 114,
+          "world": 435
+        },
+        "delta": [
+          -0.0022229685892280007,
+          0.0005966179309777561
+        ]
+      },
+      "context": 0.7,
+      "decisive": 511,
+      "gain": [
+        0.004189406466139433,
+        0.0007268981993323965
+      ],
+      "rows_sha256": "e62945e4da663551034fbaaf174629d14f7a63ec8487ba9cb48e01b199b7380f",
+      "value": 0.07,
+      "within_context": {
+        "changed": {
+          "gain": 0,
+          "observation": 0,
+          "output": 0,
+          "output_without_score": 0,
+          "score": 0,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 0,
+          "world": 0
+        },
+        "delta": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "arms_differ": 512,
+      "between_contexts": {
+        "changed": {
+          "gain": 512,
+          "observation": 463,
+          "output": 512,
+          "output_without_score": 0,
+          "score": 512,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 48,
+          "world": 463
+        },
+        "delta": [
+          -0.0045646394677482036,
+          0.000371780714495723
+        ]
+      },
+      "context": 0.7,
+      "decisive": 512,
+      "gain": [
+        0.008112074134807539,
+        0.0004627987090862875
+      ],
+      "rows_sha256": "4661b4cc9a6ef26cb0c4434da2737088a8efa984f9dbe87edf2a7efa1dee1bb3",
+      "value": 0.1375,
+      "within_context": {
+        "changed": {
+          "gain": 512,
+          "observation": 502,
+          "output": 512,
+          "output_without_score": 0,
+          "score": 512,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 131,
+          "world": 502
+        },
+        "delta": [
+          0.003922667668668105,
+          0.0005594300634658324
+        ]
+      }
+    },
+    {
+      "arms_differ": 512,
+      "between_contexts": {
+        "changed": {
+          "gain": 512,
+          "observation": 476,
+          "output": 512,
+          "output_without_score": 0,
+          "score": 512,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 44,
+          "world": 476
+        },
+        "delta": [
+          -0.005147486657474966,
+          0.000307573580432642
+        ]
+      },
+      "context": 0.7,
+      "decisive": 512,
+      "gain": [
+        0.00788751493319361,
+        0.00039719077075163717
+      ],
+      "rows_sha256": "04162526e4492a900580fff4aa8912790b805056c8527f8adae06ef3d6684c0b",
+      "value": 0.205,
+      "within_context": {
+        "changed": {
+          "gain": 512,
+          "observation": 512,
+          "output": 512,
+          "output_without_score": 0,
+          "score": 512,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 151,
+          "world": 512
+        },
+        "delta": [
+          0.003698108467054176,
+          0.0006401552208004679
+        ]
+      }
+    },
+    {
+      "arms_differ": 512,
+      "between_contexts": {
+        "changed": {
+          "gain": 512,
+          "observation": 480,
+          "output": 512,
+          "output_without_score": 0,
+          "score": 512,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 36,
+          "world": 480
+        },
+        "delta": [
+          -0.005650250162153792,
+          0.00024398483244271148
+        ]
+      },
+      "context": 0.7,
+      "decisive": 512,
+      "gain": [
+        0.007240925383703288,
+        0.00033831440067575607
+      ],
+      "rows_sha256": "f3228ab753cda4fc085b14acb14d0ab5c1c9fd3f865f027ad6a4793c5b00f79b",
+      "value": 0.2725,
+      "within_context": {
+        "changed": {
+          "gain": 512,
+          "observation": 512,
+          "output": 512,
+          "output_without_score": 0,
+          "score": 512,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 163,
+          "world": 512
+        },
+        "delta": [
+          0.0030515189175638557,
+          0.0006534222663077154
+        ]
+      }
+    },
+    {
+      "arms_differ": 512,
+      "between_contexts": {
+        "changed": {
+          "gain": 512,
+          "observation": 495,
+          "output": 512,
+          "output_without_score": 0,
+          "score": 512,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 46,
+          "world": 495
+        },
+        "delta": [
+          -0.005892068421579036,
+          0.00022433530937206894
+        ]
+      },
+      "context": 0.7,
+      "decisive": 512,
+      "gain": [
+        0.006378165801669993,
+        0.0003161890326537642
+      ],
+      "rows_sha256": "a68bf4bcc997f671d9cdfa887eae8655e56f5704dc373bb5c146207891ea499d",
+      "value": 0.34,
+      "within_context": {
+        "changed": {
+          "gain": 512,
+          "observation": 512,
+          "output": 512,
+          "output_without_score": 0,
+          "score": 512,
+          "score_without_gain": 0,
+          "score_without_output": 0,
+          "strict_rank_flip": 157,
+          "world": 512
+        },
+        "delta": [
+          0.002188759335530561,
+          0.0006571882017683548
+        ]
+      }
+    }
+  ],
+  "contexts": [
+    0.5,
+    0.7
+  ],
+  "direction": "min",
+  "exploratory": true,
+  "factor": "faint_follow",
+  "interaction": [
+    -0.0036690998323510356,
+    0.0005852308893532706
+  ],
+  "labels": "08313d486dda32799b153deacdf2cb28c62ce1188275ab197c6f95a3a2699c88",
+  "levels": [
+    0.07,
+    0.1375,
+    0.205,
+    0.2725,
+    0.34
+  ],
+  "n": 512,
+  "nuisance": "rapid_efficiency",
+  "protocol": "fe09f4c693893fd593a4b3313474df4aa1510637f799d1e8457ebe9100772103",
+  "question": "Can broader faint follow-up compensate for class-dependent detection?",
+  "registration": "bc7709a9b252a0ebb955f55c6bd5281f529f4c76",
+  "schema": "gnn-exploratory-sensitivity/v1",
+  "smoke": false,
+  "study": "06.second",
+  "unit": "squared prevalence error per survey field"
+}
