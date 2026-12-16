@@ -1,27 +1,23 @@
 cff-version: 1.2.0
-message: Cite the software commit used for the calculation. The working manuscript
-  is a separate draft.
-title: gnn-domain-astronomy — Transient follow-up and population inference under selective
-  observation
+message: Cite the DOI below for the preprint. Cite the exact software version for computational reuse.
+title: gnn-domain-astronomy — Transient follow-up and population inference under selective observation
 type: software
 authors:
 - name: Active Inference Institute
 license: Apache-2.0
-version: 2026.12.16.dev10
-abstract: Two related questions motivate the simulations. When do contingent and rolling
-  schedules diverge under exposure caps and release deadlines? Can calibrated follow-up
-  propensities recover the rapid-transient population fraction? We evaluate two-source
-  follow-up under uncertain class, phase, amplitude and color, persistent telescope
-  weather, and fixed classification deadlines. Exposures return censored or detected
-  photometry, or a recorded outage, on the next decision clock. A finite search compares
-  committed schedules, myopic acquisition, rolling replanning and fully contingent
-  scheduling under a two-exposure ceiling. In 128 held-out worlds the rolling and
-  contingent policies choose identical schedules and attain mean loss 0.4394 per source
-  pair, compared with 0.4453 for the committed plan and 0.4916 for the myopic policy.
-  Deadline abstention and exposure cost are included. A shared-weather calculation
-  identifies when an outage can still leave a positive retry opportunity. The result
-  depends on the cadence and synthetic sensor model. In the second experiment, the
-  proposed rule changes the mean stress score by -0.006 squared prevalence error per
-  survey field relative to the comparator (paired standard error 0.001938).
-
-repository-code: "https://github.com/ActiveInferenceInstitute/gnn-domain-astronomy"
+version: 2026.12.16
+abstract: A spectrum can resolve the class of one transient and still leave the survey with a biased estimate of class prevalence. We compared contingent and rolling exposure schedules, then examined inference under selective spectroscopy. The preregistered replication used 512 fresh synthetic pairs per study. Under tight deadlines the scheduling policies tied on every queue, even after earlier release of observations. In the survey model, correcting for selective follow-up reduced squared prevalence error by 0.006412 under stress (paired standard error 0.0009172). Increasing coverage of faint events increased the estimated advantage of the correction. The scheduling result concerns decisions that remained available within a finite queue. The survey result depends on the probability of obtaining a class label across the target population.
+repository-code: https://github.com/ActiveInferenceInstitute/gnn-domain-astronomy
+date-released: '2026-12-16'
+preferred-citation:
+  type: unpublished
+  title: Transient follow-up and population inference under selective observation
+  authors:
+  - family-names: Friedman
+    given-names: Daniel Ari
+    affiliation: Active Inference Institute
+    orcid: https://orcid.org/0000-0001-6232-9096
+  doi: 10.5281/zenodo.25247908
+  year: 2026
+  version: 2026.12.16
+  url: https://doi.org/10.5281/zenodo.25247908
