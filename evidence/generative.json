@@ -1,0 +1,169 @@
+{
+  "gnn_sha256": "a162c9f3e74c53e8f29118b7a29663eafc6dfc30540e836e9208d3d173822656",
+  "implementation_sha256": "1db41b9e840654ae1cab82ed06966742a0ec6ebd862cab9c371a968a79621d30",
+  "ledger": {
+    "evaluator.jsonl": "a53ad4d892957879b7f24f8300bd6582e3dee5703a2f9ff5a030d75e4c1940e3",
+    "trials.jsonl": "565541db2ccb55cfe537d2371c66233feb5f4e3fcf118029cf51f212877fd105"
+  },
+  "methods_sha256": "3ca5eb6e0f59171b6af1d0db55f63d819c1689c46868f277aa4855a4271eaa03",
+  "microcase": {
+    "clear_after_outage": 0.3,
+    "retry_value": 0.09
+  },
+  "phases": {
+    "development": {
+      "contrast": {
+        "adverse": 0,
+        "favorable": 0,
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "se": 0.0,
+        "ties": 64
+      },
+      "n": 64,
+      "recovery": {
+        "contingent": {
+          "max": 1.3823287319,
+          "mean": 0.37548265569,
+          "min": 0.002515178212,
+          "se": 0.04359980996
+        },
+        "fixed": {
+          "max": 1.3823287319,
+          "mean": 0.3844177798,
+          "min": 0.00087760399007,
+          "se": 0.045810671249
+        },
+        "myopic": {
+          "max": 1.6746556372,
+          "mean": 0.45026314947,
+          "min": 0.041136673382,
+          "se": 0.046573054065
+        },
+        "rolling": {
+          "max": 1.3823287319,
+          "mean": 0.37548265569,
+          "min": 0.002515178212,
+          "se": 0.04359980996
+        }
+      },
+      "scores": {
+        "contingent": {
+          "max": 1.37,
+          "mean": 0.374375,
+          "min": 0.05,
+          "se": 0.043961718443
+        },
+        "fixed": {
+          "max": 1.37,
+          "mean": 0.369375,
+          "min": 0.05,
+          "se": 0.046011490866
+        },
+        "myopic": {
+          "max": 2.05,
+          "mean": 0.4175,
+          "min": 0.05,
+          "se": 0.054349508256
+        },
+        "rolling": {
+          "max": 1.37,
+          "mean": 0.374375,
+          "min": 0.05,
+          "se": 0.043961718443
+        }
+      }
+    },
+    "heldout": {
+      "contrast": {
+        "adverse": 0,
+        "favorable": 0,
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "se": 0.0,
+        "ties": 128
+      },
+      "n": 128,
+      "recovery": {
+        "contingent": {
+          "max": 1.5031850694,
+          "mean": 0.44736764236,
+          "min": 0.002515178212,
+          "se": 0.033554540672
+        },
+        "fixed": {
+          "max": 3.1834118878,
+          "mean": 0.46780133525,
+          "min": 0.00087760399007,
+          "se": 0.044285104992
+        },
+        "myopic": {
+          "max": 2.3124586271,
+          "mean": 0.51999090231,
+          "min": 0.0010522712115,
+          "se": 0.035807155602
+        },
+        "rolling": {
+          "max": 1.5031850694,
+          "mean": 0.44736764236,
+          "min": 0.002515178212,
+          "se": 0.033554540672
+        }
+      },
+      "scores": {
+        "contingent": {
+          "max": 1.37,
+          "mean": 0.439375,
+          "min": 0.05,
+          "se": 0.033197347083
+        },
+        "fixed": {
+          "max": 2.05,
+          "mean": 0.4453125,
+          "min": 0.05,
+          "se": 0.035909502103
+        },
+        "myopic": {
+          "max": 2.05,
+          "mean": 0.4915625,
+          "min": 0.05,
+          "se": 0.04113163606
+        },
+        "rolling": {
+          "max": 1.37,
+          "mean": 0.439375,
+          "min": 0.05,
+          "se": 0.033197347083
+        }
+      }
+    }
+  },
+  "schema": "gnn-generative/2",
+  "spec": {
+    "baseline": "rolling",
+    "development": "calibrated_visibility",
+    "direction": "min",
+    "finding": "Paired cost of class decisions and abstentions under shared weather",
+    "heldout": "persistent_cloud",
+    "limitation": "Synthetic light curves and a single queue with two paid exposures model scheduling rather than a survey.",
+    "parameters": {
+      "abstain_loss": 0.32,
+      "clear_rate": 0.73,
+      "exposure_cap": 2,
+      "exposure_cost": 0.025,
+      "release_delay": 1,
+      "weather_persistence": 0.58
+    },
+    "proposal": "contingent",
+    "question": "Does planning for released outcomes improve classification before a source deadline?",
+    "roles": {
+      "exposure": "Action",
+      "record": "Observation",
+      "source": "HiddenState",
+      "weather": "HiddenState"
+    },
+    "unit": "decision loss per pair of sources"
+  }
+}

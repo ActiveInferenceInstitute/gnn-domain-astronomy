@@ -1,0 +1,833 @@
+{
+  "finding": "The full-pilot balanced log-loss difference is -0.086 nats per source, and omitting world 7 changes it to +0.066.",
+  "inputs": {
+    "matched_worlds": {
+      "0": {
+        "deadline": {
+          "fast": {
+            "correct": 1,
+            "count": 1,
+            "loss_sum": 0.009247100404299179
+          },
+          "slow": {
+            "correct": 2,
+            "count": 2,
+            "loss_sum": 0.0019110710397109549
+          }
+        },
+        "spent_minutes": 14,
+        "uncertainty": {
+          "fast": {
+            "correct": 1,
+            "count": 1,
+            "loss_sum": 0.001140405721812527
+          },
+          "slow": {
+            "correct": 2,
+            "count": 2,
+            "loss_sum": 0.32320501531165724
+          }
+        }
+      },
+      "1": {
+        "deadline": {
+          "fast": {
+            "correct": 0,
+            "count": 1,
+            "loss_sum": 0.9942522733438669
+          },
+          "slow": {
+            "correct": 2,
+            "count": 2,
+            "loss_sum": 0.04929032323205565
+          }
+        },
+        "spent_minutes": 14,
+        "uncertainty": {
+          "fast": {
+            "correct": 1,
+            "count": 1,
+            "loss_sum": 0.27643323242916173
+          },
+          "slow": {
+            "correct": 2,
+            "count": 2,
+            "loss_sum": 0.0010976361213274216
+          }
+        }
+      },
+      "2": {
+        "deadline": {
+          "fast": {
+            "correct": 2,
+            "count": 2,
+            "loss_sum": 0.08755415381151471
+          },
+          "slow": {
+            "correct": 1,
+            "count": 1,
+            "loss_sum": 0.4620354595965587
+          }
+        },
+        "spent_minutes": 14,
+        "uncertainty": {
+          "fast": {
+            "correct": 2,
+            "count": 2,
+            "loss_sum": 0.02283673856650078
+          },
+          "slow": {
+            "correct": 1,
+            "count": 1,
+            "loss_sum": 0.1410553869322173
+          }
+        }
+      },
+      "3": {
+        "deadline": {
+          "fast": {
+            "correct": 0,
+            "count": 0,
+            "loss_sum": 0.0
+          },
+          "slow": {
+            "correct": 3,
+            "count": 3,
+            "loss_sum": 0.6169129709194169
+          }
+        },
+        "spent_minutes": 14,
+        "uncertainty": {
+          "fast": {
+            "correct": 0,
+            "count": 0,
+            "loss_sum": 0.0
+          },
+          "slow": {
+            "correct": 3,
+            "count": 3,
+            "loss_sum": 0.1421530230535447
+          }
+        }
+      },
+      "4": {
+        "deadline": {
+          "fast": {
+            "correct": 0,
+            "count": 0,
+            "loss_sum": 0.0
+          },
+          "slow": {
+            "correct": 3,
+            "count": 3,
+            "loss_sum": 0.1225287622159111
+          }
+        },
+        "spent_minutes": 14,
+        "uncertainty": {
+          "fast": {
+            "correct": 0,
+            "count": 0,
+            "loss_sum": 0.0
+          },
+          "slow": {
+            "correct": 3,
+            "count": 3,
+            "loss_sum": 0.3232050164686715
+          }
+        }
+      },
+      "5": {
+        "deadline": {
+          "fast": {
+            "correct": 1,
+            "count": 1,
+            "loss_sum": 1.2697850724071867e-05
+          },
+          "slow": {
+            "correct": 2,
+            "count": 2,
+            "loss_sum": 0.12113516257374718
+          }
+        },
+        "spent_minutes": 14,
+        "uncertainty": {
+          "fast": {
+            "correct": 1,
+            "count": 1,
+            "loss_sum": 0.0005688873634939858
+          },
+          "slow": {
+            "correct": 2,
+            "count": 2,
+            "loss_sum": 9.576927982059117e-05
+          }
+        }
+      },
+      "6": {
+        "deadline": {
+          "fast": {
+            "correct": 1,
+            "count": 1,
+            "loss_sum": 0.009247100404299179
+          },
+          "slow": {
+            "correct": 2,
+            "count": 2,
+            "loss_sum": 0.0019110710397109549
+          }
+        },
+        "spent_minutes": 14,
+        "uncertainty": {
+          "fast": {
+            "correct": 1,
+            "count": 1,
+            "loss_sum": 0.001140405721812527
+          },
+          "slow": {
+            "correct": 2,
+            "count": 2,
+            "loss_sum": 0.4154922326339776
+          }
+        }
+      },
+      "7": {
+        "deadline": {
+          "fast": {
+            "correct": 1,
+            "count": 1,
+            "loss_sum": 0.020002713876803288
+          },
+          "slow": {
+            "correct": 2,
+            "count": 2,
+            "loss_sum": 0.04929032323205565
+          }
+        },
+        "spent_minutes": 14,
+        "uncertainty": {
+          "fast": {
+            "correct": 0,
+            "count": 1,
+            "loss_sum": 2.0283014555687564
+          },
+          "slow": {
+            "correct": 2,
+            "count": 2,
+            "loss_sum": 0.0010976361213274216
+          }
+        }
+      },
+      "8": {
+        "deadline": {
+          "fast": {
+            "correct": 0,
+            "count": 0,
+            "loss_sum": 0.0
+          },
+          "slow": {
+            "correct": 3,
+            "count": 3,
+            "loss_sum": 0.20257782268831123
+          }
+        },
+        "spent_minutes": 14,
+        "uncertainty": {
+          "fast": {
+            "correct": 0,
+            "count": 0,
+            "loss_sum": 0.0
+          },
+          "slow": {
+            "correct": 3,
+            "count": 3,
+            "loss_sum": 0.1421530230535447
+          }
+        }
+      },
+      "9": {
+        "deadline": {
+          "fast": {
+            "correct": 0,
+            "count": 0,
+            "loss_sum": 0.0
+          },
+          "slow": {
+            "correct": 3,
+            "count": 3,
+            "loss_sum": 0.20258563361982934
+          }
+        },
+        "spent_minutes": 14,
+        "uncertainty": {
+          "fast": {
+            "correct": 0,
+            "count": 0,
+            "loss_sum": 0.0
+          },
+          "slow": {
+            "correct": 3,
+            "count": 3,
+            "loss_sum": 0.323299268730707
+          }
+        }
+      }
+    }
+  },
+  "limitation": "Omitting a world measures influence within this synthetic pilot of ten worlds.",
+  "outputs": {
+    "all_worlds": {
+      "balanced_loss_difference": -0.08605945597356246,
+      "class_loss_differences": {
+        "fast": -0.1728721550971472,
+        "slow": 0.000753243150022273
+      },
+      "fast_recall_difference": 0.0,
+      "ordinary_loss_difference": -0.03975934977431729,
+      "policy_totals": {
+        "deadline": {
+          "by_class": {
+            "fast": {
+              "correct": 6,
+              "count": 7,
+              "loss_sum": 1.1203160396915073,
+              "mean_loss": 0.16004514852735818
+            },
+            "slow": {
+              "correct": 23,
+              "count": 23,
+              "loss_sum": 1.8301786001573077,
+              "mean_loss": 0.07957298261553512
+            }
+          },
+          "fast_recall": 0.8571428571428571,
+          "ordinary_loss": 0.09834982132829383
+        },
+        "uncertainty": {
+          "by_class": {
+            "fast": {
+              "correct": 6,
+              "count": 7,
+              "loss_sum": 2.330421125371538,
+              "mean_loss": 0.3329173036245054
+            },
+            "slow": {
+              "correct": 23,
+              "count": 23,
+              "loss_sum": 1.8128540077067956,
+              "mean_loss": 0.07881973946551285
+            }
+          },
+          "fast_recall": 0.8571428571428571,
+          "ordinary_loss": 0.13810917110261112
+        }
+      },
+      "world_count": 10
+    },
+    "balanced_loss_extremes": {
+      "maximum_seed": 7,
+      "minimum_seed": 1
+    },
+    "balanced_loss_reversals": [
+      7
+    ],
+    "omissions": {
+      "0": {
+        "balanced_loss_difference": -0.0934553022511036,
+        "class_loss_differences": {
+          "fast": -0.20303529672708617,
+          "slow": 0.016124692224878973
+        },
+        "fast_recall_difference": 0.0,
+        "ordinary_loss_difference": -0.0325775275422244,
+        "policy_totals": {
+          "deadline": {
+            "by_class": {
+              "fast": {
+                "correct": 5,
+                "count": 6,
+                "loss_sum": 1.1110689392872082,
+                "mean_loss": 0.18517815654786804
+              },
+              "slow": {
+                "correct": 21,
+                "count": 21,
+                "loss_sum": 1.8282675291175967,
+                "mean_loss": 0.08706035852940937
+              }
+            },
+            "fast_recall": 0.8333333333333334,
+            "ordinary_loss": 0.1088643136446224
+          },
+          "uncertainty": {
+            "by_class": {
+              "fast": {
+                "correct": 5,
+                "count": 6,
+                "loss_sum": 2.3292807196497254,
+                "mean_loss": 0.3882134532749542
+              },
+              "slow": {
+                "correct": 21,
+                "count": 21,
+                "loss_sum": 1.4896489923951384,
+                "mean_loss": 0.0709356663045304
+              }
+            },
+            "fast_recall": 0.8333333333333334,
+            "ordinary_loss": 0.1414418411868468
+          }
+        },
+        "world_count": 9
+      },
+      "1": {
+        "balanced_loss_difference": -0.16139529851766168,
+        "class_loss_differences": {
+          "fast": -0.32132068776578926,
+          "slow": -0.0014699092695341087
+        },
+        "fast_recall_difference": 0.16666666666666663,
+        "ordinary_loss_difference": -0.07254786004647969,
+        "policy_totals": {
+          "deadline": {
+            "by_class": {
+              "fast": {
+                "correct": 6,
+                "count": 6,
+                "loss_sum": 0.12606376634764044,
+                "mean_loss": 0.02101062772460674
+              },
+              "slow": {
+                "correct": 21,
+                "count": 21,
+                "loss_sum": 1.7808882769252519,
+                "mean_loss": 0.08480420366310723
+              }
+            },
+            "fast_recall": 1.0,
+            "ordinary_loss": 0.07062785345455157
+          },
+          "uncertainty": {
+            "by_class": {
+              "fast": {
+                "correct": 5,
+                "count": 6,
+                "loss_sum": 2.0539878929423763,
+                "mean_loss": 0.342331315490396
+              },
+              "slow": {
+                "correct": 21,
+                "count": 21,
+                "loss_sum": 1.811756371585468,
+                "mean_loss": 0.08627411293264134
+              }
+            },
+            "fast_recall": 0.8333333333333334,
+            "ordinary_loss": 0.14317571350103125
+          }
+        },
+        "world_count": 9
+      },
+      "2": {
+        "balanced_loss_difference": -0.13438351100645513,
+        "class_loss_differences": {
+          "fast": -0.25496450018500894,
+          "slow": -0.013802521827901336
+        },
+        "fast_recall_difference": 0.0,
+        "ordinary_loss_difference": -0.058462147449587915,
+        "policy_totals": {
+          "deadline": {
+            "by_class": {
+              "fast": {
+                "correct": 4,
+                "count": 5,
+                "loss_sum": 1.0327618858799925,
+                "mean_loss": 0.2065523771759985
+              },
+              "slow": {
+                "correct": 22,
+                "count": 22,
+                "loss_sum": 1.368143140560749,
+                "mean_loss": 0.062188324570943136
+              }
+            },
+            "fast_recall": 0.8,
+            "ordinary_loss": 0.08892240838669413
+          },
+          "uncertainty": {
+            "by_class": {
+              "fast": {
+                "correct": 4,
+                "count": 5,
+                "loss_sum": 2.307584386805037,
+                "mean_loss": 0.46151687736100744
+              },
+              "slow": {
+                "correct": 22,
+                "count": 22,
+                "loss_sum": 1.6717986207745783,
+                "mean_loss": 0.07599084639884447
+              }
+            },
+            "fast_recall": 0.8,
+            "ordinary_loss": 0.14738455583628204
+          }
+        },
+        "world_count": 9
+      },
+      "3": {
+        "balanced_loss_difference": -0.0978719614339576,
+        "class_loss_differences": {
+          "fast": -0.1728721550971472,
+          "slow": -0.022871767770768006
+        },
+        "fast_recall_difference": 0.0,
+        "ordinary_loss_difference": -0.06176075707760707,
+        "policy_totals": {
+          "deadline": {
+            "by_class": {
+              "fast": {
+                "correct": 6,
+                "count": 7,
+                "loss_sum": 1.1203160396915073,
+                "mean_loss": 0.16004514852735818
+              },
+              "slow": {
+                "correct": 20,
+                "count": 20,
+                "loss_sum": 1.2132656292378907,
+                "mean_loss": 0.060663281461894536
+              }
+            },
+            "fast_recall": 0.8571428571428571,
+            "ordinary_loss": 0.08642895070108882
+          },
+          "uncertainty": {
+            "by_class": {
+              "fast": {
+                "correct": 6,
+                "count": 7,
+                "loss_sum": 2.330421125371538,
+                "mean_loss": 0.3329173036245054
+              },
+              "slow": {
+                "correct": 20,
+                "count": 20,
+                "loss_sum": 1.6707009846532508,
+                "mean_loss": 0.08353504923266254
+              }
+            },
+            "fast_recall": 0.8571428571428571,
+            "ordinary_loss": 0.1481897077786959
+          }
+        },
+        "world_count": 9
+      },
+      "4": {
+        "balanced_loss_difference": -0.0809860563809918,
+        "class_loss_differences": {
+          "fast": -0.1728721550971472,
+          "slow": 0.010900042335163618
+        },
+        "fast_recall_difference": 0.0,
+        "ordinary_loss_difference": -0.03674460144358363,
+        "policy_totals": {
+          "deadline": {
+            "by_class": {
+              "fast": {
+                "correct": 6,
+                "count": 7,
+                "loss_sum": 1.1203160396915073,
+                "mean_loss": 0.16004514852735818
+              },
+              "slow": {
+                "correct": 20,
+                "count": 20,
+                "loss_sum": 1.7076498379413965,
+                "mean_loss": 0.08538249189706983
+              }
+            },
+            "fast_recall": 0.8571428571428571,
+            "ordinary_loss": 0.1047394769493668
+          },
+          "uncertainty": {
+            "by_class": {
+              "fast": {
+                "correct": 6,
+                "count": 7,
+                "loss_sum": 2.330421125371538,
+                "mean_loss": 0.3329173036245054
+              },
+              "slow": {
+                "correct": 20,
+                "count": 20,
+                "loss_sum": 1.489648991238124,
+                "mean_loss": 0.07448244956190621
+              }
+            },
+            "fast_recall": 0.8571428571428571,
+            "ordinary_loss": 0.14148407839295044
+          }
+        },
+        "world_count": 9
+      },
+      "5": {
+        "balanced_loss_difference": -0.10326514136735304,
+        "class_loss_differences": {
+          "fast": -0.20159148269454347,
+          "slow": -0.0049388000401626025
+        },
+        "fast_recall_difference": 0.0,
+        "ordinary_loss_difference": -0.04863939618558055,
+        "policy_totals": {
+          "deadline": {
+            "by_class": {
+              "fast": {
+                "correct": 5,
+                "count": 6,
+                "loss_sum": 1.1203033418407833,
+                "mean_loss": 0.18671722364013055
+              },
+              "slow": {
+                "correct": 21,
+                "count": 21,
+                "loss_sum": 1.7090434375835604,
+                "mean_loss": 0.0813830208373124
+              }
+            },
+            "fast_recall": 0.8333333333333334,
+            "ordinary_loss": 0.10479062146016088
+          },
+          "uncertainty": {
+            "by_class": {
+              "fast": {
+                "correct": 5,
+                "count": 6,
+                "loss_sum": 2.329852238008044,
+                "mean_loss": 0.388308706334674
+              },
+              "slow": {
+                "correct": 21,
+                "count": 21,
+                "loss_sum": 1.812758238426975,
+                "mean_loss": 0.086321820877475
+              }
+            },
+            "fast_recall": 0.8333333333333334,
+            "ordinary_loss": 0.15343001764574143
+          }
+        },
+        "world_count": 9
+      },
+      "6": {
+        "balanced_loss_difference": -0.09125798755295311,
+        "class_loss_differences": {
+          "fast": -0.20303529672708617,
+          "slow": 0.020519321621179934
+        },
+        "fast_recall_difference": 0.0,
+        "ordinary_loss_difference": -0.029159482456212527,
+        "policy_totals": {
+          "deadline": {
+            "by_class": {
+              "fast": {
+                "correct": 5,
+                "count": 6,
+                "loss_sum": 1.1110689392872082,
+                "mean_loss": 0.18517815654786804
+              },
+              "slow": {
+                "correct": 21,
+                "count": 21,
+                "loss_sum": 1.8282675291175967,
+                "mean_loss": 0.08706035852940937
+              }
+            },
+            "fast_recall": 0.8333333333333334,
+            "ordinary_loss": 0.1088643136446224
+          },
+          "uncertainty": {
+            "by_class": {
+              "fast": {
+                "correct": 5,
+                "count": 6,
+                "loss_sum": 2.3292807196497254,
+                "mean_loss": 0.3882134532749542
+              },
+              "slow": {
+                "correct": 21,
+                "count": 21,
+                "loss_sum": 1.397361775072818,
+                "mean_loss": 0.06654103690822943
+              }
+            },
+            "fast_recall": 0.8333333333333334,
+            "ordinary_loss": 0.13802379610083493
+          }
+        },
+        "world_count": 9
+      },
+      "7": {
+        "balanced_loss_difference": 0.06578118336622647,
+        "class_loss_differences": {
+          "fast": 0.13303227600198705,
+          "slow": -0.0014699092695341087
+        },
+        "fast_recall_difference": -0.16666666666666663,
+        "ordinary_loss_difference": 0.02841946523524838,
+        "policy_totals": {
+          "deadline": {
+            "by_class": {
+              "fast": {
+                "correct": 5,
+                "count": 6,
+                "loss_sum": 1.100313325814704,
+                "mean_loss": 0.18338555430245065
+              },
+              "slow": {
+                "correct": 21,
+                "count": 21,
+                "loss_sum": 1.7808882769252519,
+                "mean_loss": 0.08480420366310723
+              }
+            },
+            "fast_recall": 0.8333333333333334,
+            "ordinary_loss": 0.10671117047185022
+          },
+          "uncertainty": {
+            "by_class": {
+              "fast": {
+                "correct": 6,
+                "count": 6,
+                "loss_sum": 0.30211966980278154,
+                "mean_loss": 0.05035327830046359
+              },
+              "slow": {
+                "correct": 21,
+                "count": 21,
+                "loss_sum": 1.811756371585468,
+                "mean_loss": 0.08627411293264134
+              }
+            },
+            "fast_recall": 1.0,
+            "ordinary_loss": 0.07829170523660184
+          }
+        },
+        "world_count": 9
+      },
+      "8": {
+        "balanced_loss_difference": -0.08751358272817997,
+        "class_loss_differences": {
+          "fast": -0.1728721550971472,
+          "slow": -0.002155010359212714
+        },
+        "fast_recall_difference": 0.0,
+        "ordinary_loss_difference": -0.04641501084682538,
+        "policy_totals": {
+          "deadline": {
+            "by_class": {
+              "fast": {
+                "correct": 6,
+                "count": 7,
+                "loss_sum": 1.1203160396915073,
+                "mean_loss": 0.16004514852735818
+              },
+              "slow": {
+                "correct": 20,
+                "count": 20,
+                "loss_sum": 1.6276007774689965,
+                "mean_loss": 0.08138003887344983
+              }
+            },
+            "fast_recall": 0.8571428571428571,
+            "ordinary_loss": 0.10177469693187051
+          },
+          "uncertainty": {
+            "by_class": {
+              "fast": {
+                "correct": 6,
+                "count": 7,
+                "loss_sum": 2.330421125371538,
+                "mean_loss": 0.3329173036245054
+              },
+              "slow": {
+                "correct": 20,
+                "count": 20,
+                "loss_sum": 1.6707009846532508,
+                "mean_loss": 0.08353504923266254
+              }
+            },
+            "fast_recall": 0.8571428571428571,
+            "ordinary_loss": 0.1481897077786959
+          }
+        },
+        "world_count": 9
+      },
+      "9": {
+        "balanced_loss_difference": -0.08298512185953885,
+        "class_loss_differences": {
+          "fast": -0.1728721550971472,
+          "slow": 0.006901911378069489
+        },
+        "fast_recall_difference": 0.0,
+        "ordinary_loss_difference": -0.039706179930320024,
+        "policy_totals": {
+          "deadline": {
+            "by_class": {
+              "fast": {
+                "correct": 6,
+                "count": 7,
+                "loss_sum": 1.1203160396915073,
+                "mean_loss": 0.16004514852735818
+              },
+              "slow": {
+                "correct": 20,
+                "count": 20,
+                "loss_sum": 1.6275929665374782,
+                "mean_loss": 0.08137964832687392
+              }
+            },
+            "fast_recall": 0.8571428571428571,
+            "ordinary_loss": 0.10177440763811058
+          },
+          "uncertainty": {
+            "by_class": {
+              "fast": {
+                "correct": 6,
+                "count": 7,
+                "loss_sum": 2.330421125371538,
+                "mean_loss": 0.3329173036245054
+              },
+              "slow": {
+                "correct": 20,
+                "count": 20,
+                "loss_sum": 1.4895547389760886,
+                "mean_loss": 0.07447773694880443
+              }
+            },
+            "fast_recall": 0.8571428571428571,
+            "ordinary_loss": 0.1414805875684306
+          }
+        },
+        "world_count": 9
+      }
+    }
+  },
+  "panel": {
+    "caption": "The largest and smallest omission contrasts show that one world reverses the deadline advantage.",
+    "labels": [
+      "All worlds",
+      "Omit world 1",
+      "Omit world 7"
+    ],
+    "title": "World influence on balanced loss",
+    "unit": "Loss difference (nats/source)",
+    "values": [
+      -0.086,
+      -0.161,
+      0.066
+    ]
+  },
+  "question": "Is the same-spend classification advantage sensitive to individual worlds?"
+}

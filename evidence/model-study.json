@@ -1,0 +1,698 @@
+{
+  "budgets": [
+    {
+      "adaptive": {
+        "branches": [
+          {
+            "chance": 0.08,
+            "continuation": 0,
+            "next": null,
+            "outcome": "missing"
+          },
+          {
+            "chance": 0.2806347194655534,
+            "continuation": 0,
+            "next": null,
+            "outcome": "non_detection"
+          },
+          {
+            "chance": 0.05942399966458797,
+            "continuation": 0,
+            "next": null,
+            "outcome": "low"
+          },
+          {
+            "chance": 0.01457623541983545,
+            "continuation": 0,
+            "next": null,
+            "outcome": "medium"
+          },
+          {
+            "chance": 0.5653650454500232,
+            "continuation": 0,
+            "next": null,
+            "outcome": "high"
+          }
+        ],
+        "first": {
+          "band": "r",
+          "source": "flash",
+          "window": 1
+        },
+        "gain": 0.6046088799211611,
+        "immediate": 0.6046088799211611,
+        "minutes": 6.0
+      },
+      "adaptive_gain_over_deadline": 0.0,
+      "budget": 6,
+      "committed": {
+        "gain": 0.6046088799211611,
+        "minutes": 6,
+        "plan": [
+          {
+            "band": "r",
+            "source": "flash",
+            "window": 1
+          }
+        ]
+      },
+      "deadline": {
+        "branches": [
+          {
+            "chance": 0.08,
+            "continuation": 0,
+            "next": null,
+            "outcome": "missing"
+          },
+          {
+            "chance": 0.2806347194655534,
+            "continuation": 0,
+            "next": null,
+            "outcome": "non_detection"
+          },
+          {
+            "chance": 0.05942399966458797,
+            "continuation": 0,
+            "next": null,
+            "outcome": "low"
+          },
+          {
+            "chance": 0.01457623541983545,
+            "continuation": 0,
+            "next": null,
+            "outcome": "medium"
+          },
+          {
+            "chance": 0.5653650454500232,
+            "continuation": 0,
+            "next": null,
+            "outcome": "high"
+          }
+        ],
+        "first": {
+          "band": "r",
+          "source": "flash",
+          "window": 1
+        },
+        "gain": 0.6046088799211611,
+        "immediate": 0.6046088799211611,
+        "minutes": 6.0
+      }
+    },
+    {
+      "adaptive": {
+        "branches": [
+          {
+            "chance": 0.08,
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "missing"
+          },
+          {
+            "chance": 0.2806347194655534,
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "non_detection"
+          },
+          {
+            "chance": 0.05942399966458797,
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "low"
+          },
+          {
+            "chance": 0.01457623541983545,
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "medium"
+          },
+          {
+            "chance": 0.5653650454500232,
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "high"
+          }
+        ],
+        "first": {
+          "band": "r",
+          "source": "flash",
+          "window": 1
+        },
+        "gain": 0.980335078483627,
+        "immediate": 0.6046088799211611,
+        "minutes": 10.0
+      },
+      "adaptive_gain_over_deadline": 0.0,
+      "budget": 10,
+      "committed": {
+        "gain": 0.9803350784836269,
+        "minutes": 10,
+        "plan": [
+          {
+            "band": "r",
+            "source": "flash",
+            "window": 1
+          },
+          {
+            "band": "g",
+            "source": "ember",
+            "window": 2
+          }
+        ]
+      },
+      "deadline": {
+        "branches": [
+          {
+            "chance": 0.08,
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "missing"
+          },
+          {
+            "chance": 0.2806347194655534,
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "non_detection"
+          },
+          {
+            "chance": 0.05942399966458797,
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "low"
+          },
+          {
+            "chance": 0.01457623541983545,
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "medium"
+          },
+          {
+            "chance": 0.5653650454500232,
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "high"
+          }
+        ],
+        "first": {
+          "band": "r",
+          "source": "flash",
+          "window": 1
+        },
+        "gain": 0.980335078483627,
+        "immediate": 0.6046088799211611,
+        "minutes": 10.0
+      }
+    },
+    {
+      "adaptive": {
+        "branches": [
+          {
+            "chance": 0.15,
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "missing"
+          },
+          {
+            "chance": 0.19556961224779823,
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "non_detection"
+          },
+          {
+            "chance": 0.09420143502864106,
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "low"
+          },
+          {
+            "chance": 0.1421929910608672,
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "medium"
+          },
+          {
+            "chance": 0.41803596166269347,
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "high"
+          }
+        ],
+        "first": {
+          "band": "g",
+          "source": "flash",
+          "window": 1
+        },
+        "gain": 1.127142447626707,
+        "immediate": 0.47884627350198916,
+        "minutes": 12.0
+      },
+      "adaptive_gain_over_deadline": 0.0,
+      "budget": 12,
+      "committed": {
+        "gain": 1.127142447626707,
+        "minutes": 12,
+        "plan": [
+          {
+            "band": "g",
+            "source": "flash",
+            "window": 1
+          },
+          {
+            "band": "g",
+            "source": "anchor",
+            "window": 2
+          },
+          {
+            "band": "g",
+            "source": "ember",
+            "window": 3
+          }
+        ]
+      },
+      "deadline": {
+        "branches": [
+          {
+            "chance": 0.15,
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "missing"
+          },
+          {
+            "chance": 0.19556961224779823,
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "non_detection"
+          },
+          {
+            "chance": 0.09420143502864106,
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "low"
+          },
+          {
+            "chance": 0.1421929910608672,
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "medium"
+          },
+          {
+            "chance": 0.41803596166269347,
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "high"
+          }
+        ],
+        "first": {
+          "band": "g",
+          "source": "flash",
+          "window": 1
+        },
+        "gain": 1.127142447626707,
+        "immediate": 0.47884627350198916,
+        "minutes": 12.0
+      }
+    },
+    {
+      "adaptive": {
+        "branches": [
+          {
+            "chance": 0.15,
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "missing"
+          },
+          {
+            "chance": 0.19556961224779823,
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "non_detection"
+          },
+          {
+            "chance": 0.09420143502864106,
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "low"
+          },
+          {
+            "chance": 0.1421929910608672,
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "medium"
+          },
+          {
+            "chance": 0.41803596166269347,
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "high"
+          }
+        ],
+        "first": {
+          "band": "g",
+          "source": "flash",
+          "window": 1
+        },
+        "gain": 1.3146030019541535,
+        "immediate": 0.47884627350198916,
+        "minutes": 14.0
+      },
+      "adaptive_gain_over_deadline": 0.0,
+      "budget": 15,
+      "committed": {
+        "gain": 1.3146030019541535,
+        "minutes": 14,
+        "plan": [
+          {
+            "band": "g",
+            "source": "flash",
+            "window": 1
+          },
+          {
+            "band": "r",
+            "source": "anchor",
+            "window": 2
+          },
+          {
+            "band": "g",
+            "source": "ember",
+            "window": 3
+          }
+        ]
+      },
+      "deadline": {
+        "branches": [
+          {
+            "chance": 0.15,
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "missing"
+          },
+          {
+            "chance": 0.19556961224779823,
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "non_detection"
+          },
+          {
+            "chance": 0.09420143502864106,
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "low"
+          },
+          {
+            "chance": 0.1421929910608672,
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "medium"
+          },
+          {
+            "chance": 0.41803596166269347,
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "high"
+          }
+        ],
+        "first": {
+          "band": "g",
+          "source": "flash",
+          "window": 1
+        },
+        "gain": 1.3146030019541535,
+        "immediate": 0.47884627350198916,
+        "minutes": 14.0
+      }
+    }
+  ],
+  "extended_visibility": {
+    "adaptive": {
+      "branches": [
+        {
+          "chance": 0.15,
+          "continuation": 0.9960648917538667,
+          "next": {
+            "band": "g",
+            "source": "flash",
+            "window": 2
+          },
+          "outcome": "missing"
+        },
+        {
+          "chance": 0.19556961224779823,
+          "continuation": 0.8357567284521643,
+          "next": {
+            "band": "r",
+            "source": "anchor",
+            "window": 2
+          },
+          "outcome": "non_detection"
+        },
+        {
+          "chance": 0.09420143502864106,
+          "continuation": 0.8357567284521643,
+          "next": {
+            "band": "r",
+            "source": "anchor",
+            "window": 2
+          },
+          "outcome": "low"
+        },
+        {
+          "chance": 0.1421929910608672,
+          "continuation": 0.8357567284521643,
+          "next": {
+            "band": "r",
+            "source": "anchor",
+            "window": 2
+          },
+          "outcome": "medium"
+        },
+        {
+          "chance": 0.41803596166269347,
+          "continuation": 0.8357567284521643,
+          "next": {
+            "band": "r",
+            "source": "anchor",
+            "window": 2
+          },
+          "outcome": "high"
+        }
+      ],
+      "first": {
+        "band": "g",
+        "source": "flash",
+        "window": 1
+      },
+      "gain": 1.3386492264494088,
+      "immediate": 0.47884627350198916,
+      "minutes": 14.0
+    },
+    "adaptive_gain_over_deadline": 0.0024903238278948248,
+    "budget": 15,
+    "committed": {
+      "gain": 1.336158902621514,
+      "minutes": 14,
+      "plan": [
+        {
+          "band": "r",
+          "source": "anchor",
+          "window": 1
+        },
+        {
+          "band": "g",
+          "source": "flash",
+          "window": 2
+        },
+        {
+          "band": "g",
+          "source": "ember",
+          "window": 3
+        }
+      ]
+    },
+    "deadline": {
+      "branches": [
+        {
+          "chance": 0.07999999999999999,
+          "continuation": 0.8711519725009835,
+          "next": {
+            "band": "g",
+            "source": "flash",
+            "window": 2
+          },
+          "outcome": "missing"
+        },
+        {
+          "chance": 0.22868698706881305,
+          "continuation": 0.8711519725009835,
+          "next": {
+            "band": "g",
+            "source": "flash",
+            "window": 2
+          },
+          "outcome": "non_detection"
+        },
+        {
+          "chance": 0.1541632285713315,
+          "continuation": 0.8711519725009835,
+          "next": {
+            "band": "g",
+            "source": "flash",
+            "window": 2
+          },
+          "outcome": "low"
+        },
+        {
+          "chance": 0.5076140864850736,
+          "continuation": 0.8711519725009835,
+          "next": {
+            "band": "g",
+            "source": "flash",
+            "window": 2
+          },
+          "outcome": "medium"
+        },
+        {
+          "chance": 0.029535697874781917,
+          "continuation": 0.8711519725009835,
+          "next": {
+            "band": "g",
+            "source": "flash",
+            "window": 2
+          },
+          "outcome": "high"
+        }
+      ],
+      "first": {
+        "band": "r",
+        "source": "anchor",
+        "window": 1
+      },
+      "gain": 1.336158902621514,
+      "immediate": 0.46500693012053024,
+      "minutes": 13.999999999999998
+    },
+    "flash_last_window": 2
+  },
+  "finding": "At 15 minutes, full contingent planning changes expected class information by 0.000000 nats relative to deadline replanning. An extra flash window increases the advantage to 0.002490 nats.",
+  "limitation": "Gains average over the assumed channel and priors. The objective gives no extra rare-class weight.",
+  "question": "What is the expected benefit of planning explicitly for contingent observations?"
+}

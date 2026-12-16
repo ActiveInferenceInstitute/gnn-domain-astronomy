@@ -1,0 +1,14 @@
+{
+  "id": "06",
+  "series": "Observational astronomy",
+  "motif": "Three candidate sources across six observing windows",
+  "color": "#244C9E",
+  "light": "#86D9FF",
+  "interpretation": [
+    "Equal class weighting gives fast and slow sources the same influence even when the simulated sample contains more slow sources.",
+    "Recall counts recovered fast sources. Two policies can have equal recall and assign quite different class probabilities.",
+    "A failed acquisition is still an attempt. This panel counts only sources the telescope never tried to observe.",
+    "An attempted exposure costs time even when the instrument returns no measurement. All schedulers face the same cap."
+  ],
+  "paper_title": "Transient follow-up and population inference under selective observation"
+}

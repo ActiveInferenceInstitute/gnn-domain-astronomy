@@ -1,0 +1,77 @@
+{
+  "schema_version": "template-infrastructure-figure-registry-v1",
+  "figures": [
+    {
+      "filename": "panel-1.png",
+      "caption": "The score averages slow- and fast-class losses with equal weight across the matched worlds.",
+      "label": "fig:panel1",
+      "metadata": {
+        "alt_text": "nats per source. First visible 0.44219, Uncertainty 0.20587, Information/min 0.21331, Deadline 0.11981."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-2.png",
+      "caption": "The recall calculation uses the same fast sources for each policy and counts every terminal classification.",
+      "label": "fig:panel2",
+      "metadata": {
+        "alt_text": "fraction of fast sources. First visible 0.42857, Uncertainty 0.85714, Information/min 0.85714, Deadline 0.85714."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-3.png",
+      "caption": "This metric counts sources whose visibility closed before the policy attempted an exposure.",
+      "label": "fig:panel3",
+      "metadata": {
+        "alt_text": "mean sources per world. First visible 2, Uncertainty 0, Information/min 0.1, Deadline 0."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-4.png",
+      "caption": "Every policy has the same budget ceiling and pays for attempted exposures with missing results.",
+      "label": "fig:panel4",
+      "metadata": {
+        "alt_text": "mean minutes per world. First visible 12, Uncertainty 14, Information/min 13.8, Deadline 14."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-5.png",
+      "caption": "The largest and smallest omission contrasts show that one world reverses the deadline advantage.",
+      "label": "fig:panel5",
+      "metadata": {
+        "alt_text": "Loss difference (nats/source). All worlds −0.086, Omit world 1 −0.161, Omit world 7 0.066."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-6.png",
+      "caption": "Fully contingent minus rolling-plan expected class information. All sources have equal weight and the ceiling is 15 exposure minutes.",
+      "label": "fig:panel6",
+      "metadata": {
+        "alt_text": "expected nats. Window 0 0, Window 1 0, Window 2 0.0024903, Window 3 0.02459."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "panel-7.png",
+      "caption": "Mean decision loss per pair of sources across the held-out worlds. Lower values are preferred. The first two rows form the paired comparison.",
+      "label": "fig:panel7",
+      "metadata": {
+        "alt_text": "decision loss per pair of sources. rolling 0.43938, contingent 0.43938, fixed 0.44531, myopic 0.49156."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "paired.png",
+      "caption": "Squares show the original 128 pairs and circles the 512 new pairs. Whiskers extend 1.96 paired standard errors either side of each mean. Panels use different units.",
+      "label": "fig:paired",
+      "metadata": {
+        "alt_text": "Original and independently generated estimates under mechanism and stress. Positive differences favor the proposed rule."
+      },
+      "generated_by": "scripts/illustrate.py"
+    }
+  ]
+}

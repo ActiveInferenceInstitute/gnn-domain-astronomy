@@ -1,0 +1,282 @@
+{
+  "primary": {
+    "ledger_sha256": "06481a0e8fd702b37155f4fb452487c11a24ed7051f5fb73fb4330211d1e7fe3",
+    "phases": {
+      "mechanism": {
+        "actions_changed": 393,
+        "endpoints": {
+          "abstentions": [
+            0.037109375,
+            0.02505916753
+          ],
+          "exposures": [
+            0.0,
+            0.0
+          ],
+          "incorrect": [
+            -0.03515625,
+            0.013736426361
+          ]
+        },
+        "gain": [
+          0.02587890625,
+          0.01368100078
+        ],
+        "losses": 88,
+        "means": [
+          0.46846679687,
+          0.44258789062
+        ],
+        "n": 512,
+        "posterior": {
+          "0.5": {
+            "conditional": [
+              101.5,
+              88.5
+            ],
+            "conditional_identified": true,
+            "decisive": [
+              189.5,
+              323.5
+            ],
+            "predictive": [
+              0.19733507746,
+              0.6306042885,
+              0.17206063404
+            ]
+          },
+          "1": {
+            "conditional": [
+              102,
+              89
+            ],
+            "conditional_identified": true,
+            "decisive": [
+              190,
+              324
+            ],
+            "predictive": [
+              0.19740460814,
+              0.63035019455,
+              0.1722451973
+            ]
+          }
+        },
+        "recovery": [
+          -0.011202468786,
+          0.0066608143913
+        ],
+        "ties": 323,
+        "wins": 101
+      },
+      "stress": {
+        "actions_changed": 0,
+        "endpoints": {
+          "abstentions": [
+            0.0,
+            0.0
+          ],
+          "exposures": [
+            0.0,
+            0.0
+          ],
+          "incorrect": [
+            0.0,
+            0.0
+          ]
+        },
+        "gain": [
+          0.0,
+          0.0
+        ],
+        "losses": 0,
+        "means": [
+          0.45333007812,
+          0.45333007812
+        ],
+        "n": 512,
+        "posterior": {
+          "0.5": {
+            "conditional": [
+              0.5,
+              0.5
+            ],
+            "conditional_identified": false,
+            "decisive": [
+              0.5,
+              512.5
+            ],
+            "predictive": [
+              0.0004873294347,
+              0.99902534113,
+              0.0004873294347
+            ]
+          },
+          "1": {
+            "conditional": [
+              1,
+              1
+            ],
+            "conditional_identified": false,
+            "decisive": [
+              1,
+              513
+            ],
+            "predictive": [
+              0.00097276264591,
+              0.99805447471,
+              0.00097276264591
+            ]
+          }
+        },
+        "recovery": [
+          0.0,
+          0.0
+        ],
+        "ties": 512,
+        "wins": 0
+      }
+    },
+    "shift": [
+      -0.02587890625,
+      0.01368100078
+    ],
+    "study": "06.primary"
+  },
+  "second": {
+    "ledger_sha256": "78f23714c8eb82f5983d9546425ea23ba701a490c6ca86e5321075def22ae50f",
+    "phases": {
+      "mechanism": {
+        "actions_changed": 512,
+        "endpoints": {
+          "signed_error": [
+            0.08919553668,
+            0.0012430975396
+          ],
+          "spectra": [
+            0.0,
+            0.0
+          ]
+        },
+        "gain": [
+          0.0065499838053,
+          0.00030126320726
+        ],
+        "losses": 72,
+        "means": [
+          0.009743584929,
+          0.0031936011238
+        ],
+        "n": 512,
+        "posterior": {
+          "0.5": {
+            "conditional": [
+              440.5,
+              72.5
+            ],
+            "conditional_identified": true,
+            "decisive": [
+              512.5,
+              0.5
+            ],
+            "predictive": [
+              0.85783754926,
+              0.0009746588694,
+              0.14118779188
+            ]
+          },
+          "1": {
+            "conditional": [
+              441,
+              73
+            ],
+            "conditional_identified": true,
+            "decisive": [
+              513,
+              1
+            ],
+            "predictive": [
+              0.85630743842,
+              0.0019455252918,
+              0.14174703629
+            ]
+          }
+        },
+        "recovery": [
+          -0.054537981803,
+          0.0017076467197
+        ],
+        "ties": 0,
+        "wins": 440
+      },
+      "stress": {
+        "actions_changed": 510,
+        "endpoints": {
+          "signed_error": [
+            0.13837799003,
+            0.0050529528792
+          ],
+          "spectra": [
+            0.0,
+            0.0
+          ]
+        },
+        "gain": [
+          0.0061546572075,
+          0.00099004886433
+        ],
+        "losses": 90,
+        "means": [
+          0.023422985283,
+          0.017268328075
+        ],
+        "n": 512,
+        "posterior": {
+          "0.5": {
+            "conditional": [
+              420.5,
+              90.5
+            ],
+            "conditional_identified": true,
+            "decisive": [
+              510.5,
+              2.5
+            ],
+            "predictive": [
+              0.818886066,
+              0.004873294347,
+              0.17624063965
+            ]
+          },
+          "1": {
+            "conditional": [
+              421,
+              91
+            ],
+            "conditional_identified": true,
+            "decisive": [
+              511,
+              3
+            ],
+            "predictive": [
+              0.81746640929,
+              0.0058365758755,
+              0.17669701483
+            ]
+          }
+        },
+        "recovery": [
+          -0.041646290562,
+          0.003463056095
+        ],
+        "ties": 2,
+        "wins": 420
+      }
+    },
+    "shift": [
+      -0.00039532659779,
+      0.00092952929934
+    ],
+    "study": "06.second"
+  }
+}

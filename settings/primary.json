@@ -1,0 +1,14 @@
+{
+  "development": {
+    "capacity": 1
+  },
+  "mechanism": {},
+  "stress": {
+    "clear_rate": 0.62,
+    "early_deadline": 2,
+    "early_decay": 0.14,
+    "late_decay": 0.06,
+    "release_delay": 2,
+    "weather_persistence": 0.85
+  }
+}

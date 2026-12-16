@@ -1,0 +1,666 @@
+{
+  "bridge": "a63f6ab25d8f3ba8fb7922913ad9a39e02949ba09329ff8113381bb35c57a2e0",
+  "files": {
+    "models/acquisition.gnn.md": {
+      "graph": {
+        "annotations": {
+          "read": "Action",
+          "sensor": "LikelihoodMapping",
+          "signal": "Observation",
+          "state": "HiddenState",
+          "transition": "TransitionMatrix"
+        },
+        "axes": {
+          "belief": [
+            2
+          ],
+          "fee": [
+            2
+          ],
+          "read": [
+            2
+          ],
+          "risk": [
+            1
+          ],
+          "sensor": [
+            2,
+            2,
+            2
+          ],
+          "signal": [
+            2
+          ],
+          "state": [
+            2
+          ],
+          "transition": [
+            2,
+            2
+          ]
+        },
+        "edges": [
+          [
+            [
+              "state"
+            ],
+            "DIRECTED",
+            [
+              "sensor"
+            ]
+          ],
+          [
+            [
+              "read"
+            ],
+            "DIRECTED",
+            [
+              "sensor"
+            ]
+          ],
+          [
+            [
+              "sensor"
+            ],
+            "DIRECTED",
+            [
+              "signal"
+            ]
+          ],
+          [
+            [
+              "signal"
+            ],
+            "DIRECTED",
+            [
+              "belief"
+            ]
+          ],
+          [
+            [
+              "belief"
+            ],
+            "DIRECTED",
+            [
+              "transition"
+            ]
+          ],
+          [
+            [
+              "transition"
+            ],
+            "DIRECTED",
+            [
+              "state"
+            ]
+          ],
+          [
+            [
+              "fee"
+            ],
+            "DIRECTED",
+            [
+              "risk"
+            ]
+          ],
+          [
+            [
+              "belief"
+            ],
+            "DIRECTED",
+            [
+              "risk"
+            ]
+          ],
+          [
+            [
+              "risk"
+            ],
+            "DIRECTED",
+            [
+              "read"
+            ]
+          ]
+        ],
+        "horizon": 2,
+        "name": "06-transients optional sensing",
+        "parameters": {
+          "early_cost": 0.05,
+          "late_cost": 0.05,
+          "outcomes": 2,
+          "prior_yes": 0.2
+        }
+      },
+      "identifiers": {
+        "read": "term-action",
+        "sensor": "term-likelihood",
+        "signal": "term-observation",
+        "state": "term-hidden-state",
+        "transition": "term-transition"
+      },
+      "local_roles": [
+        "belief",
+        "fee",
+        "risk"
+      ],
+      "original_labels": {},
+      "sha256": "f023e52805d9b3fe921e7c832c7182539c2c3dadccb7b9c84fc201e16b32c30c"
+    },
+    "models/reference.gnn.md": {
+      "graph": {
+        "annotations": {
+          "A": "LikelihoodMapping",
+          "B": "TransitionMatrix",
+          "C": "Preference",
+          "D": "Prior",
+          "o": "Observation",
+          "s": "HiddenState",
+          "t": "Time",
+          "u": "Action"
+        },
+        "axes": {
+          "A": [
+            2,
+            2
+          ],
+          "B": [
+            2,
+            2,
+            1
+          ],
+          "C": [
+            2
+          ],
+          "D": [
+            2
+          ],
+          "o": [
+            2
+          ],
+          "s": [
+            2
+          ],
+          "t": [
+            1
+          ],
+          "u": [
+            1
+          ]
+        },
+        "edges": [
+          [
+            [
+              "D"
+            ],
+            "DIRECTED",
+            [
+              "s"
+            ]
+          ],
+          [
+            [
+              "s"
+            ],
+            "UNDIRECTED",
+            [
+              "A"
+            ]
+          ],
+          [
+            [
+              "A"
+            ],
+            "UNDIRECTED",
+            [
+              "o"
+            ]
+          ],
+          [
+            [
+              "s"
+            ],
+            "UNDIRECTED",
+            [
+              "B"
+            ]
+          ],
+          [
+            [
+              "u"
+            ],
+            "DIRECTED",
+            [
+              "B"
+            ]
+          ]
+        ],
+        "horizon": 2,
+        "name": "Time-domain astronomy / two-step observation control",
+        "parameters": {
+          "emission_no": 0.25,
+          "emission_yes": 0.92,
+          "enter_yes": 0.01,
+          "prior_yes": 0.2,
+          "stay_yes": 0.97
+        }
+      },
+      "identifiers": {
+        "A": "term-likelihood",
+        "B": "term-transition",
+        "C": "term-preference",
+        "D": "term-prior",
+        "o": "term-observation",
+        "s": "term-hidden-state",
+        "t": "term-time",
+        "u": "term-action"
+      },
+      "local_roles": [],
+      "original_labels": {
+        "A": "LikelihoodMatrix",
+        "B": "TransitionMatrix",
+        "C": "LogPreferenceVector",
+        "D": "PriorOverHiddenStates",
+        "o": "Observation",
+        "s": "HiddenState",
+        "t": "Time",
+        "u": "Action"
+      },
+      "sha256": "b6361a0d0bbc1802e02b0ee759bb7dccaa33c387ce139de60398fae82abb854d"
+    },
+    "models/transient-cadence.gnn.md": {
+      "graph": {
+        "annotations": {
+          "action": "Action",
+          "kind": "HiddenState",
+          "photometry": "Observation"
+        },
+        "axes": {
+          "action": [
+            1
+          ],
+          "classification": [
+            3,
+            2
+          ],
+          "flux": [
+            3,
+            2
+          ],
+          "kind": [
+            3,
+            2
+          ],
+          "phase": [
+            3,
+            2
+          ],
+          "photometry": [
+            5
+          ],
+          "remaining": [
+            1
+          ],
+          "visibility": [
+            3,
+            6
+          ],
+          "window": [
+            1
+          ]
+        },
+        "edges": [
+          [
+            [
+              "kind"
+            ],
+            "DIRECTED",
+            [
+              "flux"
+            ]
+          ],
+          [
+            [
+              "phase"
+            ],
+            "DIRECTED",
+            [
+              "flux"
+            ]
+          ],
+          [
+            [
+              "window"
+            ],
+            "DIRECTED",
+            [
+              "flux"
+            ]
+          ],
+          [
+            [
+              "window"
+            ],
+            "DIRECTED",
+            [
+              "visibility"
+            ]
+          ],
+          [
+            [
+              "visibility"
+            ],
+            "DIRECTED",
+            [
+              "action"
+            ]
+          ],
+          [
+            [
+              "remaining"
+            ],
+            "DIRECTED",
+            [
+              "action"
+            ]
+          ],
+          [
+            [
+              "action"
+            ],
+            "DIRECTED",
+            [
+              "photometry"
+            ]
+          ],
+          [
+            [
+              "flux"
+            ],
+            "DIRECTED",
+            [
+              "photometry"
+            ]
+          ],
+          [
+            [
+              "action"
+            ],
+            "DIRECTED",
+            [
+              "remaining"
+            ]
+          ],
+          [
+            [
+              "photometry"
+            ],
+            "DIRECTED",
+            [
+              "classification"
+            ]
+          ]
+        ],
+        "horizon": 6,
+        "name": "Budgeted follow-up of fading sources",
+        "parameters": {
+          "band_count": 2,
+          "budget_minutes": 15,
+          "class_count": 2,
+          "outcome_count": 5,
+          "phase_count": 2,
+          "source_count": 3,
+          "window_count": 6,
+          "window_minutes": 6
+        }
+      },
+      "identifiers": {
+        "action": "term-action",
+        "kind": "term-hidden-state",
+        "photometry": "term-observation"
+      },
+      "local_roles": [
+        "classification",
+        "flux",
+        "phase",
+        "remaining",
+        "visibility",
+        "window"
+      ],
+      "original_labels": {},
+      "sha256": "0a383538713573e5670c1b8b773f9311c0a690824f5838e61108e888603220a6"
+    },
+    "models/v2.gnn.md": {
+      "graph": {
+        "annotations": {
+          "exposure": "Action",
+          "record": "Observation",
+          "source": "HiddenState",
+          "weather": "HiddenState"
+        },
+        "axes": {
+          "belief": [
+            2,
+            16
+          ],
+          "brightness": [
+            2,
+            2
+          ],
+          "decision": [
+            2,
+            3
+          ],
+          "exposure": [
+            5
+          ],
+          "record": [
+            4
+          ],
+          "risk": [
+            1
+          ],
+          "source": [
+            2,
+            16
+          ],
+          "weather": [
+            2
+          ],
+          "weatherBelief": [
+            2
+          ]
+        },
+        "edges": [
+          [
+            [
+              "weather"
+            ],
+            "DIRECTED",
+            [
+              "weather"
+            ]
+          ],
+          [
+            [
+              "source"
+            ],
+            "DIRECTED",
+            [
+              "brightness"
+            ]
+          ],
+          [
+            [
+              "brightness"
+            ],
+            "DIRECTED",
+            [
+              "record"
+            ]
+          ],
+          [
+            [
+              "weather"
+            ],
+            "DIRECTED",
+            [
+              "record"
+            ]
+          ],
+          [
+            [
+              "exposure"
+            ],
+            "DIRECTED",
+            [
+              "record"
+            ]
+          ],
+          [
+            [
+              "record"
+            ],
+            "DIRECTED",
+            [
+              "belief"
+            ]
+          ],
+          [
+            [
+              "record"
+            ],
+            "DIRECTED",
+            [
+              "weatherBelief"
+            ]
+          ],
+          [
+            [
+              "belief"
+            ],
+            "DIRECTED",
+            [
+              "decision"
+            ]
+          ],
+          [
+            [
+              "belief"
+            ],
+            "DIRECTED",
+            [
+              "risk"
+            ]
+          ],
+          [
+            [
+              "weatherBelief"
+            ],
+            "DIRECTED",
+            [
+              "risk"
+            ]
+          ],
+          [
+            [
+              "risk"
+            ],
+            "DIRECTED",
+            [
+              "exposure"
+            ]
+          ]
+        ],
+        "horizon": 4,
+        "name": "Contingent transient follow-up",
+        "parameters": {
+          "abstain_loss": 0.32,
+          "clear_rate": 0.73,
+          "exposure_cap": 2,
+          "exposure_cost": 0.025,
+          "release_delay": 1,
+          "weather_persistence": 0.58
+        }
+      },
+      "identifiers": {
+        "exposure": "term-action",
+        "record": "term-observation",
+        "source": "term-hidden-state",
+        "weather": "term-hidden-state"
+      },
+      "local_roles": [
+        "belief",
+        "brightness",
+        "decision",
+        "risk",
+        "weatherBelief"
+      ],
+      "original_labels": {},
+      "sha256": "a162c9f3e74c53e8f29118b7a29663eafc6dfc30540e836e9208d3d173822656"
+    }
+  },
+  "finite_law": {
+    "comparison": "strict improvement greater than 1e-14 nats",
+    "first": {
+      "information_nats": 0.160366419203,
+      "posterior": [
+        [
+          0.47916666666666674,
+          0.5208333333333334
+        ],
+        [
+          0.02597402597402596,
+          0.974025974025974
+        ]
+      ],
+      "predictive": [
+        0.384,
+        0.6160000000000001
+      ]
+    },
+    "last": {
+      "information_nats": 0.160366419203,
+      "posterior": [
+        [
+          0.47916666666666674,
+          0.5208333333333334
+        ],
+        [
+          0.02597402597402596,
+          0.974025974025974
+        ]
+      ],
+      "predictive": [
+        0.384,
+        0.6160000000000001
+      ]
+    },
+    "last_posterior": 0.0864169156515743,
+    "reachable_checks": 18,
+    "scales": 6,
+    "transition_next_previous_action": [
+      [
+        [
+          0.97
+        ],
+        [
+          0.01
+        ]
+      ],
+      [
+        [
+          0.030000000000000027
+        ],
+        [
+          0.99
+        ]
+      ]
+    ],
+    "zero_mass_policy": "no contribution"
+  },
+  "upstream": {
+    "Active_Inference_Ontology": "2e87cb3659eab765386222c33b5b7d880ca36583",
+    "Generalized_Notation_Notation": "4c249ce89d8375ee3f67afbdad30bfee704cec63",
+    "fep_formal": "a1088835807114d014fa5dc8752d8747805d4485"
+  }
+}

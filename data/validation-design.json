@@ -1,0 +1,10 @@
+{
+  "measurements": {
+    "classes": 4,
+    "interval_nominal_percent": 95,
+    "potential_readings": 256,
+    "stress_covered": 36,
+    "weather": 16
+  },
+  "source": "3bd7add9e4fd686c46775f80e0fdc46a7cce28b4a2051808920d20a4e68f9e96"
+}

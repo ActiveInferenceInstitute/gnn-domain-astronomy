@@ -1,0 +1,54 @@
+{
+  "finding": "The same-spend retry contrast changes from +0.022039 nats with independent failures to zero under a shared outage.",
+  "limitation": "This compares two fixed branch rules for equal-cost g-band visits. The weather law is class-independent and common across targets, and the second decision uses only acquisition status.",
+  "measures": {
+    "clear_first_flash_nats": 0.5633485570611637,
+    "clear_second_ember_nats": 0.44203082183819514,
+    "clear_second_flash_nats": 0.6148839071385964,
+    "exposure_minutes": 8,
+    "rows": [
+      {
+        "always_fallback_nats": 0.854572472064455,
+        "failure_marginal": "3/20",
+        "first_failed_second_clear": "51/400",
+        "persistence": "0",
+        "retry_after_failure_nats": 0.8766112404402562,
+        "retry_minus_fallback_nats": 0.02203876837580121
+      },
+      {
+        "always_fallback_nats": 0.854572472064455,
+        "failure_marginal": "3/20",
+        "first_failed_second_clear": "153/1600",
+        "persistence": "1/4",
+        "retry_after_failure_nats": 0.8711015483463058,
+        "retry_minus_fallback_nats": 0.016529076281850852
+      },
+      {
+        "always_fallback_nats": 0.854572472064455,
+        "failure_marginal": "3/20",
+        "first_failed_second_clear": "51/800",
+        "persistence": "1/2",
+        "retry_after_failure_nats": 0.8655918562523556,
+        "retry_minus_fallback_nats": 0.011019384187900605
+      },
+      {
+        "always_fallback_nats": 0.854572472064455,
+        "failure_marginal": "3/20",
+        "first_failed_second_clear": "51/1600",
+        "persistence": "3/4",
+        "retry_after_failure_nats": 0.8600821641584052,
+        "retry_minus_fallback_nats": 0.005509692093950247
+      },
+      {
+        "always_fallback_nats": 0.854572472064455,
+        "failure_marginal": "3/20",
+        "first_failed_second_clear": "0",
+        "persistence": "1",
+        "retry_after_failure_nats": 0.854572472064455,
+        "retry_minus_fallback_nats": 0.0
+      }
+    ]
+  },
+  "question": "How much is a reserved retry worth when neighboring exposures can fail together?",
+  "schema": "gnn-transients/correlated-outage-v1"
+}

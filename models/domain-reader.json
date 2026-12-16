@@ -1,0 +1,53 @@
+[
+  {
+    "axes": {
+      "action": [
+        1
+      ],
+      "classification": [
+        3,
+        2
+      ],
+      "flux": [
+        3,
+        2
+      ],
+      "kind": [
+        3,
+        2
+      ],
+      "phase": [
+        3,
+        2
+      ],
+      "photometry": [
+        5
+      ],
+      "remaining": [
+        1
+      ],
+      "visibility": [
+        3,
+        6
+      ],
+      "window": [
+        1
+      ]
+    },
+    "edge_count": 10,
+    "file": "models/transient-cadence.gnn.md",
+    "model": "Budgeted follow-up of fading sources",
+    "parameter_names": [
+      "source_count",
+      "band_count",
+      "class_count",
+      "phase_count",
+      "outcome_count",
+      "window_count",
+      "window_minutes",
+      "budget_minutes"
+    ],
+    "reader_commit": "574a43ed25670d52e1e6c0a8418ab25cb2f47041",
+    "source_sha256": "0a383538713573e5670c1b8b773f9311c0a690824f5838e61108e888603220a6"
+  }
+]

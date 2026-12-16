@@ -1,0 +1,22 @@
+{
+  "schema": "gnn-transients/cadence-v1",
+  "windows": 6,
+  "window_minutes": 6,
+  "budget_minutes": 15,
+  "flux_unit": "arbitrary linear flux",
+  "phases": [0, 1],
+  "rare_class": "fast",
+  "classes": [
+    {"id": "slow", "retention": 0.86, "amplitude": [5.0, 4.6]},
+    {"id": "fast", "retention": 0.22, "amplitude": [8.0, 3.0]}
+  ],
+  "bands": [
+    {"id": "g", "minutes": 4, "sigma": 0.85, "missing_probability": 0.15, "edges": [1.2, 2.7, 4.4]},
+    {"id": "r", "minutes": 6, "sigma": 0.50, "missing_probability": 0.08, "edges": [0.9, 2.2, 3.6]}
+  ],
+  "sources": [
+    {"id": "anchor", "first": 0, "last": 5, "scale": 0.72, "phase_prior": [0.62, 0.38], "class_prior": [0.71, 0.29]},
+    {"id": "flash", "first": 0, "last": 1, "scale": 1.33, "phase_prior": [0.24, 0.76], "class_prior": [0.63, 0.37]},
+    {"id": "ember", "first": 2, "last": 4, "scale": 1.0, "phase_prior": [0.47, 0.53], "class_prior": [0.76, 0.24]}
+  ]
+}

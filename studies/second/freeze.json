@@ -1,0 +1,24 @@
+{
+  "arms": [
+    "spectroscopic_fraction",
+    "weighted_fraction"
+  ],
+  "design": "84d69d21c6d3fa03fdf5e95f4183db4b639bb1b6a24c4b859c1c152af05c9b33",
+  "inference": "mean, paired Monte Carlo SE, symmetric beta shapes 0.5 and 1",
+  "metric": "squared prevalence error per survey field",
+  "n": 512,
+  "orientation": "min",
+  "phases": [
+    "mechanism",
+    "stress"
+  ],
+  "plan": "1e8e0edff1f7a6c459774a03df6fa45c86e550128977a861f00154438b99d9e3",
+  "preregistration": "e6c25b9d281d159c1d60812b40d03802bdef35c1f96ac37d7309662a6394db8f",
+  "primary_contrast": "paired signed gain within mechanism, stress and stress minus mechanism",
+  "recovery": "Absolute error against the realized full-field rapid-transient fraction.",
+  "runner": "ded1b2181f692710e9060d90255d7c506b370e58e3de58149828fdc8a75841a4",
+  "schema": "gnn-independent/v1",
+  "statistics": "d652250bafde0332a35accb65c713adb60a5433232c79d79274dac5a4405e2b8",
+  "study": "06.second",
+  "validator": "27eb10b5b2729672a6462c1ec7ececc7c7365339e7e4c382ded00df81db3c4f9"
+}

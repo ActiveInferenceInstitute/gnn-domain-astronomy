@@ -1,0 +1,372 @@
+{
+  "compliance": {
+    "errors": [],
+    "valid": true
+  },
+  "compliant": true,
+  "extraction": {
+    "A_matrix": null,
+    "B_matrix": null,
+    "C_vector": null,
+    "D_vector": null,
+    "E_vector": null,
+    "action_variables": [],
+    "adapter_notes": [],
+    "connections": [
+      [
+        "source_classes",
+        ">",
+        "released_photometry"
+      ],
+      [
+        "released_photometry",
+        ">",
+        "exposure_schedule"
+      ],
+      [
+        "exposure_schedule",
+        ">",
+        "outcome"
+      ],
+      [
+        "source_classes",
+        ">",
+        "outcome"
+      ]
+    ],
+    "control_factors": [],
+    "dimension_provenance": {
+      "num_actions": {
+        "source": "default",
+        "value": 3
+      },
+      "num_observations": {
+        "source": "default",
+        "value": 3
+      },
+      "num_states": {
+        "source": "default",
+        "value": 3
+      },
+      "num_timesteps": {
+        "source": "default",
+        "value": null
+      }
+    },
+    "equations": "released_photometry=observe(source_classes)\nexposure_schedule=decide(released_photometry)\noutcome=score(source_classes,exposure_schedule)",
+    "extraction_schema_version": "1.0.0",
+    "gnn_section": "ActInfPOMDP",
+    "gnn_version": "2026.12.12",
+    "initial_parameterization": {
+      "abstention": 0.25,
+      "accuracy": 0.82,
+      "capacity": 2,
+      "clear_rate": 0.6,
+      "early_deadline": 3,
+      "early_decay": 0.0,
+      "exposure_cost": 0.035,
+      "late_decay": 0.0,
+      "release_delay": 1,
+      "weather_persistence": 0.3
+    },
+    "matrices": {},
+    "matrix_provenance": {},
+    "model_annotation": "When do contingent and rolling schedules diverge under exposure caps and release deadlines? Contingent schedules anticipate future weather and released measurements before they arrive. Each node carries one structured episode. The score node is restricted to evaluation.",
+    "model_kind": "discrete",
+    "model_name": "Scheduling with delayed photometry",
+    "model_parameters": {},
+    "num_actions": 3,
+    "num_control_factors": 0,
+    "num_observation_modalities": 1,
+    "num_observations": 3,
+    "num_state_factors": 1,
+    "num_states": 3,
+    "num_timesteps": null,
+    "observation_modalities": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "index": 0,
+        "name": "outcome",
+        "role": "factor",
+        "size": 1,
+        "type": "float"
+      }
+    ],
+    "observation_variables": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "outcome",
+        "type": "float"
+      }
+    ],
+    "ontology_mapping": {
+      "exposure_schedule": "Action",
+      "outcome": "Outcome",
+      "released_photometry": "Observation",
+      "source_classes": "HiddenState"
+    },
+    "passive_model": false,
+    "state_factors": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "index": 0,
+        "name": "source_classes",
+        "role": "factor",
+        "size": 1,
+        "type": "float"
+      }
+    ],
+    "state_variables": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "source_classes",
+        "type": "float"
+      },
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "released_photometry",
+        "type": "float"
+      },
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "exposure_schedule",
+        "type": "float"
+      }
+    ],
+    "time": "Dynamic\nDiscreteTime\nModelTimeHorizon=1"
+  },
+  "extraction_errors": [],
+  "gnn": {
+    "commit": "65363ceda82a1ee5e048e307bef96078de625829",
+    "version": "2026.12.12"
+  },
+  "model": {
+    "annotation": "When do contingent and rolling schedules diverge under exposure caps and release deadlines? Contingent schedules anticipate future weather and released measurements before they arrive. Each node carries one structured episode. The score node is restricted to evaluation.",
+    "connections": [
+      {
+        "sources": [
+          "source_classes"
+        ],
+        "targets": [
+          "released_photometry"
+        ],
+        "type": "directed"
+      },
+      {
+        "sources": [
+          "released_photometry"
+        ],
+        "targets": [
+          "exposure_schedule"
+        ],
+        "type": "directed"
+      },
+      {
+        "sources": [
+          "exposure_schedule"
+        ],
+        "targets": [
+          "outcome"
+        ],
+        "type": "directed"
+      },
+      {
+        "sources": [
+          "source_classes"
+        ],
+        "targets": [
+          "outcome"
+        ],
+        "type": "directed"
+      }
+    ],
+    "gnn_section": "ActInfPOMDP",
+    "name": "Scheduling with delayed photometry",
+    "ontology": {
+      "exposure_schedule": "Action",
+      "outcome": "Outcome",
+      "released_photometry": "Observation",
+      "source_classes": "HiddenState"
+    },
+    "parameters": [
+      {
+        "name": "capacity",
+        "section": "InitialParameterization",
+        "value": 2
+      },
+      {
+        "name": "release_delay",
+        "section": "InitialParameterization",
+        "value": 1
+      },
+      {
+        "name": "early_deadline",
+        "section": "InitialParameterization",
+        "value": 3
+      },
+      {
+        "name": "clear_rate",
+        "section": "InitialParameterization",
+        "value": 0.6
+      },
+      {
+        "name": "weather_persistence",
+        "section": "InitialParameterization",
+        "value": 0.3
+      },
+      {
+        "name": "accuracy",
+        "section": "InitialParameterization",
+        "value": 0.82
+      },
+      {
+        "name": "early_decay",
+        "section": "InitialParameterization",
+        "value": 0.0
+      },
+      {
+        "name": "late_decay",
+        "section": "InitialParameterization",
+        "value": 0.0
+      },
+      {
+        "name": "exposure_cost",
+        "section": "InitialParameterization",
+        "value": 0.035
+      },
+      {
+        "name": "abstention",
+        "section": "InitialParameterization",
+        "value": 0.25
+      }
+    ],
+    "section_order": [
+      "GNNSection",
+      "GNNVersionAndFlags",
+      "ModelName",
+      "ModelAnnotation",
+      "StateSpaceBlock",
+      "Connections",
+      "InitialParameterization",
+      "Equations",
+      "Time",
+      "ActInfOntologyAnnotation",
+      "Footer"
+    ],
+    "sections": {
+      "Equations": "released_photometry=observe(source_classes)\nexposure_schedule=decide(released_photometry)\noutcome=score(source_classes,exposure_schedule)",
+      "Footer": "The episode unfolds inside the declared operators. This graph describes the information available at their boundaries.",
+      "Time": "Dynamic\nDiscreteTime\nModelTimeHorizon=1"
+    },
+    "variables": [
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "source_classes",
+        "var_type": "hidden_state"
+      },
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "released_photometry",
+        "var_type": "hidden_state"
+      },
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "exposure_schedule",
+        "var_type": "hidden_state"
+      },
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "outcome",
+        "var_type": "observation"
+      }
+    ],
+    "version_flags": "GNN v1"
+  },
+  "model_kinds": [
+    "structural"
+  ],
+  "model_kinds_error": null,
+  "ontology_resolution": {
+    "labels": {
+      "Action": {
+        "identifier": "term-action",
+        "ontology_term": "Action",
+        "status": "resolved"
+      },
+      "HiddenState": {
+        "identifier": "term-hidden-state",
+        "ontology_term": "Hidden State",
+        "status": "resolved"
+      },
+      "Observation": {
+        "identifier": "term-observation",
+        "ontology_term": "Observation",
+        "status": "resolved"
+      },
+      "Outcome": {
+        "identifier": null,
+        "ontology_term": null,
+        "status": "not_declared"
+      }
+    },
+    "pin_commit": "ad808b12d51ec990227d52c528f62db36dfd54bc",
+    "problem": null,
+    "release": "v5",
+    "sha256": "a63f6ab25d8f3ba8fb7922913ad9a39e02949ba09329ff8113381bb35c57a2e0",
+    "verified": true
+  },
+  "parse": {
+    "errors": [],
+    "success": true,
+    "warnings": []
+  },
+  "schema": "gnn-model-record/v1",
+  "source": {
+    "bytes": 1361,
+    "name": "model.gnn.md",
+    "sha256": "sha256:4fd73283b81a66f3abebc8564ca8a9254cdc9c0feb8f588860e58b3e1f9cf3dd"
+  },
+  "typecheck": {
+    "errors": [],
+    "valid": true,
+    "warnings": []
+  }
+}

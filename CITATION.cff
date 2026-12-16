@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: Cite the software commit used for the calculation. The working manuscript
+  is a separate draft.
+title: gnn-domain-astronomy — Transient follow-up and population inference under selective
+  observation
+type: software
+authors:
+- name: Active Inference Institute
+license: Apache-2.0
+version: 2026.12.16.dev10
+abstract: Two related questions motivate the simulations. When do contingent and rolling
+  schedules diverge under exposure caps and release deadlines? Can calibrated follow-up
+  propensities recover the rapid-transient population fraction? We evaluate two-source
+  follow-up under uncertain class, phase, amplitude and color, persistent telescope
+  weather, and fixed classification deadlines. Exposures return censored or detected
+  photometry, or a recorded outage, on the next decision clock. A finite search compares
+  committed schedules, myopic acquisition, rolling replanning and fully contingent
+  scheduling under a two-exposure ceiling. In 128 held-out worlds the rolling and
+  contingent policies choose identical schedules and attain mean loss 0.4394 per source
+  pair, compared with 0.4453 for the committed plan and 0.4916 for the myopic policy.
+  Deadline abstention and exposure cost are included. A shared-weather calculation
+  identifies when an outage can still leave a positive retry opportunity. The result
+  depends on the cadence and synthetic sensor model. In the second experiment, the
+  proposed rule changes the mean stress score by -0.006 squared prevalence error per
+  survey field relative to the comparator (paired standard error 0.001938).
+
+repository-code: "https://github.com/ActiveInferenceInstitute/gnn-domain-astronomy"

@@ -1,0 +1,41 @@
+{
+  "action": "exposure_schedule",
+  "baseline": "rolling",
+  "direction": "min",
+  "latent": "source_classes",
+  "limitation": "Two sources and a calibrated symmetric binary photometric channel omit class-dependent censoring.",
+  "mechanism": "Contingent schedules anticipate future weather and released measurements before they arrive.",
+  "name": "Scheduling with delayed photometry",
+  "observation": "released_photometry",
+  "parameters": {
+    "abstention": 0.25,
+    "accuracy": 0.82,
+    "capacity": 2,
+    "clear_rate": 0.6,
+    "early_deadline": 3,
+    "early_decay": 0.0,
+    "exposure_cost": 0.035,
+    "late_decay": 0.0,
+    "release_delay": 1,
+    "weather_persistence": 0.3
+  },
+  "proposal": "contingent",
+  "question": "When do contingent and rolling schedules diverge under exposure caps and release deadlines?",
+  "recovery": "Mean absolute posterior error at the two classification deadlines.",
+  "settings": {
+    "development": {
+      "capacity": 1
+    },
+    "mechanism": {},
+    "stress": {
+      "clear_rate": 0.62,
+      "early_deadline": 2,
+      "early_decay": 0.14,
+      "late_decay": 0.06,
+      "release_delay": 2,
+      "weather_persistence": 0.85
+    }
+  },
+  "stress": "Persistent clouds and a two-slot release lag reduce opportunities to use a retry.",
+  "unit": "classification, abstention and exposure loss per queue"
+}

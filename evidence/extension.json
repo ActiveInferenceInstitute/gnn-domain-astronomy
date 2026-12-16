@@ -1,0 +1,2384 @@
+{
+  "analysis": "Exact class information before source-specific scientific deadlines.",
+  "flash_last_visible_window": 3,
+  "plot": {
+    "caption": "Fully contingent minus rolling-plan expected class information. All sources have equal weight and the ceiling is 15 exposure minutes.",
+    "labels": [
+      "Window 0",
+      "Window 1",
+      "Window 2",
+      "Window 3"
+    ],
+    "title": "Value of contingent scheduling by flash deadline",
+    "unit": "expected nats",
+    "values": [
+      0.0,
+      0.0,
+      0.002490323827895047,
+      0.024589681896050486
+    ]
+  },
+  "rows": [
+    {
+      "adaptive": {
+        "branches": [
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "missing",
+            "probability": 0.07999999999999999
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "non_detection",
+            "probability": 0.22868698706881305
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "low",
+            "probability": 0.1541632285713315
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "medium",
+            "probability": 0.5076140864850736
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "high",
+            "probability": 0.029535697874781917
+          }
+        ],
+        "first": {
+          "band": "r",
+          "source": "anchor",
+          "window": 1
+        },
+        "information": 0.8407331286829961,
+        "minutes": 10.0
+      },
+      "adaptive_over_committed": 0.0,
+      "adaptive_over_rolling": 0.0,
+      "budget_minutes": 10,
+      "committed": {
+        "information": 0.8407331286829961,
+        "minutes": 10,
+        "plan": [
+          {
+            "band": "r",
+            "source": "anchor",
+            "window": 1
+          },
+          {
+            "band": "g",
+            "source": "ember",
+            "window": 2
+          }
+        ]
+      },
+      "flash_last_scored_window": 0,
+      "flash_weight": 1,
+      "rolling": {
+        "branches": [
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "missing",
+            "probability": 0.07999999999999999
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "non_detection",
+            "probability": 0.22868698706881305
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "low",
+            "probability": 0.1541632285713315
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "medium",
+            "probability": 0.5076140864850736
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "high",
+            "probability": 0.029535697874781917
+          }
+        ],
+        "first": {
+          "band": "r",
+          "source": "anchor",
+          "window": 1
+        },
+        "information": 0.8407331286829961,
+        "minutes": 10.0
+      }
+    },
+    {
+      "adaptive": {
+        "branches": [
+          {
+            "continuation": 0.8407331286829961,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 1
+            },
+            "outcome": "missing",
+            "probability": 0.15
+          },
+          {
+            "continuation": 0.8407331286829961,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 1
+            },
+            "outcome": "non_detection",
+            "probability": 0.02145898053426016
+          },
+          {
+            "continuation": 0.8407331286829961,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 1
+            },
+            "outcome": "low",
+            "probability": 0.13725718918001276
+          },
+          {
+            "continuation": 0.8407331286829961,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 1
+            },
+            "outcome": "medium",
+            "probability": 0.10354891040450583
+          },
+          {
+            "continuation": 0.8407331286829961,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 1
+            },
+            "outcome": "high",
+            "probability": 0.5877349198812212
+          }
+        ],
+        "first": {
+          "band": "g",
+          "source": "flash",
+          "window": 0
+        },
+        "information": 1.1141115802644597,
+        "minutes": 13.999999999999998
+      },
+      "adaptive_over_committed": 0.0,
+      "adaptive_over_rolling": 0.0,
+      "budget_minutes": 15,
+      "committed": {
+        "information": 1.1141115802644597,
+        "minutes": 14,
+        "plan": [
+          {
+            "band": "g",
+            "source": "flash",
+            "window": 0
+          },
+          {
+            "band": "r",
+            "source": "anchor",
+            "window": 1
+          },
+          {
+            "band": "g",
+            "source": "ember",
+            "window": 2
+          }
+        ]
+      },
+      "flash_last_scored_window": 0,
+      "flash_weight": 1,
+      "rolling": {
+        "branches": [
+          {
+            "continuation": 0.8407331286829961,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 1
+            },
+            "outcome": "missing",
+            "probability": 0.15
+          },
+          {
+            "continuation": 0.8407331286829961,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 1
+            },
+            "outcome": "non_detection",
+            "probability": 0.02145898053426016
+          },
+          {
+            "continuation": 0.8407331286829961,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 1
+            },
+            "outcome": "low",
+            "probability": 0.13725718918001276
+          },
+          {
+            "continuation": 0.8407331286829961,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 1
+            },
+            "outcome": "medium",
+            "probability": 0.10354891040450583
+          },
+          {
+            "continuation": 0.8407331286829961,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 1
+            },
+            "outcome": "high",
+            "probability": 0.5877349198812212
+          }
+        ],
+        "first": {
+          "band": "g",
+          "source": "flash",
+          "window": 0
+        },
+        "information": 1.1141115802644597,
+        "minutes": 13.999999999999998
+      }
+    },
+    {
+      "adaptive": {
+        "branches": [
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "missing",
+            "probability": 0.08
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "non_detection",
+            "probability": 0.13393292845559146
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "low",
+            "probability": 0.12372654335888919
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "medium",
+            "probability": 0.019025570788441262
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "high",
+            "probability": 0.6433149573970781
+          }
+        ],
+        "first": {
+          "band": "r",
+          "source": "flash",
+          "window": 0
+        },
+        "information": 1.5665488619869417,
+        "minutes": 10.0
+      },
+      "adaptive_over_committed": 2.220446049250313e-16,
+      "adaptive_over_rolling": 0.0,
+      "budget_minutes": 10,
+      "committed": {
+        "information": 1.5665488619869414,
+        "minutes": 10,
+        "plan": [
+          {
+            "band": "r",
+            "source": "flash",
+            "window": 0
+          },
+          {
+            "band": "g",
+            "source": "ember",
+            "window": 2
+          }
+        ]
+      },
+      "flash_last_scored_window": 0,
+      "flash_weight": 3,
+      "rolling": {
+        "branches": [
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "missing",
+            "probability": 0.08
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "non_detection",
+            "probability": 0.13393292845559146
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "low",
+            "probability": 0.12372654335888919
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "medium",
+            "probability": 0.019025570788441262
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "high",
+            "probability": 0.6433149573970781
+          }
+        ],
+        "first": {
+          "band": "r",
+          "source": "flash",
+          "window": 0
+        },
+        "information": 1.5665488619869417,
+        "minutes": 10.0
+      }
+    },
+    {
+      "adaptive": {
+        "branches": [
+          {
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "missing",
+            "probability": 0.08
+          },
+          {
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "non_detection",
+            "probability": 0.13393292845559146
+          },
+          {
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "low",
+            "probability": 0.12372654335888919
+          },
+          {
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "medium",
+            "probability": 0.019025570788441262
+          },
+          {
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "high",
+            "probability": 0.6433149573970781
+          }
+        ],
+        "first": {
+          "band": "r",
+          "source": "flash",
+          "window": 0
+        },
+        "information": 1.8391188375491934,
+        "minutes": 14.0
+      },
+      "adaptive_over_committed": 0.0,
+      "adaptive_over_rolling": 0.0,
+      "budget_minutes": 15,
+      "committed": {
+        "information": 1.8391188375491934,
+        "minutes": 14,
+        "plan": [
+          {
+            "band": "r",
+            "source": "flash",
+            "window": 0
+          },
+          {
+            "band": "g",
+            "source": "anchor",
+            "window": 2
+          },
+          {
+            "band": "g",
+            "source": "ember",
+            "window": 3
+          }
+        ]
+      },
+      "flash_last_scored_window": 0,
+      "flash_weight": 3,
+      "rolling": {
+        "branches": [
+          {
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "missing",
+            "probability": 0.08
+          },
+          {
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "non_detection",
+            "probability": 0.13393292845559146
+          },
+          {
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "low",
+            "probability": 0.12372654335888919
+          },
+          {
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "medium",
+            "probability": 0.019025570788441262
+          },
+          {
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "high",
+            "probability": 0.6433149573970781
+          }
+        ],
+        "first": {
+          "band": "r",
+          "source": "flash",
+          "window": 0
+        },
+        "information": 1.8391188375491934,
+        "minutes": 14.0
+      }
+    },
+    {
+      "adaptive": {
+        "branches": [
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "missing",
+            "probability": 0.08
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "non_detection",
+            "probability": 0.2806347194655534
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "low",
+            "probability": 0.05942399966458797
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "medium",
+            "probability": 0.01457623541983545
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "high",
+            "probability": 0.5653650454500232
+          }
+        ],
+        "first": {
+          "band": "r",
+          "source": "flash",
+          "window": 1
+        },
+        "information": 0.9803350784836269,
+        "minutes": 10.0
+      },
+      "adaptive_over_committed": 0.0,
+      "adaptive_over_rolling": 0.0,
+      "budget_minutes": 10,
+      "committed": {
+        "information": 0.9803350784836269,
+        "minutes": 10,
+        "plan": [
+          {
+            "band": "r",
+            "source": "flash",
+            "window": 1
+          },
+          {
+            "band": "g",
+            "source": "ember",
+            "window": 2
+          }
+        ]
+      },
+      "flash_last_scored_window": 1,
+      "flash_weight": 1,
+      "rolling": {
+        "branches": [
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "missing",
+            "probability": 0.08
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "non_detection",
+            "probability": 0.2806347194655534
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "low",
+            "probability": 0.05942399966458797
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "medium",
+            "probability": 0.01457623541983545
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "high",
+            "probability": 0.5653650454500232
+          }
+        ],
+        "first": {
+          "band": "r",
+          "source": "flash",
+          "window": 1
+        },
+        "information": 0.9803350784836269,
+        "minutes": 10.0
+      }
+    },
+    {
+      "adaptive": {
+        "branches": [
+          {
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "missing",
+            "probability": 0.15
+          },
+          {
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "non_detection",
+            "probability": 0.19556961224779823
+          },
+          {
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "low",
+            "probability": 0.09420143502864106
+          },
+          {
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "medium",
+            "probability": 0.1421929910608672
+          },
+          {
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "high",
+            "probability": 0.41803596166269347
+          }
+        ],
+        "first": {
+          "band": "g",
+          "source": "flash",
+          "window": 1
+        },
+        "information": 1.3146030019541535,
+        "minutes": 14.0
+      },
+      "adaptive_over_committed": 0.0,
+      "adaptive_over_rolling": 0.0,
+      "budget_minutes": 15,
+      "committed": {
+        "information": 1.3146030019541535,
+        "minutes": 14,
+        "plan": [
+          {
+            "band": "g",
+            "source": "flash",
+            "window": 1
+          },
+          {
+            "band": "r",
+            "source": "anchor",
+            "window": 2
+          },
+          {
+            "band": "g",
+            "source": "ember",
+            "window": 3
+          }
+        ]
+      },
+      "flash_last_scored_window": 1,
+      "flash_weight": 1,
+      "rolling": {
+        "branches": [
+          {
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "missing",
+            "probability": 0.15
+          },
+          {
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "non_detection",
+            "probability": 0.19556961224779823
+          },
+          {
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "low",
+            "probability": 0.09420143502864106
+          },
+          {
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "medium",
+            "probability": 0.1421929910608672
+          },
+          {
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "high",
+            "probability": 0.41803596166269347
+          }
+        ],
+        "first": {
+          "band": "g",
+          "source": "flash",
+          "window": 1
+        },
+        "information": 1.3146030019541535,
+        "minutes": 14.0
+      }
+    },
+    {
+      "adaptive": {
+        "branches": [
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "missing",
+            "probability": 0.08
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "non_detection",
+            "probability": 0.2806347194655534
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "low",
+            "probability": 0.05942399966458797
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "medium",
+            "probability": 0.01457623541983545
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "high",
+            "probability": 0.5653650454500232
+          }
+        ],
+        "first": {
+          "band": "r",
+          "source": "flash",
+          "window": 1
+        },
+        "information": 2.1895528383259495,
+        "minutes": 10.0
+      },
+      "adaptive_over_committed": 4.440892098500626e-16,
+      "adaptive_over_rolling": 0.0,
+      "budget_minutes": 10,
+      "committed": {
+        "information": 2.189552838325949,
+        "minutes": 10,
+        "plan": [
+          {
+            "band": "r",
+            "source": "flash",
+            "window": 1
+          },
+          {
+            "band": "g",
+            "source": "ember",
+            "window": 2
+          }
+        ]
+      },
+      "flash_last_scored_window": 1,
+      "flash_weight": 3,
+      "rolling": {
+        "branches": [
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "missing",
+            "probability": 0.08
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "non_detection",
+            "probability": 0.2806347194655534
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "low",
+            "probability": 0.05942399966458797
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "medium",
+            "probability": 0.01457623541983545
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "high",
+            "probability": 0.5653650454500232
+          }
+        ],
+        "first": {
+          "band": "r",
+          "source": "flash",
+          "window": 1
+        },
+        "information": 2.1895528383259495,
+        "minutes": 10.0
+      }
+    },
+    {
+      "adaptive": {
+        "branches": [
+          {
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "missing",
+            "probability": 0.08
+          },
+          {
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "non_detection",
+            "probability": 0.2806347194655534
+          },
+          {
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "low",
+            "probability": 0.05942399966458797
+          },
+          {
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "medium",
+            "probability": 0.01457623541983545
+          },
+          {
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "high",
+            "probability": 0.5653650454500232
+          }
+        ],
+        "first": {
+          "band": "r",
+          "source": "flash",
+          "window": 1
+        },
+        "information": 2.462122813888201,
+        "minutes": 14.0
+      },
+      "adaptive_over_committed": 0.0,
+      "adaptive_over_rolling": 0.0,
+      "budget_minutes": 15,
+      "committed": {
+        "information": 2.462122813888201,
+        "minutes": 14,
+        "plan": [
+          {
+            "band": "r",
+            "source": "flash",
+            "window": 1
+          },
+          {
+            "band": "g",
+            "source": "anchor",
+            "window": 2
+          },
+          {
+            "band": "g",
+            "source": "ember",
+            "window": 3
+          }
+        ]
+      },
+      "flash_last_scored_window": 1,
+      "flash_weight": 3,
+      "rolling": {
+        "branches": [
+          {
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "missing",
+            "probability": 0.08
+          },
+          {
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "non_detection",
+            "probability": 0.2806347194655534
+          },
+          {
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "low",
+            "probability": 0.05942399966458797
+          },
+          {
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "medium",
+            "probability": 0.01457623541983545
+          },
+          {
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "high",
+            "probability": 0.5653650454500232
+          }
+        ],
+        "first": {
+          "band": "r",
+          "source": "flash",
+          "window": 1
+        },
+        "information": 2.462122813888201,
+        "minutes": 14.0
+      }
+    },
+    {
+      "adaptive": {
+        "branches": [
+          {
+            "continuation": 0.4734135706860599,
+            "next": {
+              "band": "r",
+              "source": "ember",
+              "window": 3
+            },
+            "outcome": "missing",
+            "probability": 0.15
+          },
+          {
+            "continuation": 0.4734135706860599,
+            "next": {
+              "band": "r",
+              "source": "ember",
+              "window": 3
+            },
+            "outcome": "non_detection",
+            "probability": 0.27468183773832683
+          },
+          {
+            "continuation": 0.4734135706860599,
+            "next": {
+              "band": "r",
+              "source": "ember",
+              "window": 3
+            },
+            "outcome": "low",
+            "probability": 0.054368944832584316
+          },
+          {
+            "continuation": 0.4734135706860599,
+            "next": {
+              "band": "r",
+              "source": "ember",
+              "window": 3
+            },
+            "outcome": "medium",
+            "probability": 0.25606676138116413
+          },
+          {
+            "continuation": 0.4734135706860599,
+            "next": {
+              "band": "r",
+              "source": "ember",
+              "window": 3
+            },
+            "outcome": "high",
+            "probability": 0.26488245604792465
+          }
+        ],
+        "first": {
+          "band": "g",
+          "source": "flash",
+          "window": 2
+        },
+        "information": 0.9960648917538668,
+        "minutes": 10.0
+      },
+      "adaptive_over_committed": 0.0,
+      "adaptive_over_rolling": 0.0,
+      "budget_minutes": 10,
+      "committed": {
+        "information": 0.9960648917538668,
+        "minutes": 10,
+        "plan": [
+          {
+            "band": "g",
+            "source": "flash",
+            "window": 2
+          },
+          {
+            "band": "r",
+            "source": "ember",
+            "window": 3
+          }
+        ]
+      },
+      "flash_last_scored_window": 2,
+      "flash_weight": 1,
+      "rolling": {
+        "branches": [
+          {
+            "continuation": 0.4734135706860599,
+            "next": {
+              "band": "r",
+              "source": "ember",
+              "window": 3
+            },
+            "outcome": "missing",
+            "probability": 0.15
+          },
+          {
+            "continuation": 0.4734135706860599,
+            "next": {
+              "band": "r",
+              "source": "ember",
+              "window": 3
+            },
+            "outcome": "non_detection",
+            "probability": 0.27468183773832683
+          },
+          {
+            "continuation": 0.4734135706860599,
+            "next": {
+              "band": "r",
+              "source": "ember",
+              "window": 3
+            },
+            "outcome": "low",
+            "probability": 0.054368944832584316
+          },
+          {
+            "continuation": 0.4734135706860599,
+            "next": {
+              "band": "r",
+              "source": "ember",
+              "window": 3
+            },
+            "outcome": "medium",
+            "probability": 0.25606676138116413
+          },
+          {
+            "continuation": 0.4734135706860599,
+            "next": {
+              "band": "r",
+              "source": "ember",
+              "window": 3
+            },
+            "outcome": "high",
+            "probability": 0.26488245604792465
+          }
+        ],
+        "first": {
+          "band": "g",
+          "source": "flash",
+          "window": 2
+        },
+        "information": 0.9960648917538668,
+        "minutes": 10.0
+      }
+    },
+    {
+      "adaptive": {
+        "branches": [
+          {
+            "continuation": 0.9960648917538668,
+            "next": {
+              "band": "g",
+              "source": "flash",
+              "window": 2
+            },
+            "outcome": "missing",
+            "probability": 0.15
+          },
+          {
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "non_detection",
+            "probability": 0.19556961224779823
+          },
+          {
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "low",
+            "probability": 0.09420143502864106
+          },
+          {
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "medium",
+            "probability": 0.1421929910608672
+          },
+          {
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "high",
+            "probability": 0.41803596166269347
+          }
+        ],
+        "first": {
+          "band": "g",
+          "source": "flash",
+          "window": 1
+        },
+        "information": 1.3386492264494088,
+        "minutes": 14.0
+      },
+      "adaptive_over_committed": 0.0024903238278948248,
+      "adaptive_over_rolling": 0.002490323827895047,
+      "budget_minutes": 15,
+      "committed": {
+        "information": 1.336158902621514,
+        "minutes": 14,
+        "plan": [
+          {
+            "band": "r",
+            "source": "anchor",
+            "window": 1
+          },
+          {
+            "band": "g",
+            "source": "flash",
+            "window": 2
+          },
+          {
+            "band": "g",
+            "source": "ember",
+            "window": 3
+          }
+        ]
+      },
+      "flash_last_scored_window": 2,
+      "flash_weight": 1,
+      "rolling": {
+        "branches": [
+          {
+            "continuation": 0.8711519725009835,
+            "next": {
+              "band": "g",
+              "source": "flash",
+              "window": 2
+            },
+            "outcome": "missing",
+            "probability": 0.07999999999999999
+          },
+          {
+            "continuation": 0.8711519725009835,
+            "next": {
+              "band": "g",
+              "source": "flash",
+              "window": 2
+            },
+            "outcome": "non_detection",
+            "probability": 0.22868698706881305
+          },
+          {
+            "continuation": 0.8711519725009835,
+            "next": {
+              "band": "g",
+              "source": "flash",
+              "window": 2
+            },
+            "outcome": "low",
+            "probability": 0.1541632285713315
+          },
+          {
+            "continuation": 0.8711519725009835,
+            "next": {
+              "band": "g",
+              "source": "flash",
+              "window": 2
+            },
+            "outcome": "medium",
+            "probability": 0.5076140864850736
+          },
+          {
+            "continuation": 0.8711519725009835,
+            "next": {
+              "band": "g",
+              "source": "flash",
+              "window": 2
+            },
+            "outcome": "high",
+            "probability": 0.029535697874781917
+          }
+        ],
+        "first": {
+          "band": "r",
+          "source": "anchor",
+          "window": 1
+        },
+        "information": 1.3361589026215137,
+        "minutes": 14.0
+      }
+    },
+    {
+      "adaptive": {
+        "branches": [
+          {
+            "continuation": 1.567953963203421,
+            "next": {
+              "band": "g",
+              "source": "flash",
+              "window": 2
+            },
+            "outcome": "missing",
+            "probability": 0.08
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "non_detection",
+            "probability": 0.2806347194655534
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "low",
+            "probability": 0.05942399966458797
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "medium",
+            "probability": 0.01457623541983545
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "high",
+            "probability": 0.5653650454500232
+          }
+        ],
+        "first": {
+          "band": "r",
+          "source": "flash",
+          "window": 1
+        },
+        "information": 2.284931059497226,
+        "minutes": 10.0
+      },
+      "adaptive_over_committed": 0.09537822117127703,
+      "adaptive_over_rolling": 0.0,
+      "budget_minutes": 10,
+      "committed": {
+        "information": 2.189552838325949,
+        "minutes": 10,
+        "plan": [
+          {
+            "band": "r",
+            "source": "flash",
+            "window": 1
+          },
+          {
+            "band": "g",
+            "source": "ember",
+            "window": 2
+          }
+        ]
+      },
+      "flash_last_scored_window": 2,
+      "flash_weight": 3,
+      "rolling": {
+        "branches": [
+          {
+            "continuation": 1.567953963203421,
+            "next": {
+              "band": "g",
+              "source": "flash",
+              "window": 2
+            },
+            "outcome": "missing",
+            "probability": 0.08
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "non_detection",
+            "probability": 0.2806347194655534
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "low",
+            "probability": 0.05942399966458797
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "medium",
+            "probability": 0.01457623541983545
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "high",
+            "probability": 0.5653650454500232
+          }
+        ],
+        "first": {
+          "band": "r",
+          "source": "flash",
+          "window": 1
+        },
+        "information": 2.284931059497226,
+        "minutes": 10.0
+      }
+    },
+    {
+      "adaptive": {
+        "branches": [
+          {
+            "continuation": 2.164352418115799,
+            "next": {
+              "band": "r",
+              "source": "flash",
+              "window": 2
+            },
+            "outcome": "missing",
+            "probability": 0.15
+          },
+          {
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "non_detection",
+            "probability": 0.19556961224779823
+          },
+          {
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "low",
+            "probability": 0.09420143502864106
+          },
+          {
+            "continuation": 1.6579203059442957,
+            "next": {
+              "band": "r",
+              "source": "flash",
+              "window": 2
+            },
+            "outcome": "medium",
+            "probability": 0.1421929910608672
+          },
+          {
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "high",
+            "probability": 0.41803596166269347
+          }
+        ],
+        "first": {
+          "band": "g",
+          "source": "flash",
+          "window": 1
+        },
+        "information": 2.588490800632586,
+        "minutes": 14.0
+      },
+      "adaptive_over_committed": 0.12636798674438499,
+      "adaptive_over_rolling": 0.024915311503434623,
+      "budget_minutes": 15,
+      "committed": {
+        "information": 2.462122813888201,
+        "minutes": 14,
+        "plan": [
+          {
+            "band": "r",
+            "source": "flash",
+            "window": 1
+          },
+          {
+            "band": "g",
+            "source": "anchor",
+            "window": 2
+          },
+          {
+            "band": "g",
+            "source": "ember",
+            "window": 3
+          }
+        ]
+      },
+      "flash_last_scored_window": 2,
+      "flash_weight": 3,
+      "rolling": {
+        "branches": [
+          {
+            "continuation": 1.9164546146365975,
+            "next": {
+              "band": "g",
+              "source": "flash",
+              "window": 2
+            },
+            "outcome": "missing",
+            "probability": 0.08
+          },
+          {
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "non_detection",
+            "probability": 0.2806347194655534
+          },
+          {
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "low",
+            "probability": 0.05942399966458797
+          },
+          {
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "medium",
+            "probability": 0.01457623541983545
+          },
+          {
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "high",
+            "probability": 0.5653650454500232
+          }
+        ],
+        "first": {
+          "band": "r",
+          "source": "flash",
+          "window": 1
+        },
+        "information": 2.5635754891291516,
+        "minutes": 14.0
+      }
+    },
+    {
+      "adaptive": {
+        "branches": [
+          {
+            "continuation": 0.595688595366412,
+            "next": {
+              "band": "r",
+              "source": "flash",
+              "window": 3
+            },
+            "outcome": "missing",
+            "probability": 0.15
+          },
+          {
+            "continuation": 0.4734135706860599,
+            "next": {
+              "band": "r",
+              "source": "ember",
+              "window": 3
+            },
+            "outcome": "non_detection",
+            "probability": 0.27468183773832683
+          },
+          {
+            "continuation": 0.5351377113595581,
+            "next": {
+              "band": "r",
+              "source": "flash",
+              "window": 3
+            },
+            "outcome": "low",
+            "probability": 0.054368944832584316
+          },
+          {
+            "continuation": 0.4734135706860599,
+            "next": {
+              "band": "r",
+              "source": "ember",
+              "window": 3
+            },
+            "outcome": "medium",
+            "probability": 0.25606676138116413
+          },
+          {
+            "continuation": 0.4734135706860599,
+            "next": {
+              "band": "r",
+              "source": "ember",
+              "window": 3
+            },
+            "outcome": "high",
+            "probability": 0.26488245604792465
+          }
+        ],
+        "first": {
+          "band": "g",
+          "source": "flash",
+          "window": 2
+        },
+        "information": 1.0177620218550358,
+        "minutes": 10.0
+      },
+      "adaptive_over_committed": 0.021697130101169027,
+      "adaptive_over_rolling": 0.0,
+      "budget_minutes": 10,
+      "committed": {
+        "information": 0.9960648917538668,
+        "minutes": 10,
+        "plan": [
+          {
+            "band": "g",
+            "source": "flash",
+            "window": 2
+          },
+          {
+            "band": "r",
+            "source": "ember",
+            "window": 3
+          }
+        ]
+      },
+      "flash_last_scored_window": 3,
+      "flash_weight": 1,
+      "rolling": {
+        "branches": [
+          {
+            "continuation": 0.595688595366412,
+            "next": {
+              "band": "r",
+              "source": "flash",
+              "window": 3
+            },
+            "outcome": "missing",
+            "probability": 0.15
+          },
+          {
+            "continuation": 0.4734135706860599,
+            "next": {
+              "band": "r",
+              "source": "ember",
+              "window": 3
+            },
+            "outcome": "non_detection",
+            "probability": 0.27468183773832683
+          },
+          {
+            "continuation": 0.5351377113595581,
+            "next": {
+              "band": "r",
+              "source": "flash",
+              "window": 3
+            },
+            "outcome": "low",
+            "probability": 0.054368944832584316
+          },
+          {
+            "continuation": 0.4734135706860599,
+            "next": {
+              "band": "r",
+              "source": "ember",
+              "window": 3
+            },
+            "outcome": "medium",
+            "probability": 0.25606676138116413
+          },
+          {
+            "continuation": 0.4734135706860599,
+            "next": {
+              "band": "r",
+              "source": "ember",
+              "window": 3
+            },
+            "outcome": "high",
+            "probability": 0.26488245604792465
+          }
+        ],
+        "first": {
+          "band": "g",
+          "source": "flash",
+          "window": 2
+        },
+        "information": 1.0177620218550358,
+        "minutes": 10.0
+      }
+    },
+    {
+      "adaptive": {
+        "branches": [
+          {
+            "continuation": 0.8985542299196094,
+            "next": {
+              "band": "g",
+              "source": "flash",
+              "window": 2
+            },
+            "outcome": "missing",
+            "probability": 0.07999999999999999
+          },
+          {
+            "continuation": 0.8985542299196094,
+            "next": {
+              "band": "g",
+              "source": "flash",
+              "window": 2
+            },
+            "outcome": "non_detection",
+            "probability": 0.22868698706881305
+          },
+          {
+            "continuation": 0.8985542299196094,
+            "next": {
+              "band": "g",
+              "source": "flash",
+              "window": 2
+            },
+            "outcome": "low",
+            "probability": 0.1541632285713315
+          },
+          {
+            "continuation": 0.8985542299196094,
+            "next": {
+              "band": "g",
+              "source": "flash",
+              "window": 2
+            },
+            "outcome": "medium",
+            "probability": 0.5076140864850736
+          },
+          {
+            "continuation": 0.8985542299196094,
+            "next": {
+              "band": "g",
+              "source": "flash",
+              "window": 2
+            },
+            "outcome": "high",
+            "probability": 0.029535697874781917
+          }
+        ],
+        "first": {
+          "band": "r",
+          "source": "anchor",
+          "window": 1
+        },
+        "information": 1.3635611600401396,
+        "minutes": 14.0
+      },
+      "adaptive_over_committed": 0.024589681896050486,
+      "adaptive_over_rolling": 0.024589681896050486,
+      "budget_minutes": 15,
+      "committed": {
+        "information": 1.3389714781440891,
+        "minutes": 14,
+        "plan": [
+          {
+            "band": "r",
+            "source": "anchor",
+            "window": 1
+          },
+          {
+            "band": "g",
+            "source": "ember",
+            "window": 2
+          },
+          {
+            "band": "g",
+            "source": "flash",
+            "window": 3
+          }
+        ]
+      },
+      "flash_last_scored_window": 3,
+      "flash_weight": 1,
+      "rolling": {
+        "branches": [
+          {
+            "continuation": 0.8739645480235589,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "missing",
+            "probability": 0.07999999999999999
+          },
+          {
+            "continuation": 0.8739645480235589,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "non_detection",
+            "probability": 0.22868698706881305
+          },
+          {
+            "continuation": 0.8739645480235589,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "low",
+            "probability": 0.1541632285713315
+          },
+          {
+            "continuation": 0.8739645480235589,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "medium",
+            "probability": 0.5076140864850736
+          },
+          {
+            "continuation": 0.8739645480235589,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "high",
+            "probability": 0.029535697874781917
+          }
+        ],
+        "first": {
+          "band": "r",
+          "source": "anchor",
+          "window": 1
+        },
+        "information": 1.3389714781440891,
+        "minutes": 14.0
+      }
+    },
+    {
+      "adaptive": {
+        "branches": [
+          {
+            "continuation": 1.787065786099236,
+            "next": {
+              "band": "r",
+              "source": "flash",
+              "window": 3
+            },
+            "outcome": "missing",
+            "probability": 0.15
+          },
+          {
+            "continuation": 0.4734135706860599,
+            "next": {
+              "band": "r",
+              "source": "ember",
+              "window": 3
+            },
+            "outcome": "non_detection",
+            "probability": 0.27468183773832683
+          },
+          {
+            "continuation": 1.6054131340786744,
+            "next": {
+              "band": "r",
+              "source": "flash",
+              "window": 3
+            },
+            "outcome": "low",
+            "probability": 0.054368944832584316
+          },
+          {
+            "continuation": 0.4734135706860599,
+            "next": {
+              "band": "r",
+              "source": "ember",
+              "window": 3
+            },
+            "outcome": "medium",
+            "probability": 0.25606676138116413
+          },
+          {
+            "continuation": 0.4734135706860599,
+            "next": {
+              "band": "r",
+              "source": "ember",
+              "window": 3
+            },
+            "outcome": "high",
+            "probability": 0.26488245604792465
+          }
+        ],
+        "first": {
+          "band": "g",
+          "source": "flash",
+          "window": 2
+        },
+        "information": 2.29996098801406,
+        "minutes": 10.0
+      },
+      "adaptive_over_committed": 0.11040814968811086,
+      "adaptive_over_rolling": 0.015029928516833824,
+      "budget_minutes": 10,
+      "committed": {
+        "information": 2.189552838325949,
+        "minutes": 10,
+        "plan": [
+          {
+            "band": "r",
+            "source": "flash",
+            "window": 1
+          },
+          {
+            "band": "g",
+            "source": "ember",
+            "window": 2
+          }
+        ]
+      },
+      "flash_last_scored_window": 3,
+      "flash_weight": 3,
+      "rolling": {
+        "branches": [
+          {
+            "continuation": 1.567953963203421,
+            "next": {
+              "band": "g",
+              "source": "flash",
+              "window": 2
+            },
+            "outcome": "missing",
+            "probability": 0.08
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "non_detection",
+            "probability": 0.2806347194655534
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "low",
+            "probability": 0.05942399966458797
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "medium",
+            "probability": 0.01457623541983545
+          },
+          {
+            "continuation": 0.37572619856246586,
+            "next": {
+              "band": "g",
+              "source": "ember",
+              "window": 2
+            },
+            "outcome": "high",
+            "probability": 0.5653650454500232
+          }
+        ],
+        "first": {
+          "band": "r",
+          "source": "flash",
+          "window": 1
+        },
+        "information": 2.284931059497226,
+        "minutes": 10.0
+      }
+    },
+    {
+      "adaptive": {
+        "branches": [
+          {
+            "continuation": 2.29996098801406,
+            "next": {
+              "band": "g",
+              "source": "flash",
+              "window": 2
+            },
+            "outcome": "missing",
+            "probability": 0.15
+          },
+          {
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "non_detection",
+            "probability": 0.19556961224779823
+          },
+          {
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "low",
+            "probability": 0.09420143502864106
+          },
+          {
+            "continuation": 1.7522534056721792,
+            "next": {
+              "band": "g",
+              "source": "flash",
+              "window": 2
+            },
+            "outcome": "medium",
+            "probability": 0.1421929910608672
+          },
+          {
+            "continuation": 0.8357567284521643,
+            "next": {
+              "band": "r",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "high",
+            "probability": 0.41803596166269347
+          }
+        ],
+        "first": {
+          "band": "g",
+          "source": "flash",
+          "window": 1
+        },
+        "information": 2.622245591723676,
+        "minutes": 14.0
+      },
+      "adaptive_over_committed": 0.16012277783547502,
+      "adaptive_over_rolling": 0.04069792714895604,
+      "budget_minutes": 15,
+      "committed": {
+        "information": 2.462122813888201,
+        "minutes": 14,
+        "plan": [
+          {
+            "band": "r",
+            "source": "flash",
+            "window": 1
+          },
+          {
+            "band": "g",
+            "source": "anchor",
+            "window": 2
+          },
+          {
+            "band": "g",
+            "source": "ember",
+            "window": 3
+          }
+        ]
+      },
+      "flash_last_scored_window": 3,
+      "flash_weight": 3,
+      "rolling": {
+        "branches": [
+          {
+            "continuation": 2.1411068077062083,
+            "next": {
+              "band": "g",
+              "source": "flash",
+              "window": 2
+            },
+            "outcome": "missing",
+            "probability": 0.08
+          },
+          {
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "non_detection",
+            "probability": 0.2806347194655534
+          },
+          {
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "low",
+            "probability": 0.05942399966458797
+          },
+          {
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "medium",
+            "probability": 0.01457623541983545
+          },
+          {
+            "continuation": 0.6482961741247177,
+            "next": {
+              "band": "g",
+              "source": "anchor",
+              "window": 2
+            },
+            "outcome": "high",
+            "probability": 0.5653650454500232
+          }
+        ],
+        "first": {
+          "band": "r",
+          "source": "flash",
+          "window": 1
+        },
+        "information": 2.58154766457472,
+        "minutes": 14.0
+      }
+    }
+  ],
+  "schema": "gnn-transients/scientific-deadline-extension-v1"
+}

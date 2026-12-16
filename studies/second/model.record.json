@@ -1,0 +1,354 @@
+{
+  "compliance": {
+    "errors": [],
+    "valid": true
+  },
+  "compliant": true,
+  "extraction": {
+    "A_matrix": null,
+    "B_matrix": null,
+    "C_vector": null,
+    "D_vector": null,
+    "E_vector": null,
+    "action_variables": [],
+    "adapter_notes": [],
+    "connections": [
+      [
+        "population_classes",
+        ">",
+        "spectroscopic_sample"
+      ],
+      [
+        "spectroscopic_sample",
+        ">",
+        "prevalence_estimate"
+      ],
+      [
+        "prevalence_estimate",
+        ">",
+        "outcome"
+      ],
+      [
+        "population_classes",
+        ">",
+        "outcome"
+      ]
+    ],
+    "control_factors": [],
+    "dimension_provenance": {
+      "num_actions": {
+        "source": "default",
+        "value": 3
+      },
+      "num_observations": {
+        "source": "default",
+        "value": 3
+      },
+      "num_states": {
+        "source": "default",
+        "value": 3
+      },
+      "num_timesteps": {
+        "source": "default",
+        "value": null
+      }
+    },
+    "equations": "spectroscopic_sample=observe(population_classes)\nprevalence_estimate=decide(spectroscopic_sample)\noutcome=score(population_classes,prevalence_estimate)",
+    "extraction_schema_version": "1.0.0",
+    "gnn_section": "ActInfPOMDP",
+    "gnn_version": "2026.12.12",
+    "initial_parameterization": {
+      "bright_follow": 0.82,
+      "faint_follow": 0.34,
+      "population": 160,
+      "prevalence": 0.22,
+      "rapid_bright": 0.3,
+      "rapid_efficiency": 0.7,
+      "slow_bright": 0.64
+    },
+    "matrices": {},
+    "matrix_provenance": {},
+    "model_annotation": "Can calibrated follow-up propensities recover the rapid-transient population fraction? Inverse inclusion weights correct dependence of spectroscopic follow-up on class and brightness. Each node carries one structured episode. The score node is restricted to evaluation.",
+    "model_kind": "discrete",
+    "model_name": "Transient prevalence under spectroscopic selection",
+    "model_parameters": {},
+    "num_actions": 3,
+    "num_control_factors": 0,
+    "num_observation_modalities": 1,
+    "num_observations": 3,
+    "num_state_factors": 1,
+    "num_states": 3,
+    "num_timesteps": null,
+    "observation_modalities": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "index": 0,
+        "name": "outcome",
+        "role": "factor",
+        "size": 1,
+        "type": "float"
+      }
+    ],
+    "observation_variables": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "outcome",
+        "type": "float"
+      }
+    ],
+    "ontology_mapping": {
+      "outcome": "Outcome",
+      "population_classes": "HiddenState",
+      "prevalence_estimate": "Action",
+      "spectroscopic_sample": "Observation"
+    },
+    "passive_model": false,
+    "state_factors": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "index": 1,
+        "name": "spectroscopic_sample",
+        "role": "factor",
+        "size": 1,
+        "type": "float"
+      }
+    ],
+    "state_variables": [
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "population_classes",
+        "type": "float"
+      },
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "spectroscopic_sample",
+        "type": "float"
+      },
+      {
+        "comment": null,
+        "dimensions": [
+          1
+        ],
+        "name": "prevalence_estimate",
+        "type": "float"
+      }
+    ],
+    "time": "Dynamic\nDiscreteTime\nModelTimeHorizon=1"
+  },
+  "extraction_errors": [],
+  "gnn": {
+    "commit": "65363ceda82a1ee5e048e307bef96078de625829",
+    "version": "2026.12.12"
+  },
+  "model": {
+    "annotation": "Can calibrated follow-up propensities recover the rapid-transient population fraction? Inverse inclusion weights correct dependence of spectroscopic follow-up on class and brightness. Each node carries one structured episode. The score node is restricted to evaluation.",
+    "connections": [
+      {
+        "sources": [
+          "population_classes"
+        ],
+        "targets": [
+          "spectroscopic_sample"
+        ],
+        "type": "directed"
+      },
+      {
+        "sources": [
+          "spectroscopic_sample"
+        ],
+        "targets": [
+          "prevalence_estimate"
+        ],
+        "type": "directed"
+      },
+      {
+        "sources": [
+          "prevalence_estimate"
+        ],
+        "targets": [
+          "outcome"
+        ],
+        "type": "directed"
+      },
+      {
+        "sources": [
+          "population_classes"
+        ],
+        "targets": [
+          "outcome"
+        ],
+        "type": "directed"
+      }
+    ],
+    "gnn_section": "ActInfPOMDP",
+    "name": "Transient prevalence under spectroscopic selection",
+    "ontology": {
+      "outcome": "Outcome",
+      "population_classes": "HiddenState",
+      "prevalence_estimate": "Action",
+      "spectroscopic_sample": "Observation"
+    },
+    "parameters": [
+      {
+        "name": "population",
+        "section": "InitialParameterization",
+        "value": 160
+      },
+      {
+        "name": "prevalence",
+        "section": "InitialParameterization",
+        "value": 0.22
+      },
+      {
+        "name": "rapid_bright",
+        "section": "InitialParameterization",
+        "value": 0.3
+      },
+      {
+        "name": "slow_bright",
+        "section": "InitialParameterization",
+        "value": 0.64
+      },
+      {
+        "name": "faint_follow",
+        "section": "InitialParameterization",
+        "value": 0.34
+      },
+      {
+        "name": "bright_follow",
+        "section": "InitialParameterization",
+        "value": 0.82
+      },
+      {
+        "name": "rapid_efficiency",
+        "section": "InitialParameterization",
+        "value": 0.7
+      }
+    ],
+    "section_order": [
+      "GNNSection",
+      "GNNVersionAndFlags",
+      "ModelName",
+      "ModelAnnotation",
+      "StateSpaceBlock",
+      "Connections",
+      "InitialParameterization",
+      "Equations",
+      "Time",
+      "ActInfOntologyAnnotation",
+      "Footer"
+    ],
+    "sections": {
+      "Equations": "spectroscopic_sample=observe(population_classes)\nprevalence_estimate=decide(spectroscopic_sample)\noutcome=score(population_classes,prevalence_estimate)",
+      "Footer": "The episode unfolds inside the declared operators. This graph describes the information available at their boundaries.",
+      "Time": "Dynamic\nDiscreteTime\nModelTimeHorizon=1"
+    },
+    "variables": [
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "population_classes",
+        "var_type": "hidden_state"
+      },
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "spectroscopic_sample",
+        "var_type": "hidden_state"
+      },
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "prevalence_estimate",
+        "var_type": "hidden_state"
+      },
+      {
+        "data_type": "float",
+        "declaration": "1,type=float",
+        "description": null,
+        "dimensions": [
+          1
+        ],
+        "name": "outcome",
+        "var_type": "observation"
+      }
+    ],
+    "version_flags": "GNN v1"
+  },
+  "model_kinds": [
+    "structural"
+  ],
+  "model_kinds_error": null,
+  "ontology_resolution": {
+    "labels": {
+      "Action": {
+        "identifier": "term-action",
+        "ontology_term": "Action",
+        "status": "resolved"
+      },
+      "HiddenState": {
+        "identifier": "term-hidden-state",
+        "ontology_term": "Hidden State",
+        "status": "resolved"
+      },
+      "Observation": {
+        "identifier": "term-observation",
+        "ontology_term": "Observation",
+        "status": "resolved"
+      },
+      "Outcome": {
+        "identifier": null,
+        "ontology_term": null,
+        "status": "not_declared"
+      }
+    },
+    "pin_commit": "ad808b12d51ec990227d52c528f62db36dfd54bc",
+    "problem": null,
+    "release": "v5",
+    "sha256": "a63f6ab25d8f3ba8fb7922913ad9a39e02949ba09329ff8113381bb35c57a2e0",
+    "verified": true
+  },
+  "parse": {
+    "errors": [],
+    "success": true,
+    "warnings": []
+  },
+  "schema": "gnn-model-record/v1",
+  "source": {
+    "bytes": 1393,
+    "name": "model.gnn.md",
+    "sha256": "sha256:3b0a4fba2a7bc984f63c4e85427c3308662539a4413904d72811c64fd78242e4"
+  },
+  "typecheck": {
+    "errors": [],
+    "valid": true,
+    "warnings": []
+  }
+}

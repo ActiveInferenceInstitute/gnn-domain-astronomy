@@ -1,0 +1,13 @@
+{
+  "id": "06",
+  "repository": "gnn-domain-astronomy",
+  "historical": "gnn-transients",
+  "branch": "codex/06-transients",
+  "case": "06-transients",
+  "baseline": "cf4ed9d42e65afaf255c87bc436c384f5caec524",
+  "studies": [
+    "primary",
+    "second"
+  ],
+  "capabilities": []
+}

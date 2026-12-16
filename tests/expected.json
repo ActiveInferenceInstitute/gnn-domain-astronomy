@@ -1,0 +1,13 @@
+{
+  "case": "06-transients",
+  "metrics": {
+    "first_posterior": 0.479166666667,
+    "last_posterior": 0.086416915652,
+    "prediction": 0.47,
+    "sequence_probability": 0.1670784
+  },
+  "repository": "gnn-transients",
+  "schema": "gnn-research/reference-v1",
+  "source_sha256": "b6361a0d0bbc1802e02b0ee759bb7dccaa33c387ce139de60398fae82abb854d",
+  "stage": "synthetic"
+}

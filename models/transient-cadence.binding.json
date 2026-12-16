@@ -1,0 +1,35 @@
+{
+  "axes": {
+    "band": 2,
+    "class": 2,
+    "outcome": 5,
+    "phase": 2,
+    "source": 3,
+    "window": 6
+  },
+  "clock": {
+    "rule": "replay.run",
+    "unit": "minute",
+    "window_minutes": 6
+  },
+  "config_schema": "gnn-transients/cadence-v1",
+  "configuration": "fixtures/small.json",
+  "decisions": {
+    "classify": "classify.terminal",
+    "observe": "schedule.validate_schedule",
+    "wait": "replay.run"
+  },
+  "factors": {
+    "action": "schedule.decide",
+    "classification": "classify.terminal",
+    "flux": "lightcurves.expected_flux",
+    "kind": "Config.classes, Source.class_prior, lightcurves.generate",
+    "phase": "Config.phases, Source.phase_prior, lightcurves.generate",
+    "photometry": "Band.sigma, Band.edges, Band.missing_probability, classify.channel, Reading.from_public",
+    "remaining": "Config.budget_minutes, schedule.PublicView.remaining_minutes",
+    "visibility": "Source.first, Source.last, lightcurves.cadence",
+    "window": "Config.windows, Config.window_minutes, schedule.PublicView.window"
+  },
+  "schema": "gnn-transients/model-binding-v1",
+  "source_sha256": "0a383538713573e5670c1b8b773f9311c0a690824f5838e61108e888603220a6"
+}

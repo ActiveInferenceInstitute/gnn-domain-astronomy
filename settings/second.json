@@ -1,0 +1,11 @@
+{
+  "development": {
+    "rapid_efficiency": 1,
+    "slow_bright": 0.3
+  },
+  "mechanism": {},
+  "stress": {
+    "faint_follow": 0.07,
+    "rapid_efficiency": 0.5
+  }
+}

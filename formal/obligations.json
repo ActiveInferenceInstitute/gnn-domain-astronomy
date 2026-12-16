@@ -1,0 +1,18 @@
+{
+  "primary": {
+    "assumptions": "(t lag deadline : ℕ) (h : lag ≤ deadline)",
+    "model": "4fd73283b81a66f3abebc8564ca8a9254cdc9c0feb8f588860e58b3e1f9cf3dd",
+    "scope": "Conditional arithmetic or set identity. The executable implementation and scientific premises require separate checks.",
+    "theorems": [
+      "ValidationAstronomy.last_usable_exposure"
+    ]
+  },
+  "second": {
+    "assumptions": "(mass rate : ℝ) (h : 0 < rate)",
+    "model": "3b0a4fba2a7bc984f63c4e85427c3308662539a4413904d72811c64fd78242e4",
+    "scope": "Conditional arithmetic or set identity. The executable implementation and scientific premises require separate checks.",
+    "theorems": [
+      "ValidationAstronomy.selection_recovers_mass"
+    ]
+  }
+}

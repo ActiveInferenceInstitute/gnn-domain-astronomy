@@ -1,0 +1,35 @@
+{
+  "action": "prevalence_estimate",
+  "baseline": "spectroscopic_fraction",
+  "direction": "min",
+  "latent": "population_classes",
+  "limitation": "The joint selection function is treated as independently calibrated and classification is noiseless.",
+  "mechanism": "Inverse inclusion weights correct dependence of spectroscopic follow-up on class and brightness.",
+  "name": "Transient prevalence under spectroscopic selection",
+  "observation": "spectroscopic_sample",
+  "parameters": {
+    "bright_follow": 0.82,
+    "faint_follow": 0.34,
+    "population": 160,
+    "prevalence": 0.22,
+    "rapid_bright": 0.3,
+    "rapid_efficiency": 0.7,
+    "slow_bright": 0.64
+  },
+  "proposal": "weighted_fraction",
+  "question": "Can calibrated follow-up propensities recover the rapid-transient population fraction?",
+  "recovery": "Absolute error against the realized full-field rapid-transient fraction.",
+  "settings": {
+    "development": {
+      "rapid_efficiency": 1,
+      "slow_bright": 0.3
+    },
+    "mechanism": {},
+    "stress": {
+      "faint_follow": 0.07,
+      "rapid_efficiency": 0.5
+    }
+  },
+  "stress": "A steep faint-source completeness drop leaves very few selected rare transients.",
+  "unit": "squared prevalence error per survey field"
+}

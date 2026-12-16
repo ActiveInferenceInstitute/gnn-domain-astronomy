@@ -1,0 +1,133 @@
+# Interpretation of the original control
+
+The main cadence gives rolling replanning and full contingency enough flexibility to choose the same policy despite correlated weather and uncertain source properties. The contrast with myopic scheduling shows that planning ahead can help even when explicitly planning future branches adds no value. A value for the single retry branch and equality of two overall scheduling policies can both occur because the former holds the rest of the decision pattern fixed.
+
+The synthetic grid, categorical flux bins and weather model make exact planning feasible. Real weather can vary by field and telescope, and cloudy conditions can produce partially usable measurements. Costs for a wrong rapid or slow classification may differ, and alert streams have more source varieties and time windows. This study uses equal target losses and a specified abstention cost. It cannot establish recall for rare transients under operational weather or class priors.
+
+An empirical replay should freeze catalog and alert versions, observability windows, processing delays and the target deadlines before releasing each observation to the scheduler. Use time-ordered observations and hold out nights or fields to preserve shared weather dependence. Retain nonrequests, pending visits, outages and clear nondetections as distinct records. Evaluate decision loss, coverage and class-wise calibration with whole observing runs as the uncertainty units. Comparing unexecuted exposures will require a validated observation model or an approved randomized allocation of spare follow-up slots.
+
+# Two linked experiments
+
+The first experiment isolates a mechanism in the original problem. The second asks a distinct question with a new observation and decision model. Both use synthetic worlds. The development sample comprises 64 seeds. Two held-out settings reuse 128 new seeds, so estimates across these settings are dependent. Each contrast uses a single paired difference per world. A world containing multiple agents, events or factorial cells contributes one observation.
+
+## Contingent telescope scheduling with delayed releases
+
+A follow-up queue can commit scarce exposures before it knows which measurements will return in time. We ask when the first observing choice changes if the telescope plans for those contingencies. A finite simulator contains two independent transient classes, one telescope, and four observing slots. The sources have separate classification deadlines. A paid exposure returns a binary photometric indicator in clear weather. Conditional on class, source, and slot, exposure errors are independent. In the stress setting, the photometric indicator becomes less discriminating with age. The weather process either retains its current state or redraws from the stationary clear fraction.
+
+$$
+\Pr(W_{t+1}=1\mid W_t=w)=\rho w+(1-\rho)\pi
+$$ {#eq:m5736d24bb34b}
+
+For a source with posterior class probability $q$, the terminal decision incurs the least expected loss among either classification and abstention, namely $\min(q,1-q,c_a)$ for abstention loss $c_a$. Both planners observe the current weather and condition on acquired measurements whose release clock has elapsed. The planner knows the release delay and drops options whose releases would miss a deadline. The rolling arm optimizes an open-loop schedule, executes its first choice, and recalculates at the next slot. The contingent arm evaluates decision branches for future weather and releases before selecting the current exposure. Both arms pay the same cost per exposure and obey the same cap.
+
+The comparison uses matched classes, weather paths and potential measurements. A single-exposure development condition limits the use of contingent retries. The mechanism condition allows a second exposure. The stress condition increases weather persistence and release lag while tightening the early deadline. We expect the additional exposure to reveal more policy differences, while long lags and tight deadlines should narrow the set of actionable branches. The simulation estimates realized loss and posterior error under calibrated channels. For empirical validation, independently calibrate release delays and class-conditional photometry on earlier seasons, then evaluate fixed-cap policies against chronological logs from held-out objects and nights. Weather outages and failed releases must remain in the denominator. [@almualla2020]
+
+### Paired estimates
+
+The comparator is rolling. The proposed rule is contingent. The score measures classification, abstention and exposure loss per queue, with lower scores preferred. The difference subtracts the comparator from the proposed rule. The last column counts identical scores.
+
+| Setting | Worlds | Comparator | Proposed | Difference | Paired SE | Ties |
+|:---|---:|---:|---:|---:|---:|---:|
+| Development | 64 | 0.4268 | 0.4268 | 0 | 0 | 64 |
+| Mechanism | 128 | 0.4454 | 0.4532 | 0.007812 | 0.03269 | 66 |
+| Stress | 128 | 0.4684 | 0.4684 | 0 | 0 | 128 |
+
+All realized scores coincide under stress. The proposed rule improves the score in 0 stress worlds and worsens it in 0. Stored decision records differ in 0 worlds. The recovery measure is defined as follows. Mean absolute posterior error at the two classification deadlines. Its stress means are 0.4155 for the comparator and 0.4155 for the proposal.
+
+Two sources and a calibrated symmetric binary photometric channel omit class-dependent censoring.
+
+## Estimating transient prevalence from selected spectra
+
+Spectroscopic samples support class labels for a subset of a survey's detections. Their class proportions can differ from those of the detected population when follow-up favors bright sources and classification completeness varies by type. This simulation asks whether external calibration of both selection factors recovers the rapid-transient fraction in a new field. The target population is the field's detected transients. This population quantity serves a different scientific goal from class-probability scoring in the PLAsTiCC challenge [@malz2019]. The simulator generates rapid or slow classes and bright or faint strata conditional on each class. Each object independently enters the spectroscopic sample with a calibrated inclusion probability (pi_{kb}) for its class (k) and brightness stratum (b).
+
+$$
+\widehat\theta =
+\frac{\sum_b N_{1b}/\pi_{1b}}
+     {\sum_{k,b} N_{kb}/\pi_{kb}}
+$$ {#eq:mcb9f22ac0983}
+
+The policy sees (N_{kb}), the counts with released spectroscopic labels. The weighted estimate divides each cell count by its inclusion probability before forming a fraction. The baseline computes the rapid fraction directly from the same spectra. Both use the same fixed fallback when a field yields zero spectra. The shared target is the generating prevalence under squared error, and the recovery diagnostic compares the estimate with the realized fraction in the complete simulated field.
+
+The development law makes the selected fraction representative in expectation by equating the two brightness mixes and removing the class penalty. The mechanistic contrast introduces class-dependent brightness and lower rapid-source completeness. The stress condition reduces the probability of obtaining a faint spectrum to test whether sparse, high-weight observations offset the correction. Inverse inclusion weights recover each population cell in expectation under positive calibrated inclusion. The ratio of those corrected totals can retain finite-sample bias and increasing variance in sparse fields.
+
+An empirical validation would estimate inclusion on a separate, probability-sampled follow-up subset, including failed targets, then freeze that calibration before comparing estimates on held-out survey fields. A small adjudicated sample of faint sources could directly test whether the extrapolation is supported at the lower completeness boundary. The simulation assumes exact class labels and independent selection after stratification.
+
+### Paired estimates
+
+The comparator is spectroscopic fraction. The proposed rule is weighted fraction. The score measures squared prevalence error per survey field, with lower scores preferred. The difference subtracts the comparator from the proposed rule. The last column counts identical scores.
+
+| Setting | Worlds | Comparator | Proposed | Difference | Paired SE | Ties |
+|:---|---:|---:|---:|---:|---:|---:|
+| Development | 64 | 0.002298 | 0.002605 | 0.0003071 | 0.0002337 | 0 |
+| Mechanism | 128 | 0.008609 | 0.00364 | -0.004969 | 0.0007477 | 0 |
+| Stress | 128 | 0.02213 | 0.01613 | -0.006 | 0.001938 | 3 |
+
+Under stress the mean favors the proposed rule. The proposed rule improves the score in 102 stress worlds and worsens it in 23. Stored decision records differ in 125 worlds. The recovery measure is defined as follows. Absolute error against the realized full-field rapid-transient fraction. Its stress means are 0.149 for the comparator and 0.1004 for the proposal.
+
+The joint selection function is treated as independently calibrated and classification is noiseless.
+
+## Interpreting the contrasts
+
+In [@fig:paired], a positive value favors the proposed policy after orienting each outcome to its preferred direction. Intervals describe Monte Carlo uncertainty under each specified generator. Reusing a seed across settings need not preserve every draw when program branches change. The intervals do not address model misspecification, repeated comparisons or uncertainty about real population parameters. A tie in a finite simulation leaves open differences on other histories.
+
+![Squares show the original 128 pairs and circles the 512 new pairs. Whiskers extend 1.96 paired standard errors either side of each mean. Panels use different units.](figures/paired.png){#fig:paired width=100% fig-alt="Original and independently generated estimates under mechanism and stress. Positive differences favor the proposed rule."}
+
+## How the advantage changes under stress
+
+A score improvement counts as a win. We estimate the chance of a decisive pair and, conditional on a difference, the chance of a win. Both probabilities have independent symmetric beta priors with half-unit shapes. The table gives the posterior predictive probability of a win in a fresh simulation under each setting. When every pair ties, the conditional win probability stays at its prior.
+
+For the magnitude comparison we orient each score difference $g$ so positive favors the proposal. We keep the same seed label $i$ across the two settings and calculate
+
+$$
+s_i=g_{i,\mathrm{stress}}-g_{i,\mathrm{mechanism}}.
+$$ {#eq:md0883ca386be}
+
+Shift is the mean of these changes in each study’s own score units. SD is the posterior standard deviation of the mean under uniform simplex weights on the observed seed labels. It describes sensitivity to their relative weights and cannot capture outcomes absent from the simulations.
+
+| Study | Mechanism | Stress | Shift | SD |
+|:---|---:|---:|---:|---:|
+| Schedule | 0.2192 | 0.001938 | 0.007812 | 0.03243 |
+| Prevalence | 0.7761 | 0.7914 | 0.001031 | 0.001794 |
+
+Every stressed scheduling pair ties. The apparent scheduling disadvantage in the first sample disappears under stress. Full enumeration below reverses the original ranking under the mechanism law. It offers no evidence that contingent scheduling improves the stress outcome. Selection correction retains a positive average benefit for population inference. That contrast depends on the inclusion model for faint sources, which requires independent completeness measurements.
+
+JAX computes the paired moments and predictive probabilities [@jaxteam]. RxInfer independently fits both probability factors [@bagaev2023]. Both use the same outcome records. Agreement checks the computations, while the simulation assumptions require separate validation.
+
+# Independent validation
+
+Enumerating all possible scheduling histories puts the expected saving at just 0.000231 per queue. Population estimation remains sensitive to the completeness model for faint objects. In the following table, study I measures classification and exposure loss and study II measures squared prevalence error. A positive gain favors the proposed policy. Each row has 512 paired comparisons. SE denotes the Monte Carlo standard error.
+
+| Study and setting | Gain | SE | Wins | Ties | Losses |
+|:---|---:|---:|---:|---:|---:|
+| I · mechanism | 0.02588 | 0.01368 | 101 | 323 | 88 |
+| I · stress | 0 | 0 | 0 | 512 | 0 |
+| II · mechanism | 0.00655 | 0.0003013 | 440 | 0 | 72 |
+| II · stress | 0.006155 | 0.00099 | 420 | 2 | 90 |
+
+## Study I. Scheduling with delayed photometry
+
+The Zwicky Transient Facility scheduler assigns targets to observing blocks over a night and controls exposure counts and filter changes [@bellm2019scheduler]. The present model holds telescope logistics fixed and asks how a measurement released between decisions changes expected classification loss. Scheduling gains here are expressed in that loss, so they do not imply a higher survey speed.
+
+Four class assignments, sixteen weather paths and 256 potential reading arrays give 16,384 histories per setting. Summing their probabilities as rational numbers yields unit mass. The validation applies the implemented policies with their existing numerical tie rules and weighs the resulting costs exactly. Neither scheduler receives unreleased photometry.
+
+For the mechanism setting, population losses are 0.43869305 for rolling and 0.43846246 for contingent scheduling. The contingent saving of 0.00023059 reverses the observed disadvantage in the historical sample. Its probability of improving the outcome is 0.17395 and its probability of worsening it is 0.19809. Larger favorable changes compensate for their lower frequency. In development and stress the full decision records agree on every history. Under these discrete laws the probability of a win in either condition is zero, even when a fitted model assigns positive predictive mass to an unseen win.
+
+A prospective telescope comparison should log forecast revisions, release times and missed exposures. Hold out observing nights and evaluate both schedules against a separately calibrated weather and detection model before requesting a randomized allocation of time.
+
+Stress changed the mean gain by -0.02588 (paired SE 0.01368). The complete policy outputs differed in 393 mechanism worlds and 0 stress worlds. The recovery endpoint was mean absolute posterior error at the two classification deadlines. Its proposed-minus-comparator contrast was -0.0112 under the mechanism and 0 under stress.
+
+Changing the symmetric beta shape from one half to one changed the predicted probability of a stress win from 0.0004873 to 0.0009728. Both positive estimates come entirely from smoothing. No stress win or loss was observed.
+
+## Study II. Transient prevalence under spectroscopic selection
+
+Horvitz and Thompson showed how unequal inclusion probabilities enter estimation of population totals [@horvitz1952]. Here the rapid and overall counts are estimated separately and divided. The denominator is random, so unbiased estimation of either total does not guarantee an unbiased ratio or accurate interval coverage.
+
+A joint multinomial generator draws class, brightness and inclusion together for each object. The primary quadratic loss concerns the generating prevalence. The recovery diagnostic concerns the realized class fraction in the field, which fluctuates around that prevalence even under full follow-up.
+
+A sensitivity check multiplies the assumed efficiency for rapid objects by 0.6, 1 or 1.4 without changing the underlying fields. For each of 64 development fields it also computes a nominal 95 percent normal interval for the generating prevalence using the linearized inverse-probability ratio and zero weight for objects lacking spectra. All fields support an interval. With correct efficiency the interval covers the generating value in 59 of 64 mechanism fields and 36 of 64 stress fields. A rare class with large weights can be absent from the spectroscopic sample. The estimated variance can then be misleadingly small. These frequencies diagnose the approximation over a limited development experiment.
+
+A calibration program would assign some faint objects to deeper follow-up independently of the routine selection process. Compare estimated efficiency by brightness and class, then measure bias and coverage across independently observed sky regions.
+
+Stress changed the mean gain by -0.0003953 (paired SE 0.0009295). The complete policy outputs differed in 512 mechanism worlds and 510 stress worlds. The recovery endpoint was absolute error against the realized full-field rapid-transient fraction. Its proposed-minus-comparator contrast was -0.05454 under the mechanism and -0.04165 under stress.
+
+Changing the symmetric beta shape from one half to one changed the predicted probability of a stress win from 0.8189 to 0.8175.

@@ -1,0 +1,24 @@
+{
+  "arms": [
+    "rolling",
+    "contingent"
+  ],
+  "design": "104dd0f3bb58e4d94c206e9be5f757f29c46d3cf01ad19d633c677278c6aa382",
+  "inference": "mean, paired Monte Carlo SE, symmetric beta shapes 0.5 and 1",
+  "metric": "classification, abstention and exposure loss per queue",
+  "n": 512,
+  "orientation": "min",
+  "phases": [
+    "mechanism",
+    "stress"
+  ],
+  "plan": "acd26b9d1f65f093d3652c0e6a06982676b28e80d96ec13d6c8f91d151ac82e8",
+  "preregistration": "7bec05e99c5821373ba5b29b1073f587133b1cc556bd352256ddbed5c32ebad5",
+  "primary_contrast": "paired signed gain within mechanism, stress and stress minus mechanism",
+  "recovery": "Mean absolute posterior error at the two classification deadlines.",
+  "runner": "ded1b2181f692710e9060d90255d7c506b370e58e3de58149828fdc8a75841a4",
+  "schema": "gnn-independent/v1",
+  "statistics": "d652250bafde0332a35accb65c713adb60a5433232c79d79274dac5a4405e2b8",
+  "study": "06.primary",
+  "validator": "7353b8035188ac6b653b348608e766b08d3e98d52879315ce185dd36c7ae32e9"
+}

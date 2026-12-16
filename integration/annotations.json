@@ -1,0 +1,30 @@
+{
+  "models/acquisition.gnn.md": {
+    "read": "Action",
+    "sensor": "LikelihoodMapping",
+    "signal": "Observation",
+    "state": "HiddenState",
+    "transition": "TransitionMatrix"
+  },
+  "models/reference.gnn.md": {
+    "A": "LikelihoodMapping",
+    "B": "TransitionMatrix",
+    "C": "Preference",
+    "D": "Prior",
+    "o": "Observation",
+    "s": "HiddenState",
+    "t": "Time",
+    "u": "Action"
+  },
+  "models/transient-cadence.gnn.md": {
+    "action": "Action",
+    "kind": "HiddenState",
+    "photometry": "Observation"
+  },
+  "models/v2.gnn.md": {
+    "exposure": "Action",
+    "record": "Observation",
+    "source": "HiddenState",
+    "weather": "HiddenState"
+  }
+}

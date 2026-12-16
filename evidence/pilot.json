@@ -1,0 +1,2619 @@
+{
+  "config_sha256": "fda7043d7e1f86eb5a5ec79f540a27cf5bdfb46a5c996328841817a6e877e098",
+  "findings": "Exact schedule enumeration lets the planner reserve a short-visibility target while accounting for censoring and acquisition failure.",
+  "fixture": {
+    "band_count": 2,
+    "bands": [
+      {
+        "edges": [
+          1.2,
+          2.7,
+          4.4
+        ],
+        "id": "g",
+        "minutes": 4,
+        "missing_probability": 0.15,
+        "sigma": 0.85
+      },
+      {
+        "edges": [
+          0.9,
+          2.2,
+          3.6
+        ],
+        "id": "r",
+        "minutes": 6,
+        "missing_probability": 0.08,
+        "sigma": 0.5
+      }
+    ],
+    "budget_minutes": 15,
+    "cadence_exposures": 22,
+    "class_count": 2,
+    "independent_count": 703,
+    "legal_schedules": 703,
+    "outcomes": [
+      "missing",
+      "non_detection",
+      "low",
+      "medium",
+      "high"
+    ],
+    "phase_count": 2,
+    "source_count": 3,
+    "sources": [
+      {
+        "class_prior": [
+          0.71,
+          0.29
+        ],
+        "first": 0,
+        "id": "anchor",
+        "last": 5,
+        "phase_prior": [
+          0.62,
+          0.38
+        ],
+        "scale": 0.72
+      },
+      {
+        "class_prior": [
+          0.63,
+          0.37
+        ],
+        "first": 0,
+        "id": "flash",
+        "last": 1,
+        "phase_prior": [
+          0.24,
+          0.76
+        ],
+        "scale": 1.33
+      },
+      {
+        "class_prior": [
+          0.76,
+          0.24
+        ],
+        "first": 2,
+        "id": "ember",
+        "last": 4,
+        "phase_prior": [
+          0.47,
+          0.53
+        ],
+        "scale": 1.0
+      }
+    ],
+    "tolerance": 1e-12,
+    "window_minutes": 6,
+    "windows": 6
+  },
+  "limits": "The pilot uses synthetic templates, three sources, a single telescope, and ten matched worlds.",
+  "model_sha256": "0a383538713573e5670c1b8b773f9311c0a690824f5838e61108e888603220a6",
+  "panels": [
+    {
+      "caption": "The score averages slow- and fast-class losses with equal weight across the matched worlds.",
+      "labels": [
+        "First visible",
+        "Uncertainty",
+        "Information/min",
+        "Deadline"
+      ],
+      "title": "Class-balanced log loss",
+      "unit": "nats per source",
+      "values": [
+        0.4421870413632897,
+        0.20586852154500912,
+        0.21331191405648142,
+        0.11980906557144666
+      ]
+    },
+    {
+      "caption": "The recall calculation uses the same fast sources for each policy and counts every terminal classification.",
+      "labels": [
+        "First visible",
+        "Uncertainty",
+        "Information/min",
+        "Deadline"
+      ],
+      "title": "Recall of the fast class",
+      "unit": "fraction of fast sources",
+      "values": [
+        0.42857142857142855,
+        0.8571428571428571,
+        0.8571428571428571,
+        0.8571428571428571
+      ]
+    },
+    {
+      "caption": "This metric counts sources whose visibility closed before the policy attempted an exposure.",
+      "labels": [
+        "First visible",
+        "Uncertainty",
+        "Information/min",
+        "Deadline"
+      ],
+      "title": "Sources without an attempt",
+      "unit": "mean sources per world",
+      "values": [
+        2,
+        0,
+        0.1,
+        0
+      ]
+    },
+    {
+      "caption": "Every policy has the same budget ceiling and pays for attempted exposures with missing results.",
+      "labels": [
+        "First visible",
+        "Uncertainty",
+        "Information/min",
+        "Deadline"
+      ],
+      "title": "Exposure time used",
+      "unit": "mean minutes per world",
+      "values": [
+        12,
+        14,
+        13.8,
+        14
+      ]
+    }
+  ],
+  "pilot": {
+    "deadline_minus_information_rate": {
+      "mean_log_loss": {
+        "mean": -0.05117255162524148,
+        "world_se": 0.07449794707614024
+      },
+      "spent_minutes": {
+        "mean": 0.2,
+        "world_se": 0.19999999999999998
+      }
+    },
+    "deadline_minus_uncertainty": {
+      "mean_log_loss": {
+        "mean": -0.039759349774317276,
+        "world_se": 0.07853742238146116
+      },
+      "spent_minutes": {
+        "mean": 0,
+        "world_se": 0.0
+      }
+    },
+    "equal_spend_subset": {
+      "mean_log_loss_difference": -0.0725478600464797,
+      "seeds": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "means": {
+      "deadline": {
+        "balanced_log_loss": 0.11980906557144666,
+        "class_totals": {
+          "fast": {
+            "correct": 6,
+            "count": 7,
+            "loss_sum": 1.1203160396915073
+          },
+          "slow": {
+            "correct": 23,
+            "count": 23,
+            "loss_sum": 1.8301786001573077
+          }
+        },
+        "flash_visited_worlds": 10,
+        "mean_log_loss": 0.09834982132829383,
+        "mean_minutes": 14,
+        "mean_unvisited": 0,
+        "outcomes": {
+          "detected": 22,
+          "missing": 3,
+          "non_detection": 5
+        },
+        "rare_recall": 0.8571428571428571
+      },
+      "first-visible": {
+        "balanced_log_loss": 0.4421870413632897,
+        "class_totals": {
+          "fast": {
+            "correct": 3,
+            "count": 7,
+            "loss_sum": 4.423097464125925
+          },
+          "slow": {
+            "correct": 23,
+            "count": 23,
+            "loss_sum": 5.807569377726146
+          }
+        },
+        "flash_visited_worlds": 0,
+        "mean_log_loss": 0.3410222280617357,
+        "mean_minutes": 12,
+        "mean_unvisited": 2,
+        "outcomes": {
+          "detected": 15,
+          "missing": 8,
+          "non_detection": 7
+        },
+        "rare_recall": 0.42857142857142855
+      },
+      "information-rate": {
+        "balanced_log_loss": 0.21331191405648142,
+        "class_totals": {
+          "fast": {
+            "correct": 6,
+            "count": 7,
+            "loss_sum": 2.330421125371538
+          },
+          "slow": {
+            "correct": 23,
+            "count": 23,
+            "loss_sum": 2.1552500632345217
+          }
+        },
+        "flash_visited_worlds": 10,
+        "mean_log_loss": 0.14952237295353532,
+        "mean_minutes": 13.8,
+        "mean_unvisited": 0.1,
+        "outcomes": {
+          "detected": 24,
+          "missing": 2,
+          "non_detection": 4
+        },
+        "rare_recall": 0.8571428571428571
+      },
+      "uncertainty": {
+        "balanced_log_loss": 0.20586852154500912,
+        "class_totals": {
+          "fast": {
+            "correct": 6,
+            "count": 7,
+            "loss_sum": 2.330421125371538
+          },
+          "slow": {
+            "correct": 23,
+            "count": 23,
+            "loss_sum": 1.8128540077067956
+          }
+        },
+        "flash_visited_worlds": 10,
+        "mean_log_loss": 0.13810917110261112,
+        "mean_minutes": 14,
+        "mean_unvisited": 0,
+        "outcomes": {
+          "detected": 25,
+          "missing": 1,
+          "non_detection": 4
+        },
+        "rare_recall": 0.8571428571428571
+      }
+    },
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "worlds": {
+      "deadline": [
+        {
+          "by_class": {
+            "fast": {
+              "correct": 1,
+              "count": 1,
+              "loss_sum": 0.009247100404299179
+            },
+            "slow": {
+              "correct": 2,
+              "count": 2,
+              "loss_sum": 0.0019110710397109549
+            }
+          },
+          "mean_log_loss": 0.0037193904813367113,
+          "outcomes": {
+            "detected": 2,
+            "missing": 0,
+            "non_detection": 1
+          },
+          "rare_recall": 1.0,
+          "seed": 0,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "high",
+              "source": "flash",
+              "window": 1
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "non_detection",
+              "source": "anchor",
+              "window": 2
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "medium",
+              "source": "ember",
+              "window": 3
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 0,
+              "count": 1,
+              "loss_sum": 0.9942522733438669
+            },
+            "slow": {
+              "correct": 2,
+              "count": 2,
+              "loss_sum": 0.04929032323205565
+            }
+          },
+          "mean_log_loss": 0.34784753219197423,
+          "outcomes": {
+            "detected": 2,
+            "missing": 1,
+            "non_detection": 0
+          },
+          "rare_recall": 0.0,
+          "seed": 1,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "missing",
+              "source": "flash",
+              "window": 1
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "low",
+              "source": "anchor",
+              "window": 2
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "medium",
+              "source": "ember",
+              "window": 3
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 2,
+              "count": 2,
+              "loss_sum": 0.08755415381151471
+            },
+            "slow": {
+              "correct": 1,
+              "count": 1,
+              "loss_sum": 0.4620354595965587
+            }
+          },
+          "mean_log_loss": 0.1831965378026911,
+          "outcomes": {
+            "detected": 0,
+            "missing": 1,
+            "non_detection": 2
+          },
+          "rare_recall": 1.0,
+          "seed": 2,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "missing",
+              "source": "flash",
+              "window": 1
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "non_detection",
+              "source": "anchor",
+              "window": 2
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "non_detection",
+              "source": "ember",
+              "window": 3
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 0,
+              "count": 0,
+              "loss_sum": 0.0
+            },
+            "slow": {
+              "correct": 3,
+              "count": 3,
+              "loss_sum": 0.6169129709194169
+            }
+          },
+          "mean_log_loss": 0.20563765697313896,
+          "outcomes": {
+            "detected": 2,
+            "missing": 1,
+            "non_detection": 0
+          },
+          "rare_recall": null,
+          "seed": 3,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "medium",
+              "source": "flash",
+              "window": 1
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "missing",
+              "source": "anchor",
+              "window": 2
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "low",
+              "source": "ember",
+              "window": 3
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 0,
+              "count": 0,
+              "loss_sum": 0.0
+            },
+            "slow": {
+              "correct": 3,
+              "count": 3,
+              "loss_sum": 0.1225287622159111
+            }
+          },
+          "mean_log_loss": 0.04084292073863703,
+          "outcomes": {
+            "detected": 3,
+            "missing": 0,
+            "non_detection": 0
+          },
+          "rare_recall": null,
+          "seed": 4,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "high",
+              "source": "flash",
+              "window": 1
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "low",
+              "source": "anchor",
+              "window": 2
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "low",
+              "source": "ember",
+              "window": 3
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 1,
+              "count": 1,
+              "loss_sum": 1.2697850724071867e-05
+            },
+            "slow": {
+              "correct": 2,
+              "count": 2,
+              "loss_sum": 0.12113516257374718
+            }
+          },
+          "mean_log_loss": 0.04038262014149042,
+          "outcomes": {
+            "detected": 2,
+            "missing": 0,
+            "non_detection": 1
+          },
+          "rare_recall": 1.0,
+          "seed": 5,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "non_detection",
+              "source": "flash",
+              "window": 1
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "low",
+              "source": "anchor",
+              "window": 2
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "low",
+              "source": "ember",
+              "window": 3
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 1,
+              "count": 1,
+              "loss_sum": 0.009247100404299179
+            },
+            "slow": {
+              "correct": 2,
+              "count": 2,
+              "loss_sum": 0.0019110710397109549
+            }
+          },
+          "mean_log_loss": 0.0037193904813367113,
+          "outcomes": {
+            "detected": 2,
+            "missing": 0,
+            "non_detection": 1
+          },
+          "rare_recall": 1.0,
+          "seed": 6,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "high",
+              "source": "flash",
+              "window": 1
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "non_detection",
+              "source": "anchor",
+              "window": 2
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "medium",
+              "source": "ember",
+              "window": 3
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 1,
+              "count": 1,
+              "loss_sum": 0.020002713876803288
+            },
+            "slow": {
+              "correct": 2,
+              "count": 2,
+              "loss_sum": 0.04929032323205565
+            }
+          },
+          "mean_log_loss": 0.023097679036286314,
+          "outcomes": {
+            "detected": 3,
+            "missing": 0,
+            "non_detection": 0
+          },
+          "rare_recall": 1.0,
+          "seed": 7,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "low",
+              "source": "flash",
+              "window": 1
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "low",
+              "source": "anchor",
+              "window": 2
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "medium",
+              "source": "ember",
+              "window": 3
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 0,
+              "count": 0,
+              "loss_sum": 0.0
+            },
+            "slow": {
+              "correct": 3,
+              "count": 3,
+              "loss_sum": 0.20257782268831123
+            }
+          },
+          "mean_log_loss": 0.06752594089610374,
+          "outcomes": {
+            "detected": 3,
+            "missing": 0,
+            "non_detection": 0
+          },
+          "rare_recall": null,
+          "seed": 8,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "medium",
+              "source": "flash",
+              "window": 1
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "high",
+              "source": "anchor",
+              "window": 2
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "medium",
+              "source": "ember",
+              "window": 3
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 0,
+              "count": 0,
+              "loss_sum": 0.0
+            },
+            "slow": {
+              "correct": 3,
+              "count": 3,
+              "loss_sum": 0.20258563361982934
+            }
+          },
+          "mean_log_loss": 0.06752854453994311,
+          "outcomes": {
+            "detected": 3,
+            "missing": 0,
+            "non_detection": 0
+          },
+          "rare_recall": null,
+          "seed": 9,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "medium",
+              "source": "flash",
+              "window": 1
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "medium",
+              "source": "anchor",
+              "window": 2
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "medium",
+              "source": "ember",
+              "window": 3
+            }
+          ]
+        }
+      ],
+      "first-visible": [
+        {
+          "by_class": {
+            "fast": {
+              "correct": 1,
+              "count": 1,
+              "loss_sum": 0.009219954307171443
+            },
+            "slow": {
+              "correct": 2,
+              "count": 2,
+              "loss_sum": 0.736472305298319
+            }
+          },
+          "mean_log_loss": 0.2485640865351635,
+          "outcomes": {
+            "detected": 1,
+            "missing": 0,
+            "non_detection": 2
+          },
+          "rare_recall": 1.0,
+          "seed": 0,
+          "spent_minutes": 12,
+          "unvisited": [
+            "flash",
+            "ember"
+          ],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "low",
+              "source": "anchor",
+              "window": 0
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "non_detection",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "non_detection",
+              "source": "anchor",
+              "window": 2
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 0,
+              "count": 1,
+              "loss_sum": 0.9942522733438669
+            },
+            "slow": {
+              "correct": 2,
+              "count": 2,
+              "loss_sum": 0.2764538584517094
+            }
+          },
+          "mean_log_loss": 0.42356871059852547,
+          "outcomes": {
+            "detected": 2,
+            "missing": 1,
+            "non_detection": 0
+          },
+          "rare_recall": 0.0,
+          "seed": 1,
+          "spent_minutes": 12,
+          "unvisited": [
+            "flash",
+            "ember"
+          ],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "missing",
+              "source": "anchor",
+              "window": 0
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "low",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "medium",
+              "source": "anchor",
+              "window": 2
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 1,
+              "count": 2,
+              "loss_sum": 1.427495983717711
+            },
+            "slow": {
+              "correct": 1,
+              "count": 1,
+              "loss_sum": 0.4620354595965587
+            }
+          },
+          "mean_log_loss": 0.6298438144380899,
+          "outcomes": {
+            "detected": 0,
+            "missing": 0,
+            "non_detection": 3
+          },
+          "rare_recall": 0.5,
+          "seed": 2,
+          "spent_minutes": 12,
+          "unvisited": [
+            "flash",
+            "ember"
+          ],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "non_detection",
+              "source": "anchor",
+              "window": 0
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "non_detection",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "non_detection",
+              "source": "anchor",
+              "window": 2
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 0,
+              "count": 0,
+              "loss_sum": 0.0
+            },
+            "slow": {
+              "correct": 3,
+              "count": 3,
+              "loss_sum": 0.737180312317183
+            }
+          },
+          "mean_log_loss": 0.24572677077239433,
+          "outcomes": {
+            "detected": 3,
+            "missing": 0,
+            "non_detection": 0
+          },
+          "rare_recall": null,
+          "seed": 3,
+          "spent_minutes": 12,
+          "unvisited": [
+            "flash",
+            "ember"
+          ],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "high",
+              "source": "anchor",
+              "window": 0
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "medium",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "medium",
+              "source": "anchor",
+              "window": 2
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 0,
+              "count": 0,
+              "loss_sum": 0.0
+            },
+            "slow": {
+              "correct": 3,
+              "count": 3,
+              "loss_sum": 0.7753594220061477
+            }
+          },
+          "mean_log_loss": 0.2584531406687159,
+          "outcomes": {
+            "detected": 3,
+            "missing": 0,
+            "non_detection": 0
+          },
+          "rare_recall": null,
+          "seed": 4,
+          "spent_minutes": 12,
+          "unvisited": [
+            "flash",
+            "ember"
+          ],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "high",
+              "source": "anchor",
+              "window": 0
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "medium",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "low",
+              "source": "anchor",
+              "window": 2
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 0,
+              "count": 1,
+              "loss_sum": 0.9942522733438669
+            },
+            "slow": {
+              "correct": 2,
+              "count": 2,
+              "loss_sum": 0.2818965494308516
+            }
+          },
+          "mean_log_loss": 0.42538294092490614,
+          "outcomes": {
+            "detected": 2,
+            "missing": 1,
+            "non_detection": 0
+          },
+          "rare_recall": 0.0,
+          "seed": 5,
+          "spent_minutes": 12,
+          "unvisited": [
+            "flash",
+            "ember"
+          ],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "medium",
+              "source": "anchor",
+              "window": 0
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "missing",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "low",
+              "source": "anchor",
+              "window": 2
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 1,
+              "count": 1,
+              "loss_sum": 0.003624706069441072
+            },
+            "slow": {
+              "correct": 2,
+              "count": 2,
+              "loss_sum": 0.736472305298319
+            }
+          },
+          "mean_log_loss": 0.24669900378925336,
+          "outcomes": {
+            "detected": 0,
+            "missing": 1,
+            "non_detection": 2
+          },
+          "rare_recall": 1.0,
+          "seed": 6,
+          "spent_minutes": 12,
+          "unvisited": [
+            "flash",
+            "ember"
+          ],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "non_detection",
+              "source": "anchor",
+              "window": 0
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "non_detection",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "missing",
+              "source": "anchor",
+              "window": 2
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 0,
+              "count": 1,
+              "loss_sum": 0.9942522733438669
+            },
+            "slow": {
+              "correct": 2,
+              "count": 2,
+              "loss_sum": 0.29561577316289483
+            }
+          },
+          "mean_log_loss": 0.42995601550225393,
+          "outcomes": {
+            "detected": 1,
+            "missing": 2,
+            "non_detection": 0
+          },
+          "rare_recall": 0.0,
+          "seed": 7,
+          "spent_minutes": 12,
+          "unvisited": [
+            "flash",
+            "ember"
+          ],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "missing",
+              "source": "anchor",
+              "window": 0
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "medium",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "missing",
+              "source": "anchor",
+              "window": 2
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 0,
+              "count": 0,
+              "loss_sum": 0.0
+            },
+            "slow": {
+              "correct": 3,
+              "count": 3,
+              "loss_sum": 0.7678524760751049
+            }
+          },
+          "mean_log_loss": 0.2559508253583683,
+          "outcomes": {
+            "detected": 1,
+            "missing": 2,
+            "non_detection": 0
+          },
+          "rare_recall": null,
+          "seed": 8,
+          "spent_minutes": 12,
+          "unvisited": [
+            "flash",
+            "ember"
+          ],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "medium",
+              "source": "anchor",
+              "window": 0
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "missing",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "missing",
+              "source": "anchor",
+              "window": 2
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 0,
+              "count": 0,
+              "loss_sum": 0.0
+            },
+            "slow": {
+              "correct": 3,
+              "count": 3,
+              "loss_sum": 0.7382309160890587
+            }
+          },
+          "mean_log_loss": 0.24607697202968623,
+          "outcomes": {
+            "detected": 2,
+            "missing": 1,
+            "non_detection": 0
+          },
+          "rare_recall": null,
+          "seed": 9,
+          "spent_minutes": 12,
+          "unvisited": [
+            "flash",
+            "ember"
+          ],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "medium",
+              "source": "anchor",
+              "window": 0
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "medium",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "missing",
+              "source": "anchor",
+              "window": 2
+            }
+          ]
+        }
+      ],
+      "information-rate": [
+        {
+          "by_class": {
+            "fast": {
+              "correct": 1,
+              "count": 1,
+              "loss_sum": 0.001140405721812527
+            },
+            "slow": {
+              "correct": 2,
+              "count": 2,
+              "loss_sum": 0.32320501531165724
+            }
+          },
+          "mean_log_loss": 0.10811514034448992,
+          "outcomes": {
+            "detected": 2,
+            "missing": 0,
+            "non_detection": 1
+          },
+          "rare_recall": 1.0,
+          "seed": 0,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "high",
+              "source": "flash",
+              "window": 0
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "non_detection",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "low",
+              "source": "ember",
+              "window": 2
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 1,
+              "count": 1,
+              "loss_sum": 0.27643323242916173
+            },
+            "slow": {
+              "correct": 2,
+              "count": 2,
+              "loss_sum": 0.3434936916490536
+            }
+          },
+          "mean_log_loss": 0.20664230802607175,
+          "outcomes": {
+            "detected": 2,
+            "missing": 1,
+            "non_detection": 0
+          },
+          "rare_recall": 1.0,
+          "seed": 1,
+          "spent_minutes": 12,
+          "unvisited": [
+            "anchor"
+          ],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "medium",
+              "source": "flash",
+              "window": 0
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "missing",
+              "source": "flash",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "medium",
+              "source": "ember",
+              "window": 2
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 2,
+              "count": 2,
+              "loss_sum": 0.02283673856650078
+            },
+            "slow": {
+              "correct": 1,
+              "count": 1,
+              "loss_sum": 0.1410553869322173
+            }
+          },
+          "mean_log_loss": 0.054630708499572696,
+          "outcomes": {
+            "detected": 1,
+            "missing": 0,
+            "non_detection": 2
+          },
+          "rare_recall": 1.0,
+          "seed": 2,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "high",
+              "source": "flash",
+              "window": 0
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "non_detection",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "non_detection",
+              "source": "ember",
+              "window": 2
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 0,
+              "count": 0,
+              "loss_sum": 0.0
+            },
+            "slow": {
+              "correct": 3,
+              "count": 3,
+              "loss_sum": 0.1421530230535447
+            }
+          },
+          "mean_log_loss": 0.04738434101784824,
+          "outcomes": {
+            "detected": 3,
+            "missing": 0,
+            "non_detection": 0
+          },
+          "rare_recall": null,
+          "seed": 3,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "high",
+              "source": "flash",
+              "window": 0
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "medium",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "medium",
+              "source": "ember",
+              "window": 2
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 0,
+              "count": 0,
+              "loss_sum": 0.0
+            },
+            "slow": {
+              "correct": 3,
+              "count": 3,
+              "loss_sum": 0.3232050164686715
+            }
+          },
+          "mean_log_loss": 0.10773500548955717,
+          "outcomes": {
+            "detected": 3,
+            "missing": 0,
+            "non_detection": 0
+          },
+          "rare_recall": null,
+          "seed": 4,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "high",
+              "source": "flash",
+              "window": 0
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "high",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "low",
+              "source": "ember",
+              "window": 2
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 1,
+              "count": 1,
+              "loss_sum": 0.0005688873634939858
+            },
+            "slow": {
+              "correct": 2,
+              "count": 2,
+              "loss_sum": 9.576927982059117e-05
+            }
+          },
+          "mean_log_loss": 0.00022155221443819232,
+          "outcomes": {
+            "detected": 3,
+            "missing": 0,
+            "non_detection": 0
+          },
+          "rare_recall": 1.0,
+          "seed": 5,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "low",
+              "source": "flash",
+              "window": 0
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "medium",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "high",
+              "source": "ember",
+              "window": 2
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 1,
+              "count": 1,
+              "loss_sum": 0.001140405721812527
+            },
+            "slow": {
+              "correct": 2,
+              "count": 2,
+              "loss_sum": 0.4154922326339776
+            }
+          },
+          "mean_log_loss": 0.1388775461185967,
+          "outcomes": {
+            "detected": 1,
+            "missing": 1,
+            "non_detection": 1
+          },
+          "rare_recall": 1.0,
+          "seed": 6,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "high",
+              "source": "flash",
+              "window": 0
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "non_detection",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "missing",
+              "source": "ember",
+              "window": 2
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 0,
+              "count": 1,
+              "loss_sum": 2.0283014555687564
+            },
+            "slow": {
+              "correct": 2,
+              "count": 2,
+              "loss_sum": 0.0010976361213274216
+            }
+          },
+          "mean_log_loss": 0.6764663638966946,
+          "outcomes": {
+            "detected": 3,
+            "missing": 0,
+            "non_detection": 0
+          },
+          "rare_recall": 0.0,
+          "seed": 7,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "high",
+              "source": "flash",
+              "window": 0
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "medium",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "medium",
+              "source": "ember",
+              "window": 2
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 0,
+              "count": 0,
+              "loss_sum": 0.0
+            },
+            "slow": {
+              "correct": 3,
+              "count": 3,
+              "loss_sum": 0.1421530230535447
+            }
+          },
+          "mean_log_loss": 0.04738434101784824,
+          "outcomes": {
+            "detected": 3,
+            "missing": 0,
+            "non_detection": 0
+          },
+          "rare_recall": null,
+          "seed": 8,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "high",
+              "source": "flash",
+              "window": 0
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "medium",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "medium",
+              "source": "ember",
+              "window": 2
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 0,
+              "count": 0,
+              "loss_sum": 0.0
+            },
+            "slow": {
+              "correct": 3,
+              "count": 3,
+              "loss_sum": 0.323299268730707
+            }
+          },
+          "mean_log_loss": 0.10776642291023568,
+          "outcomes": {
+            "detected": 3,
+            "missing": 0,
+            "non_detection": 0
+          },
+          "rare_recall": null,
+          "seed": 9,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "high",
+              "source": "flash",
+              "window": 0
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "medium",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "low",
+              "source": "ember",
+              "window": 2
+            }
+          ]
+        }
+      ],
+      "uncertainty": [
+        {
+          "by_class": {
+            "fast": {
+              "correct": 1,
+              "count": 1,
+              "loss_sum": 0.001140405721812527
+            },
+            "slow": {
+              "correct": 2,
+              "count": 2,
+              "loss_sum": 0.32320501531165724
+            }
+          },
+          "mean_log_loss": 0.10811514034448992,
+          "outcomes": {
+            "detected": 2,
+            "missing": 0,
+            "non_detection": 1
+          },
+          "rare_recall": 1.0,
+          "seed": 0,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "high",
+              "source": "flash",
+              "window": 0
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "non_detection",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "low",
+              "source": "ember",
+              "window": 2
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 1,
+              "count": 1,
+              "loss_sum": 0.27643323242916173
+            },
+            "slow": {
+              "correct": 2,
+              "count": 2,
+              "loss_sum": 0.0010976361213274216
+            }
+          },
+          "mean_log_loss": 0.09251028951682971,
+          "outcomes": {
+            "detected": 3,
+            "missing": 0,
+            "non_detection": 0
+          },
+          "rare_recall": 1.0,
+          "seed": 1,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "medium",
+              "source": "flash",
+              "window": 0
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "medium",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "medium",
+              "source": "ember",
+              "window": 2
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 2,
+              "count": 2,
+              "loss_sum": 0.02283673856650078
+            },
+            "slow": {
+              "correct": 1,
+              "count": 1,
+              "loss_sum": 0.1410553869322173
+            }
+          },
+          "mean_log_loss": 0.054630708499572696,
+          "outcomes": {
+            "detected": 1,
+            "missing": 0,
+            "non_detection": 2
+          },
+          "rare_recall": 1.0,
+          "seed": 2,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "high",
+              "source": "flash",
+              "window": 0
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "non_detection",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "non_detection",
+              "source": "ember",
+              "window": 2
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 0,
+              "count": 0,
+              "loss_sum": 0.0
+            },
+            "slow": {
+              "correct": 3,
+              "count": 3,
+              "loss_sum": 0.1421530230535447
+            }
+          },
+          "mean_log_loss": 0.04738434101784824,
+          "outcomes": {
+            "detected": 3,
+            "missing": 0,
+            "non_detection": 0
+          },
+          "rare_recall": null,
+          "seed": 3,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "high",
+              "source": "flash",
+              "window": 0
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "medium",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "medium",
+              "source": "ember",
+              "window": 2
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 0,
+              "count": 0,
+              "loss_sum": 0.0
+            },
+            "slow": {
+              "correct": 3,
+              "count": 3,
+              "loss_sum": 0.3232050164686715
+            }
+          },
+          "mean_log_loss": 0.10773500548955717,
+          "outcomes": {
+            "detected": 3,
+            "missing": 0,
+            "non_detection": 0
+          },
+          "rare_recall": null,
+          "seed": 4,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "high",
+              "source": "flash",
+              "window": 0
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "high",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "low",
+              "source": "ember",
+              "window": 2
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 1,
+              "count": 1,
+              "loss_sum": 0.0005688873634939858
+            },
+            "slow": {
+              "correct": 2,
+              "count": 2,
+              "loss_sum": 9.576927982059117e-05
+            }
+          },
+          "mean_log_loss": 0.00022155221443819232,
+          "outcomes": {
+            "detected": 3,
+            "missing": 0,
+            "non_detection": 0
+          },
+          "rare_recall": 1.0,
+          "seed": 5,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "low",
+              "source": "flash",
+              "window": 0
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "medium",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "high",
+              "source": "ember",
+              "window": 2
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 1,
+              "count": 1,
+              "loss_sum": 0.001140405721812527
+            },
+            "slow": {
+              "correct": 2,
+              "count": 2,
+              "loss_sum": 0.4154922326339776
+            }
+          },
+          "mean_log_loss": 0.1388775461185967,
+          "outcomes": {
+            "detected": 1,
+            "missing": 1,
+            "non_detection": 1
+          },
+          "rare_recall": 1.0,
+          "seed": 6,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "high",
+              "source": "flash",
+              "window": 0
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "non_detection",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "missing",
+              "source": "ember",
+              "window": 2
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 0,
+              "count": 1,
+              "loss_sum": 2.0283014555687564
+            },
+            "slow": {
+              "correct": 2,
+              "count": 2,
+              "loss_sum": 0.0010976361213274216
+            }
+          },
+          "mean_log_loss": 0.6764663638966946,
+          "outcomes": {
+            "detected": 3,
+            "missing": 0,
+            "non_detection": 0
+          },
+          "rare_recall": 0.0,
+          "seed": 7,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "high",
+              "source": "flash",
+              "window": 0
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "medium",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "medium",
+              "source": "ember",
+              "window": 2
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 0,
+              "count": 0,
+              "loss_sum": 0.0
+            },
+            "slow": {
+              "correct": 3,
+              "count": 3,
+              "loss_sum": 0.1421530230535447
+            }
+          },
+          "mean_log_loss": 0.04738434101784824,
+          "outcomes": {
+            "detected": 3,
+            "missing": 0,
+            "non_detection": 0
+          },
+          "rare_recall": null,
+          "seed": 8,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "high",
+              "source": "flash",
+              "window": 0
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "medium",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "medium",
+              "source": "ember",
+              "window": 2
+            }
+          ]
+        },
+        {
+          "by_class": {
+            "fast": {
+              "correct": 0,
+              "count": 0,
+              "loss_sum": 0.0
+            },
+            "slow": {
+              "correct": 3,
+              "count": 3,
+              "loss_sum": 0.323299268730707
+            }
+          },
+          "mean_log_loss": 0.10776642291023568,
+          "outcomes": {
+            "detected": 3,
+            "missing": 0,
+            "non_detection": 0
+          },
+          "rare_recall": null,
+          "seed": 9,
+          "spent_minutes": 14,
+          "unvisited": [],
+          "visits": [
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "high",
+              "source": "flash",
+              "window": 0
+            },
+            {
+              "band": "r",
+              "cost_minutes": 6,
+              "outcome": "medium",
+              "source": "anchor",
+              "window": 1
+            },
+            {
+              "band": "g",
+              "cost_minutes": 4,
+              "outcome": "low",
+              "source": "ember",
+              "window": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "question": "Which fading object should a telescope observe before its visibility closes?",
+  "replay": {
+    "policies": {
+      "deadline": {
+        "by_class": {
+          "fast": {
+            "correct": 2,
+            "count": 2,
+            "loss_sum": 0.09830976728401881
+          },
+          "slow": {
+            "correct": 1,
+            "count": 1,
+            "loss_sum": 0.048772851834508614
+          }
+        },
+        "initial_gain_nats": 1.3146030019541535,
+        "initial_plan": [
+          {
+            "band": "g",
+            "source": "flash",
+            "window": 1
+          },
+          {
+            "band": "r",
+            "source": "anchor",
+            "window": 2
+          },
+          {
+            "band": "g",
+            "source": "ember",
+            "window": 3
+          }
+        ],
+        "mean_log_loss": 0.049027539706175814,
+        "outcomes": {
+          "detected": 2,
+          "missing": 0,
+          "non_detection": 1
+        },
+        "predictions": {
+          "anchor": {
+            "class_probabilities": {
+              "fast": 0.04760255953830213,
+              "slow": 0.9523974404616978
+            },
+            "phase_probabilities": [
+              0.48089283172571906,
+              0.5191071682742809
+            ],
+            "predicted_class": "slow"
+          },
+          "ember": {
+            "class_probabilities": {
+              "fast": 0.9246804566640066,
+              "slow": 0.07531954333599346
+            },
+            "phase_probabilities": [
+              0.4463923400064021,
+              0.553607659993598
+            ],
+            "predicted_class": "fast"
+          },
+          "flash": {
+            "class_probabilities": {
+              "fast": 0.9801960131719228,
+              "slow": 0.019803986828077148
+            },
+            "phase_probabilities": [
+              0.4601236403112291,
+              0.5398763596887709
+            ],
+            "predicted_class": "fast"
+          }
+        },
+        "rare_recall": 1.0,
+        "seed": 17,
+        "spent_minutes": 14,
+        "unvisited": [],
+        "visits": [
+          {
+            "band": "g",
+            "cost_minutes": 4,
+            "outcome": "low",
+            "source": "flash",
+            "window": 1
+          },
+          {
+            "band": "r",
+            "cost_minutes": 6,
+            "outcome": "low",
+            "source": "anchor",
+            "window": 2
+          },
+          {
+            "band": "g",
+            "cost_minutes": 4,
+            "outcome": "non_detection",
+            "source": "ember",
+            "window": 3
+          }
+        ]
+      },
+      "first-visible": {
+        "by_class": {
+          "fast": {
+            "correct": 0,
+            "count": 2,
+            "loss_sum": 2.4213686289840126
+          },
+          "slow": {
+            "correct": 1,
+            "count": 1,
+            "loss_sum": 0.00568159160132152
+          }
+        },
+        "initial_gain_nats": null,
+        "initial_plan": [
+          {
+            "band": "g",
+            "source": "anchor",
+            "window": 0
+          }
+        ],
+        "mean_log_loss": 0.8090167401951113,
+        "outcomes": {
+          "detected": 2,
+          "missing": 1,
+          "non_detection": 0
+        },
+        "predictions": {
+          "anchor": {
+            "class_probabilities": {
+              "fast": 0.005665481883811184,
+              "slow": 0.9943345181161889
+            },
+            "phase_probabilities": [
+              0.6405931904062643,
+              0.3594068095937357
+            ],
+            "predicted_class": "slow"
+          },
+          "ember": {
+            "class_probabilities": {
+              "fast": 0.24,
+              "slow": 0.76
+            },
+            "phase_probabilities": [
+              0.47,
+              0.53
+            ],
+            "predicted_class": "slow"
+          },
+          "flash": {
+            "class_probabilities": {
+              "fast": 0.37,
+              "slow": 0.63
+            },
+            "phase_probabilities": [
+              0.24,
+              0.76
+            ],
+            "predicted_class": "slow"
+          }
+        },
+        "rare_recall": 0.0,
+        "seed": 17,
+        "spent_minutes": 12,
+        "unvisited": [
+          "flash",
+          "ember"
+        ],
+        "visits": [
+          {
+            "band": "g",
+            "cost_minutes": 4,
+            "outcome": "missing",
+            "source": "anchor",
+            "window": 0
+          },
+          {
+            "band": "g",
+            "cost_minutes": 4,
+            "outcome": "medium",
+            "source": "anchor",
+            "window": 1
+          },
+          {
+            "band": "g",
+            "cost_minutes": 4,
+            "outcome": "low",
+            "source": "anchor",
+            "window": 2
+          }
+        ]
+      },
+      "information-rate": {
+        "by_class": {
+          "fast": {
+            "correct": 2,
+            "count": 2,
+            "loss_sum": 0.022265220208182238
+          },
+          "slow": {
+            "correct": 1,
+            "count": 1,
+            "loss_sum": 0.28582439273320703
+          }
+        },
+        "initial_gain_nats": 0.2733784515814636,
+        "initial_plan": [
+          {
+            "band": "g",
+            "source": "flash",
+            "window": 0
+          }
+        ],
+        "mean_log_loss": 0.10269653764712976,
+        "outcomes": {
+          "detected": 2,
+          "missing": 0,
+          "non_detection": 1
+        },
+        "predictions": {
+          "anchor": {
+            "class_probabilities": {
+              "fast": 0.24860544529412038,
+              "slow": 0.7513945547058796
+            },
+            "phase_probabilities": [
+              0.46758949201944217,
+              0.5324105079805578
+            ],
+            "predicted_class": "slow"
+          },
+          "ember": {
+            "class_probabilities": {
+              "fast": 0.9785373395887613,
+              "slow": 0.02146266041123863
+            },
+            "phase_probabilities": [
+              0.4417593900171786,
+              0.5582406099828213
+            ],
+            "predicted_class": "fast"
+          },
+          "flash": {
+            "class_probabilities": {
+              "fast": 0.9994312744222414,
+              "slow": 0.0005687255777586178
+            },
+            "phase_probabilities": [
+              1.5762739559072925e-06,
+              0.9999984237260442
+            ],
+            "predicted_class": "fast"
+          }
+        },
+        "rare_recall": 1.0,
+        "seed": 17,
+        "spent_minutes": 14,
+        "unvisited": [],
+        "visits": [
+          {
+            "band": "g",
+            "cost_minutes": 4,
+            "outcome": "low",
+            "source": "flash",
+            "window": 0
+          },
+          {
+            "band": "r",
+            "cost_minutes": 6,
+            "outcome": "low",
+            "source": "anchor",
+            "window": 1
+          },
+          {
+            "band": "g",
+            "cost_minutes": 4,
+            "outcome": "non_detection",
+            "source": "ember",
+            "window": 2
+          }
+        ]
+      },
+      "uncertainty": {
+        "by_class": {
+          "fast": {
+            "correct": 1,
+            "count": 2,
+            "loss_sum": 1.4276852430036397
+          },
+          "slow": {
+            "correct": 1,
+            "count": 1,
+            "loss_sum": 0.07557384575328656
+          }
+        },
+        "initial_gain_nats": 0.2733784515814636,
+        "initial_plan": [
+          {
+            "band": "g",
+            "source": "flash",
+            "window": 0
+          }
+        ],
+        "mean_log_loss": 0.5010863629189755,
+        "outcomes": {
+          "detected": 3,
+          "missing": 0,
+          "non_detection": 0
+        },
+        "predictions": {
+          "anchor": {
+            "class_probabilities": {
+              "fast": 0.07278874260795325,
+              "slow": 0.9272112573920467
+            },
+            "phase_probabilities": [
+              0.3389352117923936,
+              0.6610647882076063
+            ],
+            "predicted_class": "slow"
+          },
+          "ember": {
+            "class_probabilities": {
+              "fast": 0.24,
+              "slow": 0.76
+            },
+            "phase_probabilities": [
+              0.47,
+              0.53
+            ],
+            "predicted_class": "slow"
+          },
+          "flash": {
+            "class_probabilities": {
+              "fast": 0.9994312744222414,
+              "slow": 0.0005687255777586178
+            },
+            "phase_probabilities": [
+              1.5762739559072925e-06,
+              0.9999984237260442
+            ],
+            "predicted_class": "fast"
+          }
+        },
+        "rare_recall": 0.5,
+        "seed": 17,
+        "spent_minutes": 14,
+        "unvisited": [
+          "ember"
+        ],
+        "visits": [
+          {
+            "band": "g",
+            "cost_minutes": 4,
+            "outcome": "low",
+            "source": "flash",
+            "window": 0
+          },
+          {
+            "band": "r",
+            "cost_minutes": 6,
+            "outcome": "low",
+            "source": "anchor",
+            "window": 1
+          },
+          {
+            "band": "g",
+            "cost_minutes": 4,
+            "outcome": "low",
+            "source": "anchor",
+            "window": 2
+          }
+        ]
+      }
+    },
+    "seed": 17
+  },
+  "short": "Scheduling fading transients",
+  "title": "Deadline-Aware Follow-up of Fading Astronomical Sources"
+}
