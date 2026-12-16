@@ -181,3 +181,96 @@ Improving faint-source coverage increased the advantage of weighting in the real
 ## Limits of the comparison
 
 The two studies use different labels. The three settings within a study reuse labels, and the paired errors preserve this dependence. The restoration changes one parameter at the stressed values of all others. Its effect can differ at another point in the model. The Lean results establish conditional statements. The matching executable checks test their boundaries on constructed examples. Neither step establishes that the assumed data-generating process holds in the field.
+
+
+# Exploratory sensitivity of the comparisons
+
+We chose the following diagnostics after examining the registered outcomes. All calculations reuse the public labels. The comparisons describe what happens inside the simulators and supply no independent replication.
+
+## Changing two assumptions together
+
+Write $g_i(a,b)$ for the oriented gain on label $i$. The registered parameter moves from the stressed value $a_0$ to the restored value $a_1$. We repeat that comparison after changing a second parameter from $b_0$ to $b_1$. For each label we calculate
+
+$$
+I_i = [g_i(a_1,b_1)-g_i(a_0,b_1)]-[g_i(a_1,b_0)-g_i(a_0,b_0)].
+$$ {#eq:twofactors}
+
+The interaction in [@eq:twofactors] has the units of gain. We average it over 512 labels and calculate the standard error from the paired interactions. A small interaction can coexist with different gains throughout the grid. In a sequential simulation the same random stream can yield a different event sequence after the first parameter change.
+
+## Queue loss avoided
+
+Does allowing just one exposure reveal a scheduling difference?
+
+The proposal `contingent` competes with `rolling`. Gain is measured in classification, abstention and exposure loss per queue. The two gain columns vary `capacity`.
+
+| Release delay | Original 2, gain (SE) | Alternate 1, gain (SE) |
+| --- | --- | --- |
+| 2 | 0 (0) | 0 (0) |
+| 1 | 0 (0) | 0 (0) |
+
+The original endpoint change was 0 (0). The alternative change was 0 (0). Their paired interaction was **0 (0)** in the same units.
+
+At the original setting of the second parameter, moving between endpoints changed the released observations for 366 labels, the pair of policy outputs for 12 and the pair of scores for 12. The gain changed for 0 labels. The winning policy switched strictly for 0. A policy output can include a probability even when the terminal action stays the same.
+
+Earlier delivery changes 366 observation records at capacity two. Twelve labels change their arm scores, with the same change in each arm. In every cell, enumerating 16,384 weather, class and photometry paths gives zero probability of different policy records. This tie is structural within the tested laws. Integer release times admit only the two endpoints.
+
+## Prevalence error avoided
+
+Can broader faint follow-up compensate for class-dependent detection?
+
+The proposal `weighted_fraction` competes with `spectroscopic_fraction`. Gain is measured in squared prevalence error per survey field. The two gain columns vary `rapid_efficiency`.
+
+| Faint follow | Original 0.5, gain (SE) | Alternate 0.7, gain (SE) |
+| --- | --- | --- |
+| 0.07 | 0.0064124 (0.00091717) | 0.0041894 (0.0007269) |
+| 0.1375 | 0.012677 (0.00059147) | 0.0081121 (0.0004628) |
+| 0.205 | 0.013035 (0.00049805) | 0.0078875 (0.00039719) |
+| 0.2725 | 0.012891 (0.0004216) | 0.0072409 (0.00033831) |
+| 0.34 | 0.01227 (0.0004028) | 0.0063782 (0.00031619) |
+
+The original endpoint change was 0.0058579 (0.00084018). The alternative change was 0.0021888 (0.00065719). Their paired interaction was **-0.0036691 (0.00058523)** in the same units.
+
+At the original setting of the second parameter, moving between endpoints changed the released observations for 512 labels, the pair of policy outputs for 512 and the pair of scores for 512. The gain changed for 512 labels. The winning policy switched strictly for 84. A policy output can include a probability even when the terminal action stays the same.
+
+The gain from weighting peaks inside the sampled grid in both efficiency settings. Bringing more faint objects into follow-up improves access but also changes the composition of the selected sample. The peak shifts from 0.205 to 0.1375 on this grid. These sampled maxima do not estimate an optimal survey policy.
+
+The two cover panels show these gains in their respective units. Bars represent one paired standard error within a cell. A line joins evaluated settings to guide the eye. It does not specify an interpolation law.
+
+## What is recovery worth?
+
+Let $g$ denote mean gain and $r$ the proposed policy’s mean recovery loss minus the baseline’s. A nonnegative weight $t$ converts recovery units into score units. For this hypothetical tradeoff,
+
+$$
+U(t)=g-tr,\qquad
+(\forall t\geq 0,\ U(t)>0)\ \Longleftrightarrow\ (g>0\ \land\ r\leq 0).
+$$ {#eq:recoverysign}
+
+The equivalence in [@eq:recoverysign] follows by testing zero and allowing arbitrarily large weights. Recovery may already contribute to the primary score. The weight measures an additional preference and needs a separate justification before practical use.
+
+## How concentrated is a strict lead?
+
+Orient individual contributions $x_i$ toward the leading arm. For any threshold $z\geq 0$, removing a set $D$ of at most $k$ labels discards a total bounded by
+
+$$
+\sum_{i\in D} x_i\ \leq\ kz+\sum_i\max(0,x_i-z).
+$$ {#eq:omitpairs}
+
+Each term is at most its capped part plus the positive excess. Sorting contributions from largest to smallest attains the worst removal. We report the smallest prefix that can erase the lead while retaining at least one label. A zero denotes an initial tie. If every pair favors one policy, no such prefix exists. The bound in [@eq:omitpairs] holds regardless of the probability that a particular pair goes missing.
+
+| Setting | Study I omissions | Study II omissions |
+|:---|---:|---:|
+| Mechanism | 7 | 301 |
+| Stress | 0 | 130 |
+| Restored | 0 | 383 |
+
+In the first mechanism setting, deleting six selected pairs reduces the baseline’s lead to about 1.1e−19 per remaining pair. Exact arithmetic on the stored binary values requires a seventh omission to erase it. The survey estimator’s mechanism advantage survives any 300 omissions. These counts describe the recorded sample and distinguish numerical residue from a meaningful performance margin.
+
+The accompanying Lean development proves the conditional inequalities and checks recorded comparisons. The proofs do not establish field validity or the appropriateness of any recovery weight.
+
+## A useful spectrum for an object can be a poor sample of the sky
+
+A classification program can direct spectroscopy to objects whose labels are especially informative [@astudillo2020]. A prevalence survey needs to account for the objects that such a rule rarely selects. The distinction appears sharply here. The stressed queue supplied no paired separation between the schedulers, while a sampling correction reduced error in the estimated class fraction. The queue result places no restriction on the size of the survey bias.
+
+Two explanations for the scheduling ties are worth separating. A deadline can leave only one feasible continuation, or several continuations can survive while all available reports favor the same one. In a future replay, log the feasible actions immediately before each decision and the time at which each exposure became informative. Freeze a set of nights before tuning the policy. Count branches where an alternative action was feasible and a different observation could have changed its ranking. Earlier reports should matter principally in those branches.
+
+For prevalence, reserve a small probability sample for spectroscopy across brightness strata and record both targeting and successful classification. A targeted object with an unusable spectrum creates a second selection stage. Compare the weighted survey estimate with the reserved sample on held-out fields, reporting the largest weights and field-to-field variability. The inclusion argument requires positive probabilities [@horvitz1952]. A stratum with no chance of classification calls for bounds or a narrower target population. Persistent bias among well-covered strata would challenge the assumed selection model.
