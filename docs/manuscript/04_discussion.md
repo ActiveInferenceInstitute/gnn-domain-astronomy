@@ -131,3 +131,53 @@ A calibration program would assign some faint objects to deeper follow-up indepe
 Stress changed the mean gain by -0.0003953 (paired SE 0.0009295). The complete policy outputs differed in 512 mechanism worlds and 510 stress worlds. The recovery endpoint was absolute error against the realized full-field rapid-transient fraction. Its proposed-minus-comparator contrast was -0.05454 under the mechanism and -0.04165 under stress.
 
 Changing the symmetric beta shape from one half to one changed the predicted probability of a stress win from 0.8189 to 0.8175.
+
+# Prospective replication and sensitivity
+
+We committed each protocol and the executable scoring rules to the public repository before drawing any labels for this replication. We used 512 fresh labels per study. Each label defines a matched comparison under the mechanism and stress settings. A diagnostic run restores one factor in the stress setting to its mechanism value. It shares that label and contributes no extra independent observation.
+
+The primary estimate is the mean gain under stress. A positive gain favors the proposed policy in the study’s own units. Write $g_i(s)$ for the signed gain on label $i$ in setting $s$. If $r$ restores a single factor of the stress setting $s$, the paired sensitivity estimate and its Monte Carlo standard error are
+
+$$
+d_i = g_i(r)-g_i(s), \qquad
+\bar d=\frac{1}{n}\sum_i d_i, \qquad
+\mathrm{SE}(\bar d)=\sqrt{\frac{\sum_i(d_i-\bar d)^2}{n(n-1)}}.
+$$ {#eq:pairedrestore}
+
+The effect in [@eq:pairedrestore] measures how the policy comparison changes. A positive value can arise even when both policies deteriorate. Parentheses below give paired standard errors. A tie means equal utility on one label. The last column counts ties on which the full reference outputs differ, including differences in reported probabilities.
+
+## Scheduling with delayed photometry
+
+Can earlier release restore the contingent scheduling advantage when observation deadlines are tight? The diagnostic changes `release_delay` from 2 to 1. We measure gain in classification, abstention and exposure loss per queue.
+
+| Setting | Gain (SE) | Wins | Ties | Losses | Changed ties |
+|:---|---:|---:|---:|---:|---:|
+| Mechanism | −0.01172 (0.01226) | 76 | 335 | 101 | 222 |
+| Stress | 0 (0) | 0 | 512 | 0 | 0 |
+| Restored | 0 (0) | 0 | 512 | 0 | 0 |
+
+Stress minus mechanism was 0.01172 (0.01226). Restoration minus stress was 0 (0). The recovery endpoint was mean absolute posterior error at the two classification deadlines. Its stress difference, proposed minus baseline, was 0 (0).
+
+Restoring the release delay alone left the stress comparison tied. Decay, weather persistence and the early deadline remained in force. The ranking in the mechanism sample is also sensitive to which rare histories were drawn.
+
+**Decision boundary.** For one target with equal prior odds and a timely symmetric reading, classifying from that reading beats abstention exactly when the reading error probability plus the exposure cost falls below the abstention loss. This comparison assumes a free exposure slot.
+
+## Transient prevalence under spectroscopic selection
+
+How sensitive is population recovery to sparse follow-up of faint events? The diagnostic changes `faint_follow` from 0.07 to 0.34. We measure gain in squared prevalence error per survey field.
+
+| Setting | Gain (SE) | Wins | Ties | Losses | Changed ties |
+|:---|---:|---:|---:|---:|---:|
+| Mechanism | 0.006378 (0.0003162) | 431 | 0 | 81 | 0 |
+| Stress | 0.006412 (0.0009172) | 433 | 4 | 75 | 0 |
+| Restored | 0.01227 (0.0004028) | 461 | 0 | 51 | 0 |
+
+Stress minus mechanism was 3.421e−05 (0.0008635). Restoration minus stress was 0.005858 (0.0008402). The recovery endpoint was absolute error against the realized full-field rapid-transient fraction. Its stress difference, proposed minus baseline, was −0.04237 (0.003226).
+
+Improving faint-source coverage increased the advantage of weighting in the realized fields. A follow-up design should record the entire eligibility set because the observed fraction alone does not identify the missing population.
+
+**Decision boundary.** For two ordered prevalence estimates, the larger has lower squared error when population prevalence exceeds their midpoint. Absolute error against the realized field uses the field fraction at that same boundary, so the two criteria can rank estimates differently.
+
+## Limits of the comparison
+
+The two studies use different labels. The three settings within a study reuse labels, and the paired errors preserve this dependence. The restoration changes one parameter at the stressed values of all others. Its effect can differ at another point in the model. The Lean results establish conditional statements. The matching executable checks test their boundaries on constructed examples. Neither step establishes that the assumed data-generating process holds in the field.

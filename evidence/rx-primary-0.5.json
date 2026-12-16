@@ -1,0 +1,117 @@
+{
+  "backend": "rxinfer",
+  "input_sha256": "9ec294313ad4a9c34987f5c7e7282d7b38327b78f31d899616c065312fb01354",
+  "ledger": "a15c18dbcd3c4ea471aa1188f307fae982fce8af8e09b1d76418ad9b166453d6",
+  "prior": 0.5,
+  "project": "89e5eee20824ea346a798c375b3d54b9e1b5b2d37303c3a828a37a51dbca449a",
+  "result": {
+    "filters": [
+      {
+        "generated_model": "06.primary/mechanism/released-first-exposure",
+        "smoothed_posteriors": [
+          [
+            0.18000000000000005,
+            0.8200000000000001
+          ]
+        ],
+        "worker_posteriors": [
+          [
+            0.18000000000000005,
+            0.8200000000000001
+          ]
+        ]
+      },
+      {
+        "generated_model": "06.primary/restored/released-first-exposure",
+        "smoothed_posteriors": [
+          [
+            0.18000000000000005,
+            0.8200000000000001
+          ]
+        ],
+        "worker_posteriors": [
+          [
+            0.18000000000000005,
+            0.8200000000000001
+          ]
+        ]
+      },
+      {
+        "generated_model": "06.primary/stress/released-first-exposure",
+        "smoothed_posteriors": [
+          [
+            0.18000000000000005,
+            0.8200000000000001
+          ]
+        ],
+        "worker_posteriors": [
+          [
+            0.18000000000000005,
+            0.8200000000000001
+          ]
+        ]
+      }
+    ],
+    "results": [
+      {
+        "conditional": [
+          76.5,
+          101.5
+        ],
+        "decisive": [
+          177.5,
+          335.5
+        ],
+        "phase": "mechanism",
+        "predictive": [
+          0.14870392272816874,
+          0.6539961013645224,
+          0.19729997590730886
+        ],
+        "study": "06.primary"
+      },
+      {
+        "conditional": [
+          0.5,
+          0.5
+        ],
+        "decisive": [
+          0.5,
+          512.5
+        ],
+        "phase": "restored",
+        "predictive": [
+          0.0004873294346978557,
+          0.9990253411306043,
+          0.0004873294346978557
+        ],
+        "study": "06.primary"
+      },
+      {
+        "conditional": [
+          0.5,
+          0.5
+        ],
+        "decisive": [
+          0.5,
+          512.5
+        ],
+        "phase": "stress",
+        "predictive": [
+          0.0004873294346978557,
+          0.9990253411306043,
+          0.0004873294346978557
+        ],
+        "study": "06.primary"
+      }
+    ],
+    "runtime": {
+      "JSON": "1.13.4",
+      "RxInfer": "6.2.0",
+      "julia": "1.13.4"
+    }
+  },
+  "sample": "registered",
+  "study": "06.primary",
+  "worker": "3ed9b44d7d41f488ea6dfc5ababdac5010cc95e0596448146a01894e7c414bf1"
+}
