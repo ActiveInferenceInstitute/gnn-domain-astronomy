@@ -1,5 +1,5 @@
 {
-  "source_sha256": "e36b3ad863b28930191f1c7ea0612013b3119672f0f4199e102397cd49f27cb2",
+  "source_sha256": "a34c163ef886e1fb0a8db7514588c20c043946b4d01a119575e2fe03c6ad0772",
   "formal_blocks": {
     "def:decision-window": "Definition 1",
     "prop:transient-conditional-retry": "Proposition 1",
@@ -11,9 +11,9 @@
   "domain_proof_sha256": "a9a31b9601bf2636d97675ae081c1b7186c6fd1ee8fb708ee662835cb07fcdbc",
   "market_sha256": "42fbb2363743247b679660475cb113679068c6b6efe13983fcd4b5311e86f0f2",
   "integration_sha256": "6a4cd58df8ddbc0a9db549c2fac62fd6f783454464f060857e4d339b44af50b1",
-  "offline_sha256": "a85c1e5b997ed24848bff853cb7817cb6bbab510a577e7989caa5116ec44cebf",
+  "offline_sha256": "837bfbf789d99e71c4e1b9240abd41f1da565e3fba9411151e12fa6fb59ab27f",
   "figures": 9,
-  "mathml": 38,
+  "mathml": 54,
   "numbered_equations": {
     "transient-release-filter": "1",
     "transient-deadline-recursion": "2",
@@ -21,16 +21,19 @@
     "m5736d24bb34b": "4",
     "mcb9f22ac0983": "5",
     "md0883ca386be": "6",
-    "pairedrestore": "7"
+    "pairedrestore": "7",
+    "twofactors": "8",
+    "recoverysign": "9",
+    "omitpairs": "10"
   },
   "contact": "daniel@activeinference.institute",
-  "doi_status": "10.5281/zenodo.25247908 (reserved)",
-  "reserved_doi": "10.5281/zenodo.25247908",
+  "doi_status": "10.5281/zenodo.25247908",
+  "manuscript_doi": "10.5281/zenodo.25247908",
   "model_study_sha256": "7ef0ef92bc34aeee0d39a8c5040d629dbcb08884630432ddea716fd2c72ecc58",
   "acquisition_sha256": "cfa2839c9293c987b831a4010a13d79a44e03950ca4e5806983c4ce2e4c5b068",
-  "internal_links": 59,
-  "commit": "2b2ec233941b74f603e9db79f5e0a3c63c439e31",
-  "pdf_sha256": "e2c3afed5eabe05d02f10dbe44844efd2379eb157fff6909dbc023fa6cc33976",
+  "internal_links": 70,
+  "commit": "fc563e6d9055c92924e54dba1ef527fa192495e3",
+  "pdf_sha256": "646f7b984ab0db4c26d9a352f93bb09bf17ada1d4943fe876d1610d4ea5c41cd",
   "pilot_sha256": "d4a90d1c80d46004b2176e01f21ae11453a475eaddda6a4a67f370a4ff98287d",
   "robustness_sha256": "69a35ac3fc6f1503aa423f63ca40f352608f192cf19fa9679ec4c5c1a78ced6f"
 }
