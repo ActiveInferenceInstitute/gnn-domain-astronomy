@@ -121,7 +121,6 @@ class PublicationTests(previous.PublicationTests):
             self.assertIn(f"[@{label}]", text, label)
         self.assertNotRegex(text, r"\b(?:Definition|Proposition|Theorem|Lemma|Corollary|Example|Remark|Axiom|Claim)\s+\d")
         equations = re.findall(r"\{#eq:([\w-]+)\}", text)
-        # Ignore the literal inline-code example in the reproducibility chapter.
         equations = [k for k in equations if k != "key"]
         self.assertGreaterEqual(len(equations), 11)
         for key in equations:

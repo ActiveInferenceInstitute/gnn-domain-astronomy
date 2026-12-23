@@ -5,8 +5,8 @@
     "exploratory/sensitivity.py": "1e7726c59541be79ebec419bbbd59df39bccbdf819036d1bc55d5644037a3348",
     "exploratory/test_sensitivity.py": "3bdbfcad968819391d7af17ad84b6ae1a2a440446fa65263ec2ab86f2d77cbad",
     "scripts/illustrate.py": "243042018b0a6f1955e5f233627fa3387f5b43703f6fc08a0fa0305e00f5fe6e",
-    "scripts/offline.py": "04e33632365aff7c131d96e634a93e72bba101fd7bec924c0f8ba5b32d464d6c",
-    "tests/test_publication.py": "0f79e4e609abc907f1463c37fbdeee5f39ef227c20e5c528123b29a5a8b801e7"
+    "scripts/offline.py": "d8ed82afcbf643d6c5e12cdfeff58882ef6923950f601c9dffed8b2500646c08",
+    "tests/test_publication.py": "deab809b4e12793310e863affb8db128909642ad50cee33337f49fefe99a6d73"
   },
   "doi": "10.5281/zenodo.25247908",
   "heading": "What selective follow-up can reveal",
