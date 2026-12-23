@@ -20,6 +20,7 @@
   "offline_sha256": "b41aa3d776695fe6029092d2d083699f2651485836b3352391ea199737fa55ce",
   "figures": 12,
   "mathml": 112,
+  "pages": 32,
   "numbered_equations": {
     "weather-transition": "1",
     "transient-release-filter": "2",
@@ -39,8 +40,8 @@
   "model_study_sha256": "7ef0ef92bc34aeee0d39a8c5040d629dbcb08884630432ddea716fd2c72ecc58",
   "acquisition_sha256": "cfa2839c9293c987b831a4010a13d79a44e03950ca4e5806983c4ce2e4c5b068",
   "internal_links": 112,
-  "commit": "0e145710edad51704f308d37bc8bbf1200f2a1b8",
-  "pdf_sha256": "f5d2a277cbb210b3cd1c686b584fc4946b6abc7dc87b3329b60337c0144d8d91",
+  "commit": "b44af75a83fea757905cbc801cf8cec20e14d98d",
+  "pdf_sha256": "72b2cb37e41260c6779bb7c6de3dae21d62008348e40c1aab5f8e63cfe5e3ab2",
   "pilot_sha256": "d4a90d1c80d46004b2176e01f21ae11453a475eaddda6a4a67f370a4ff98287d",
   "robustness_sha256": "69a35ac3fc6f1503aa423f63ca40f352608f192cf19fa9679ec4c5c1a78ced6f"
 }
