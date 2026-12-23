@@ -152,7 +152,7 @@ def create() -> None:
     labels = prepare()
     aux = (ROOT / "output/pdf/_combined_manuscript.aux").read_text()
     pdf_order = re.findall(r"\\newlabel\{eq:([^}]+)\}\{\{(\d+)\}", aux)
-    html_order = re.findall(r'<span id="eq:([^"]+)">\s*<math display="block".*?\\qquad\{\((\d+)\)\}</annotation>', body, re.S)
+    html_order = re.findall(r'<span\s+id="eq:([^"]+)">\s*<math\b[^>]*display="block"[^>]*>.*?\\qquad\{\((\d+)\)\}</annotation>', body, re.S)
     expected = [(key, str(index)) for index, key in enumerate(labels, 1)]
     if pdf_order != expected or html_order != expected or not labels:
         raise ValueError(("Display numbering disagreement", expected, pdf_order, html_order))
@@ -167,6 +167,7 @@ def create() -> None:
             raise ValueError("Missing printed equation " + number)
 
     counts, numbers = {}, {}
+    chapter_text = "\n".join(file.read_text() for file in sorted(PAPER.glob("0*.md")))
     for file in sorted(PAPER.glob("0*.md")):
         for key in re.findall(r"\#((?:def|prop|lem|ex|claim|ax|cor|thm|rem):[\w-]+)", file.read_text()):
             kind = {"def":"Definition","prop":"Proposition","lem":"Lemma","ex":"Example","thm":"Theorem","ax":"Axiom","claim":"Claim","cor":"Corollary","rem":"Remark"}[key.split(":")[0]]
@@ -174,6 +175,11 @@ def create() -> None:
             numbers[key] = f"{kind} {counts[kind]}"
             if f'id="{key}"' not in body or numbers[key] not in " ".join(body.split()) or numbers[key] not in " ".join(printed.split()):
                 raise ValueError(("Unresolved formal block",key,numbers[key]))
+            if f"[@{key}]" not in chapter_text:
+                raise ValueError(("Unreferenced formal block", key))
+    for key in labels:
+        if f"[@eq:{key}]" not in chapter_text:
+            raise ValueError(("Unreferenced display equation", key))
     if not numbers or "[?]" in printed or re.search(r"@(?:eq|def|prop|thm|lem|ex|fig):",printed):
         raise ValueError("Unresolved reference or absent formalisms")
     from PIL import Image
@@ -186,7 +192,7 @@ def create() -> None:
     missing = a.links - a.labels - {""}
     if (
         missing
-        or a.figures != (9 if (ROOT / "domain.json").is_file() else 8)
+        or a.figures != (12 if (ROOT / "domain.json").is_file() else 11)
         or re.search(r'@import|url\(\s*["\x27]?https?://', body)
     ):
         raise ValueError((missing, a.figures))
@@ -205,6 +211,7 @@ def create() -> None:
         "offline_sha256": digest(path),
         "figures": a.figures,
         "mathml": a.maths,
+        "pages": printed.count("\f"),
         "numbered_equations": dict(expected),
         "contact": contact,
         "doi_status": status,

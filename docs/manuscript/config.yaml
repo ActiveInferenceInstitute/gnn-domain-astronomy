@@ -2,7 +2,7 @@ paper:
   title: Transient follow-up and population inference under selective observation
   cover:
     image: docs/manuscript/figures/cover.png
-    alt: Paired mean gains with standard errors for Queue loss avoided and Prevalence error avoided under two alternative settings.
+    alt: 'Graphical abstract: when does selective follow-up help? Two paired synthetic studies with 512 fresh labels per study. Study I compares rolling and contingent scheduling under exposure caps and delayed photometry: stress paired gain 0 (SE 0), 512 of 512 ties; mechanism gain -0.0117 (SE 0.0123), 76 wins, 335 ties, 101 losses. Study II compares raw spectroscopic fraction with inverse-inclusion weighting: stress squared prevalence error avoided 0.00641 (SE 0.00092), 433 wins, 4 ties, 75 losses; mechanism 0.00638 (SE 0.00032); restored 0.01227 (SE 0.00040). Synthetic paired worlds only; source evidence/public-summary.json and study design records.'
   frontmatter:
   - 00a_plate.md
   - 00b_plate.md

@@ -124,8 +124,9 @@ for name, study in record["public_round"]["studies"].items():
     for phase in study["phases"].values():
         contrasts += [phase["gain"], phase["recovery"]]
     record["prospective_tables"][name] = [float(format(x,".4g")) for values in contrasts for x in values]
-for f in sorted((BASE / "studies").glob("*/protocol.json")):
-    record["inputs"][str(f.relative_to(BASE))] = {"sha256": sha256(f.read_bytes()).hexdigest(),"data":json.loads(f.read_bytes())}
+for pattern in ("*/protocol.json", "*/design.json"):
+    for f in sorted((BASE / "studies").glob(pattern)):
+        record["inputs"][str(f.relative_to(BASE))] = {"sha256": sha256(f.read_bytes()).hexdigest(),"data":json.loads(f.read_bytes())}
 record["exploratory_sources"] = {
     str(f.relative_to(BASE)): {"sha256": sha256(f.read_bytes()).hexdigest(), "data": json.loads(f.read_bytes())}
     for f in sorted((BASE / "exploratory").glob("*.json"))
