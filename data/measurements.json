@@ -10177,6 +10177,50 @@
       },
       "sha256": "5d3fe2c6f1e692269c30e9de741e8592d2832109f0ddc4de3d56aa7aa8acbb3e"
     },
+    "studies/primary/design.json": {
+      "data": {
+        "action": "exposure_schedule",
+        "baseline": "rolling",
+        "direction": "min",
+        "latent": "source_classes",
+        "limitation": "Two sources and a calibrated symmetric binary photometric channel omit class-dependent censoring.",
+        "mechanism": "Contingent schedules anticipate future weather and released measurements before they arrive.",
+        "name": "Scheduling with delayed photometry",
+        "observation": "released_photometry",
+        "parameters": {
+          "abstention": 0.25,
+          "accuracy": 0.82,
+          "capacity": 2,
+          "clear_rate": 0.6,
+          "early_deadline": 3,
+          "early_decay": 0.0,
+          "exposure_cost": 0.035,
+          "late_decay": 0.0,
+          "release_delay": 1,
+          "weather_persistence": 0.3
+        },
+        "proposal": "contingent",
+        "question": "When do contingent and rolling schedules diverge under exposure caps and release deadlines?",
+        "recovery": "Mean absolute posterior error at the two classification deadlines.",
+        "settings": {
+          "development": {
+            "capacity": 1
+          },
+          "mechanism": {},
+          "stress": {
+            "clear_rate": 0.62,
+            "early_deadline": 2,
+            "early_decay": 0.14,
+            "late_decay": 0.06,
+            "release_delay": 2,
+            "weather_persistence": 0.85
+          }
+        },
+        "stress": "Persistent clouds and a two-slot release lag reduce opportunities to use a retry.",
+        "unit": "classification, abstention and exposure loss per queue"
+      },
+      "sha256": "104dd0f3bb58e4d94c206e9be5f757f29c46d3cf01ad19d633c677278c6aa382"
+    },
     "studies/primary/protocol.json": {
       "data": {
         "baseline": "rolling",
@@ -10220,6 +10264,44 @@
         "unit": "classification, abstention and exposure loss per queue"
       },
       "sha256": "dc738a48603db44b39707055c02e10e872eac3b4101dc6d953bdd65b4df268c4"
+    },
+    "studies/second/design.json": {
+      "data": {
+        "action": "prevalence_estimate",
+        "baseline": "spectroscopic_fraction",
+        "direction": "min",
+        "latent": "population_classes",
+        "limitation": "The joint selection function is treated as independently calibrated and classification is noiseless.",
+        "mechanism": "Inverse inclusion weights correct dependence of spectroscopic follow-up on class and brightness.",
+        "name": "Transient prevalence under spectroscopic selection",
+        "observation": "spectroscopic_sample",
+        "parameters": {
+          "bright_follow": 0.82,
+          "faint_follow": 0.34,
+          "population": 160,
+          "prevalence": 0.22,
+          "rapid_bright": 0.3,
+          "rapid_efficiency": 0.7,
+          "slow_bright": 0.64
+        },
+        "proposal": "weighted_fraction",
+        "question": "Can calibrated follow-up propensities recover the rapid-transient population fraction?",
+        "recovery": "Absolute error against the realized full-field rapid-transient fraction.",
+        "settings": {
+          "development": {
+            "rapid_efficiency": 1,
+            "slow_bright": 0.3
+          },
+          "mechanism": {},
+          "stress": {
+            "faint_follow": 0.07,
+            "rapid_efficiency": 0.5
+          }
+        },
+        "stress": "A steep faint-source completeness drop leaves very few selected rare transients.",
+        "unit": "squared prevalence error per survey field"
+      },
+      "sha256": "84d69d21c6d3fa03fdf5e95f4183db4b639bb1b6a24c4b859c1c152af05c9b33"
     },
     "studies/second/protocol.json": {
       "data": {
