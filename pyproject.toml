@@ -1,7 +1,7 @@
 [project]
 name = "gnn-domain-astronomy"
 description = "Budgeted astronomical follow-up of fading transient sources"
-version = "2026.12.16"
+version = "2026.12.23"
 requires-python = ">=3.14"
 dependencies = []
 license = "Apache-2.0"

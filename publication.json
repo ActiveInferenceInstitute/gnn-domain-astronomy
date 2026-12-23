@@ -8,13 +8,21 @@
     "scripts/offline.py": "9625d003439008193cf7635601b1f9d52e34396759bd4729be2149fd9c1830c2",
     "tests/test_publication.py": "deab809b4e12793310e863affb8db128909642ad50cee33337f49fefe99a6d73"
   },
-  "doi": "10.5281/zenodo.25247908",
+  "concept_doi": "10.5281/zenodo.25247907",
+  "conceptrecid": "25247907",
+  "doi": "10.5281/zenodo.25581070",
+  "github_release": "https://github.com/ActiveInferenceInstitute/gnn-domain-astronomy/releases/tag/v2026.12.23",
   "heading": "What selective follow-up can reveal",
   "previous": "e4eeaabf5c07cb391ce03b86185a73ed891fb7c8",
+  "publication_date": "2026-12-23",
+  "release_status": "published",
+  "release_tag": "v2026.12.23",
   "studies": [
     "Queue loss avoided",
     "Prevalence error avoided"
   ],
   "title": "Transient follow-up and population inference under selective observation",
-  "version": "2026.12.16"
+  "version": "2026.12.23",
+  "zenodo_record_id": "25581070",
+  "zenodo_record_url": "https://zenodo.org/records/25581070"
 }
