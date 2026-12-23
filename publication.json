@@ -1,12 +1,12 @@
 {
-  "alt": "Paired mean gains with standard errors for Queue loss avoided and Prevalence error avoided under two alternative settings.",
+  "alt": "Graphical abstract: when does selective follow-up help? Two paired synthetic studies with 512 fresh labels per study. Study I compares rolling and contingent scheduling under exposure caps and delayed photometry: stress paired gain 0 (SE 0), 512 of 512 ties; mechanism gain -0.0117 (SE 0.0123), 76 wins, 335 ties, 101 losses. Study II compares raw spectroscopic fraction with inverse-inclusion weighting: stress squared prevalence error avoided 0.00641 (SE 0.00092), 433 wins, 4 ties, 75 losses; mechanism 0.00638 (SE 0.00032); restored 0.01227 (SE 0.00040). Synthetic paired worlds only; source evidence/public-summary.json and study design records.",
   "category": "Observational astronomy",
   "components": {
     "exploratory/sensitivity.py": "1e7726c59541be79ebec419bbbd59df39bccbdf819036d1bc55d5644037a3348",
     "exploratory/test_sensitivity.py": "3bdbfcad968819391d7af17ad84b6ae1a2a440446fa65263ec2ab86f2d77cbad",
-    "scripts/illustrate.py": "5e0870992f2683ffad1f44aaf855f01c13ca0c44560d1516e8a57778a6259509",
-    "scripts/offline.py": "278d516dc6b46190856a93620522cc5e9111ce4a88f76f62224bb475ebad80ba",
-    "tests/test_publication.py": "dabb28a90cedaa53caf037f2c54b4944ecc5c9f6cde9bf586f43cfc4f5126a32"
+    "scripts/illustrate.py": "243042018b0a6f1955e5f233627fa3387f5b43703f6fc08a0fa0305e00f5fe6e",
+    "scripts/offline.py": "04e33632365aff7c131d96e634a93e72bba101fd7bec924c0f8ba5b32d464d6c",
+    "tests/test_publication.py": "0f79e4e609abc907f1463c37fbdeee5f39ef227c20e5c528123b29a5a8b801e7"
   },
   "doi": "10.5281/zenodo.25247908",
   "heading": "What selective follow-up can reveal",

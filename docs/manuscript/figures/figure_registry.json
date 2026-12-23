@@ -3,73 +3,100 @@
   "figures": [
     {
       "filename": "panel-1.png",
-      "caption": "The score averages slow- and fast-class losses with equal weight across the matched worlds.",
+      "caption": "Class-balanced log loss averages slow- and fast-class loss with equal weight across 10 matched synthetic worlds (fast n=7, slow n=23 terminal decisions). Lower values are better; the inset shows paired ordinary log-loss contrasts against Deadline with 1.96 world standard errors.",
       "label": "fig:panel1",
       "metadata": {
-        "alt_text": "nats per source. First visible 0.44219, Uncertainty 0.20587, Information/min 0.21331, Deadline 0.11981."
+        "alt_text": "Lollipop chart of class-balanced log loss in nats per source across 10 matched worlds (3 sources/world): First visible 0.44219, Uncertainty 0.20587, Information/min 0.21331, Deadline 0.11981. Paired ordinary log-loss contrasts versus Deadline: Deadline − Uncertainty −0.03976 (1.96 SE 0.1539) and Deadline − Info/min −0.05117 (1.96 SE 0.146)."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-2.png",
-      "caption": "The recall calculation uses the same fast sources for each policy and counts every terminal classification.",
+      "caption": "Recall of the fast class counts recovered fast sources among 7 fast-source terminal decisions across 10 matched synthetic worlds. Filled circles mark correct classifications and open circles mark errors; every policy is scored on the same fast sources.",
       "label": "fig:panel2",
       "metadata": {
-        "alt_text": "fraction of fast sources. First visible 0.42857, Uncertainty 0.85714, Information/min 0.85714, Deadline 0.85714."
+        "alt_text": "Icon arrays of 7 fast-source evaluations across 10 matched worlds: First visible 3 of 7 (0.42857), Uncertainty 6 of 7 (0.85714), Information/min 6 of 7 (0.85714), Deadline 6 of 7 (0.85714)."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-3.png",
-      "caption": "This metric counts sources whose visibility closed before the policy attempted an exposure.",
+      "caption": "Sources without an attempt counts sources whose visibility closed before any exposure was attempted, averaged over 10 matched worlds (3 sources per world; 30 source evaluations per policy). Filled tiles mark unattempted evaluations.",
       "label": "fig:panel3",
       "metadata": {
-        "alt_text": "mean sources per world. First visible 2, Uncertainty 0, Information/min 0.1, Deadline 0."
+        "alt_text": "Unit matrices of 30 source evaluations per policy across 10 matched worlds: First visible 20 of 30 unattempted (mean 2 sources per world), Uncertainty 0 of 30 unattempted (mean 0 sources per world), Information/min 1 of 30 unattempted (mean 0.1 sources per world), Deadline 0 of 30 unattempted (mean 0 sources per world)."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-4.png",
-      "caption": "Every policy has the same budget ceiling and pays for attempted exposures with missing results.",
+      "caption": "Exposure time used is the mean minutes spent per world across 10 matched worlds (budget ceiling 15 minutes; attempted exposures cost time even when results are missing). Markers are policy means; bars show observed world-level ranges.",
       "label": "fig:panel4",
       "metadata": {
-        "alt_text": "mean minutes per world. First visible 12, Uncertainty 14, Information/min 13.8, Deadline 14."
+        "alt_text": "Range-and-mean chart of exposure minutes per world across 10 matched worlds (ceiling 15 minutes): First visible mean 12 (range 12 to 12), Uncertainty mean 14 (range 14 to 14), Information/min mean 13.8 (range 12 to 14), Deadline mean 14 (range 14 to 14)."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-5.png",
-      "caption": "The largest and smallest omission contrasts show that one world reverses the deadline advantage.",
+      "caption": "Balanced log-loss difference (Deadline minus Uncertainty) across all 10 matched pilot worlds and after omitting each world. The full-pilot difference is −0.08606 nats per source; omitting world 7 gives +0.06578 (sign reversal) and omitting world 1 gives −0.1614. Positive values mean Deadline is worse; this is an influence diagnostic within the synthetic pilot, not sampling uncertainty.",
       "label": "fig:panel5",
       "metadata": {
-        "alt_text": "Loss difference (nats/source). All worlds −0.086, Omit world 1 −0.161, Omit world 7 0.066."
+        "alt_text": "Dot plot of balanced log-loss difference (Deadline minus Uncertainty, nats per source) for omitted world seeds 0 to 9 and all 10 worlds (−0.08606). Omitting world 1 gives −0.1614; omitting world 7 gives +0.06578, the only reversal above zero."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-6.png",
-      "caption": "Fully contingent minus rolling-plan expected class information. All sources have equal weight and the ceiling is 15 exposure minutes.",
+      "caption": "Fully contingent minus rolling-plan expected class information across four flash-deadline windows. All sources have equal weight and the ceiling is 15 exposure minutes; positive values favor contingent scheduling. Values are zero for windows 0 and 1 and appear at windows 2 and 3.",
       "label": "fig:panel6",
       "metadata": {
-        "alt_text": "expected nats. Window 0 0, Window 1 0, Window 2 0.0024903, Window 3 0.02459."
+        "alt_text": "Expected class-information difference (contingent minus rolling, expected nats) by flash deadline window: Window 0 0, Window 1 0, Window 2 0.0024903, Window 3 0.02459."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "panel-7.png",
-      "caption": "Mean decision loss per pair of sources across the held-out worlds. Lower values are preferred. The first two rows form the paired comparison.",
+      "caption": "Mean decision loss per pair of sources across 128 held-out worlds in the earlier generative queue study (lower is better). Rolling and contingent are the paired comparison (paired difference 0, SE 0; 128/128 ties). Whiskers extend 1.96 world standard errors of each policy mean.",
       "label": "fig:panel7",
       "metadata": {
-        "alt_text": "decision loss per pair of sources. rolling 0.43938, contingent 0.43938, fixed 0.44531, myopic 0.49156."
+        "alt_text": "Decision loss per pair of sources across 128 held-out worlds: rolling 0.43938, contingent 0.43938, fixed 0.44531, myopic 0.49156; paired difference 0 (SE 0), 128 ties."
       },
       "generated_by": "scripts/illustrate.py"
     },
     {
       "filename": "paired.png",
-      "caption": "Squares show the original 128 pairs and circles the 512 new pairs. Whiskers extend 1.96 paired standard errors either side of each mean. Panels use different units.",
+      "caption": "Paired policy contrasts in the original 128-pair (squares) and independent-validation 512-pair (circles) samples under mechanism and stress settings. Whiskers extend 1.96 paired standard errors either side of each oriented mean. Positive values favor the proposed rule; panels use different units and scales.",
       "label": "fig:paired",
       "metadata": {
-        "alt_text": "Original and independently generated estimates under mechanism and stress. Positive differences favor the proposed rule."
+        "alt_text": "Oriented paired contrasts (positive favors proposal) with 1.96 paired SE. Study I: Mechanism · original 128 −0.00781 (SE 0.033); Mechanism · validation 512 +0.0259 (SE 0.014); Stress · original 128 0 (SE 0); Stress · validation 512 0 (SE 0). Study II: Mechanism · original 128 +0.00497 (SE 0.00075); Mechanism · validation 512 +0.00655 (SE 0.0003); Stress · original 128 +0.006 (SE 0.0019); Stress · validation 512 +0.00615 (SE 0.00099)."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "protocol.png",
+      "caption": "Design of the two paired synthetic studies. Left: four-window scheduling queue with two source deadlines, Markov weather, delayed photometry release, exposure cap 2, fee 0.035 and abstention loss 0.25; mechanism and stress values come from the design record. Right: two-class, two-brightness survey field with calibrated inclusion probabilities and competing raw-fraction and inverse-inclusion estimators. Both studies pair policies on the same world and reuse one label across settings.",
+      "label": "fig:protocol",
+      "metadata": {
+        "alt_text": "Two-panel design schematic. Study I: four observing windows with release delay 1 mechanism / 2 stress, early deadline 3 / 2, late deadline 4, weather clear 0.60 / 0.62, persistence 0.30 / 0.85, capacity 2, fee 0.035, abstention 0.25. Study II: field of 160 objects, generating rapid prevalence 0.22, bright follow 0.82, faint follow 0.34 / 0.07, rapid efficiency 0.70 / 0.50; raw spectroscopic fraction compared with inverse-inclusion weighted fraction, fallback 0.5."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "sensitivity.png",
+      "caption": "Exploratory two-factor sensitivity grids over 512 matched labels. Left: Study II paired gain in squared prevalence error avoided across faint-follow levels 0.07, 0.1375, 0.205, 0.2725, 0.34 and rapid-efficiency settings 0.5, 0.7; cells show gain (paired SE) with sampled peaks outlined (faint follow 0.1375, 0.205). Right: Study I release-delay by capacity grid; all cells tie at 0 (SE 0) and exact enumeration over 16384 paths gives zero probability of distinct policy records. Positive gain favors the proposal; grids are post hoc.",
+      "label": "fig:sensitivity",
+      "metadata": {
+        "alt_text": "Two-panel exploratory sensitivity figure. Study II heatmap of paired gain (paired SE): faint follow 0.07, rapid efficiency 0.5: 0.006412 (0.000917); faint follow 0.07, rapid efficiency 0.7: 0.004189 (0.000727); faint follow 0.1375, rapid efficiency 0.5: 0.01268 (0.000591); faint follow 0.1375, rapid efficiency 0.7: 0.008112 (0.000463); faint follow 0.205, rapid efficiency 0.5: 0.01304 (0.000498); faint follow 0.205, rapid efficiency 0.7: 0.007888 (0.000397); faint follow 0.2725, rapid efficiency 0.5: 0.01289 (0.000422); faint follow 0.2725, rapid efficiency 0.7: 0.007241 (0.000338); faint follow 0.34, rapid efficiency 0.5: 0.01227 (0.000403); faint follow 0.34, rapid efficiency 0.7: 0.006378 (0.000316). Study I release-delay by capacity grid: all four cells 0 (SE 0), 0 decisive with 16384 exact paths and distinct probability 0."
+      },
+      "generated_by": "scripts/illustrate.py"
+    },
+    {
+      "filename": "retry.png",
+      "caption": "Retry-minus-fallback information advantage (nats) as a function of shared-outage persistence at fixed failure marginal 3/20 and 8 exposure minutes. The contrast declines from 0.02204 nats under independent visits to 0 under a fully shared outage; annotations give the joint first-failed, second-clear probability.",
+      "label": "fig:retry",
+      "metadata": {
+        "alt_text": "Line chart of retry-minus-fallback nats versus shared-outage persistence: r=0: 0.02204 nats, joint first-failed second-clear 51/400; r=0.25: 0.01653 nats, joint first-failed second-clear 153/1600; r=0.5: 0.01102 nats, joint first-failed second-clear 51/800; r=0.75: 0.00551 nats, joint first-failed second-clear 51/1600; r=1: 0 nats, joint first-failed second-clear 0."
       },
       "generated_by": "scripts/illustrate.py"
     }
