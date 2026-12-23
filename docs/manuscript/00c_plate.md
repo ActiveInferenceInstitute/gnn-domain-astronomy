@@ -1,3 +1,3 @@
 # Sources without an attempt
 
-![This metric counts sources whose visibility closed before the policy attempted an exposure.](figures/panel-3.png){#fig:panel3 width=100% fig-alt="mean sources per world. First visible 2, Uncertainty 0, Information/min 0.1, Deadline 0."}
+![Sources without an attempt counts sources whose visibility closed before any exposure was attempted, averaged over 10 matched worlds (3 sources per world; 30 source evaluations per policy). Filled tiles mark unattempted evaluations.](figures/panel-3.png){#fig:panel3 width=100% fig-alt="Unit matrices of 30 source evaluations per policy across 10 matched worlds: First visible 20 of 30 unattempted (mean 2 sources per world), Uncertainty 0 of 30 unattempted (mean 0 sources per world), Information/min 1 of 30 unattempted (mean 0.1 sources per world), Deadline 0 of 30 unattempted (mean 0 sources per world)."}
