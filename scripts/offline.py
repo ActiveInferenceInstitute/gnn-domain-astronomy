@@ -211,6 +211,7 @@ def create() -> None:
         "offline_sha256": digest(path),
         "figures": a.figures,
         "mathml": a.maths,
+        "pages": printed.count("\f"),
         "numbered_equations": dict(expected),
         "contact": contact,
         "doi_status": status,
