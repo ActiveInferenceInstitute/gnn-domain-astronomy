@@ -5,10 +5,10 @@ type: software
 authors:
 - name: Active Inference Institute
 license: Apache-2.0
-version: 2026.12.16
+version: 2026.12.23
 abstract: A spectrum can resolve the class of one transient and still leave the survey with a biased estimate of class prevalence. We compared contingent and rolling exposure schedules, then examined inference under selective spectroscopy. The preregistered replication used 512 fresh synthetic pairs per study. Under tight deadlines the scheduling policies tied on every queue, even after earlier release of observations. In the survey model, correcting for selective follow-up reduced squared prevalence error by 0.006412 under stress (paired standard error 0.0009172). Increasing coverage of faint events increased the estimated advantage of the correction. The scheduling result concerns decisions that remained available within a finite queue. The survey result depends on the probability of obtaining a class label across the target population.
 repository-code: https://github.com/ActiveInferenceInstitute/gnn-domain-astronomy
-date-released: '2026-12-16'
+date-released: '2026-12-23'
 preferred-citation:
   type: unpublished
   title: Transient follow-up and population inference under selective observation
@@ -17,7 +17,7 @@ preferred-citation:
     given-names: Daniel Ari
     affiliation: Active Inference Institute
     orcid: https://orcid.org/0000-0001-6232-9096
-  doi: 10.5281/zenodo.25247908
+  doi: 10.5281/zenodo.25581070
   year: 2026
-  version: 2026.12.16
-  url: https://doi.org/10.5281/zenodo.25247908
+  version: 2026.12.23
+  url: https://doi.org/10.5281/zenodo.25581070
