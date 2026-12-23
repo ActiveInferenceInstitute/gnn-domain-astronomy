@@ -2,7 +2,7 @@
 
 ## Primary prospective contrasts
 
-The registered primary estimate was the stress mean paired gain in each study, with 512 fresh labels per study drawn after protocol registration. Under stress, Study I tied on every queue: paired gain 0 (SE 0) with 512 wins, 512 ties and 0 losses (n=512). Study II reduced squared prevalence error under stress by 0.006412 (SE 0.0009172; 433 wins, 4 ties, 75 losses; n=512). Positive gain favors the proposed policy in each study's own units. [@tbl:prospective] collects the primary, secondary mechanism and single-factor restored contrasts; restored rows reuse the stress label and are interventions rather than fresh observations.
+The registered primary estimate was the stress mean paired gain in each study, with 512 fresh labels per study drawn after protocol registration. Under stress, Study I tied on every queue: paired gain 0 (SE 0) with 0 wins, 512 ties and 0 losses (n=512). Study II reduced squared prevalence error under stress by 0.006412 (SE 0.0009172; 433 wins, 4 ties, 75 losses; n=512). Positive gain favors the proposed policy in each study's own units. [@tbl:prospective] collects the primary, secondary mechanism and single-factor restored contrasts; restored rows reuse the stress label and are interventions rather than fresh observations.
 
 | Study | Setting | n | Paired gain (SE) | Wins / Ties / Losses | Recovery contrast (SE) | Changed / changed ties |
 |:---|:---|---:|---:|---:|---:|---:|
@@ -163,7 +163,7 @@ Equation [@eq:omit-bound] bounds the contribution any set of at most $k$ omitted
 
 : Smallest targeted omission prefix that erases a lead. {#tbl:omissions}
 
-In the Study I mechanism setting, deleting six selected pairs reduces the baseline lead to about 1.1e−19 per remaining pair; exact arithmetic on the stored binary values requires a seventh omission to erase it. The Study II mechanism advantage survives any 300 omissions. These counts describe the recorded sample and distinguish numerical residue from a meaningful performance margin. The accompanying Lean development proves the conditional inequalities and checks recorded comparisons; the proofs do not establish field validity or the appropriateness of any recovery weight.
+In the Study I mechanism setting, deleting the six pairs that most favor the baseline leaves only a floating-point residue in its lead; exact arithmetic on the stored binary values requires a seventh omission to erase it. The Study II mechanism advantage survives any 300 omissions. These counts describe the recorded sample and distinguish numerical residue from a meaningful performance margin. The accompanying Lean development proves the conditional inequalities and checks recorded comparisons; the proofs do not establish field validity or the appropriateness of any recovery weight.
 
 ## What the evidence supports—and what it does not
 

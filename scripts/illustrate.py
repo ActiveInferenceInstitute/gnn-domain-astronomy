@@ -249,10 +249,15 @@ def plate_two():
     values = PILOT["panels"][1]["values"]
     labels = PILOT["panels"][1]["labels"]
     means = PILOT["pilot"]["means"]
+    keys = ("first-visible", "uncertainty", "information-rate", "deadline")
     fast_total = means["deadline"]["class_totals"]["fast"]["count"]
-    slow_correct = means["deadline"]["class_totals"]["slow"]["correct"]
-    slow_total = means["deadline"]["class_totals"]["slow"]["count"]
-    counts = [means[k]["class_totals"]["fast"]["correct"] for k in ("first-visible", "uncertainty", "information-rate", "deadline")]
+    slow_states = {
+        (means[k]["class_totals"]["slow"]["correct"], means[k]["class_totals"]["slow"]["count"])
+        for k in keys
+    }
+    assert len(slow_states) == 1
+    slow_correct, slow_total = next(iter(slow_states))
+    counts = [means[k]["class_totals"]["fast"]["correct"] for k in keys]
     fig = canvas(2000, 1240)
     plate_header(fig, 2, PILOT["panels"][1]["title"], f"fraction of fast sources recovered · denominator n={fast_total} fast-source decisions")
     ax = fig.add_axes([0.04, 0.225, 0.92, 0.585])
@@ -267,10 +272,11 @@ def plate_two():
             filled = j < correct
             ax.scatter([x], [yi], s=210, marker="o", facecolor=BLUE if filled else WHITE, edgecolor=BLUE if filled else MUTED, linewidth=1.5, zorder=3)
         ax.text(0.25 + fast_total * 0.042 + 0.02, yi, f"{correct} of {fast_total}  ({fmt(val, 4)})", fontsize=11.5, va="center", ha="left", family="DejaVu Sans Mono", color=INK)
-    ax.scatter([0.25 + fast_total * 0.042 + 0.52], [rows_y[0]], s=150, marker="o", facecolor=BLUE, edgecolor=BLUE)
-    ax.text(0.25 + fast_total * 0.042 + 0.55, rows_y[0], "correct class", fontsize=9.5, va="center", color=MUTED)
-    ax.scatter([0.25 + fast_total * 0.042 + 0.52], [rows_y[1]], s=150, marker="o", facecolor=WHITE, edgecolor=MUTED, linewidth=1.5)
-    ax.text(0.25 + fast_total * 0.042 + 0.55, rows_y[1], "incorrect class", fontsize=9.5, va="center", color=MUTED)
+    legend_y = (len(labels) - 0.302, len(labels) - 0.56)
+    ax.scatter([0.79], [legend_y[0]], s=90, marker="o", facecolor=BLUE, edgecolor=BLUE, zorder=3)
+    ax.text(0.815, legend_y[0], "correct class", fontsize=9.2, va="center", color=MUTED)
+    ax.scatter([0.79], [legend_y[1]], s=90, marker="o", facecolor=WHITE, edgecolor=MUTED, linewidth=1.5, zorder=3)
+    ax.text(0.815, legend_y[1], "incorrect class", fontsize=9.2, va="center", color=MUTED)
     ax.text(0.015, -0.42, f"Slow class: {slow_correct} of {slow_total} correct for every policy. Equal class weights give fast and slow sources equal influence.", fontsize=9.6, color=MUTED)
     interpretation_block(
         fig,
@@ -346,7 +352,7 @@ def plate_four():
     for yi, lab, val, (lo, hi), c, m in zip(y, labels, values, ranges, colors, markers):
         ax.hlines(yi, lo, hi, color=c, lw=7, alpha=0.35, zorder=2)
         ax.scatter([val], [yi], s=120, color=c, marker=m, zorder=3, edgecolor=WHITE, linewidth=1.0)
-        ax.text(val - 0.35, yi, f"{fmt(val, 4)} · range {fmt(lo, 3)}\u2013{fmt(hi, 3)}", fontsize=10.8, va="center", ha="right", color=INK, family="DejaVu Sans Mono")
+        ax.text(lo - 0.35, yi, f"{fmt(val, 4)} · range {fmt(lo, 3)}\u2013{fmt(hi, 3)}", fontsize=10.8, va="center", ha="right", color=INK, family="DejaVu Sans Mono")
     ax.axvline(cap, color=ORANGE, lw=1.8, ls="--", zorder=1)
     ax.text(cap - 0.12, len(labels) - 0.55, f"cap {cap} min", color=ORANGE, fontsize=9.8, ha="right", va="bottom")
     ax.set_yticks(y, labels, fontsize=11.5)
@@ -400,18 +406,18 @@ def panel_five():
     ax.set_ylabel("omitted world seed", fontsize=10)
     ax.grid(axis="x", color=GRID, lw=0.8)
     ax.set_axisbelow(True)
-    fig.text(0.05, 0.155, f"Omit world {extremes['maximum_seed']}: {fmt_signed(vals[seeds.index(7)], 4)} (sign reversal)   ·   Omit world {extremes['minimum_seed']}: {fmt_signed(vals[seeds.index(1)], 4)} (largest favorable contrast)", fontsize=9.8, color=INK)
+    fig.text(0.05, 0.155, f"Omit world {extremes['maximum_seed']}: {fmt_signed(vals[seeds.index(extremes['maximum_seed'])], 4)} (sign reversal)   ·   Omit world {extremes['minimum_seed']}: {fmt_signed(vals[seeds.index(extremes['minimum_seed'])], 4)} (largest favorable contrast)", fontsize=9.8, color=INK)
     footer(fig, "Synthetic pilot · 10 matched worlds · 3 sources/world · evidence/robustness.json")
     save_rgb(fig, FIG / "panel-5.png")
     caption = (
         "Balanced log-loss difference (Deadline minus Uncertainty) across all 10 matched pilot worlds and after omitting each world. "
-        f"The full-pilot difference is {fmt_signed(all_worlds, 4)} nats per source; omitting world {extremes['maximum_seed']} gives {fmt_signed(vals[seeds.index(7)], 4)} "
-        f"(sign reversal) and omitting world {extremes['minimum_seed']} gives {fmt_signed(vals[seeds.index(1)], 4)}. Positive values mean Deadline is worse; "
+        f"The full-pilot difference is {fmt_signed(all_worlds, 4)} nats per source; omitting world {extremes['maximum_seed']} gives {fmt_signed(vals[seeds.index(extremes['maximum_seed'])], 4)} "
+        f"(sign reversal) and omitting world {extremes['minimum_seed']} gives {fmt_signed(vals[seeds.index(extremes['minimum_seed'])], 4)}. Positive values mean Deadline is worse; "
         "this is an influence diagnostic within the synthetic pilot, not sampling uncertainty."
     )
     alt = (
         f"Dot plot of balanced log-loss difference (Deadline minus Uncertainty, nats per source) for omitted world seeds 0 to 9 and all 10 worlds ({fmt_signed(all_worlds, 4)}). "
-        f"Omitting world 1 gives {fmt_signed(vals[seeds.index(1)], 4)}; omitting world 7 gives {fmt_signed(vals[seeds.index(7)], 4)}, the only reversal above zero."
+        f"Omitting world {extremes['minimum_seed']} gives {fmt_signed(vals[seeds.index(extremes['minimum_seed'])], 4)}; omitting world {extremes['maximum_seed']} gives {fmt_signed(vals[seeds.index(extremes['maximum_seed'])], 4)}, the only reversal above zero."
     )
     return values_panel, caption, alt
 
@@ -447,7 +453,7 @@ def panel_six():
     ax.set_axisbelow(True)
     ax.tick_params(labelsize=9.8)
     fig.text(0.05, 0.155, "All sources equal weight · ceiling 15 exposure minutes · equal-weight 15-minute rows of the 16 enumerated deadline/budget/weight conditions", fontsize=9.6, color=INK)
-    footer(fig, "Earlier fixed-template extension · 10 decision conditions per row · evidence/extension.json")
+    footer(fig, "Earlier fixed-template extension · 16 enumerated conditions; equal-weight 15-minute rows shown · evidence/extension.json")
     save_rgb(fig, FIG / "panel-6.png")
     caption = (
         "Fully contingent minus rolling-plan expected class information across four flash-deadline windows. "
@@ -698,7 +704,7 @@ def sensitivity_figure():
     ax.set_yticks(range(len(levels)), [f"{v:g}" for v in levels], fontsize=9.2)
     ax.set_xlabel(f"{sec['nuisance'].replace('_', ' ')} (alternative context)", fontsize=9.2, labelpad=5)
     ax.set_ylabel(f"{sec['factor'].replace('_', ' ')} (grid level)", fontsize=9.2, labelpad=5)
-    ax.set_title("Study II \u00b7 squared prevalence error per field", fontsize=10.2, loc="left", weight="bold", color=INK, pad=8)
+    ax.set_title("Study II \u00b7 paired gain in squared error avoided per field", fontsize=10.2, loc="left", weight="bold", color=INK, pad=8)
     cb = fig.colorbar(im, ax=ax, fraction=0.045, pad=0.03)
     cb.ax.tick_params(labelsize=7.8)
     cb.set_label("paired gain", fontsize=8.2)
@@ -717,7 +723,7 @@ def sensitivity_figure():
             ax2.add_patch(Rectangle((j + 0.03, i + 0.03), 0.94, 0.94, facecolor=WHITE, edgecolor=RULE, linewidth=0.9))
             ax2.text(j + 0.5, i + 0.38, fmt_pm(cell["gain"][0], cell["gain"][1], 3), ha="center", va="center", fontsize=9.2, color=INK, family="DejaVu Sans Mono")
             ax2.text(j + 0.5, i + 0.68, f"{cell['decisive']} decisive", ha="center", va="center", fontsize=7.8, color=MUTED)
-    ax2.set_title("Study I \u00b7 loss per queue", fontsize=10.2, loc="left", weight="bold", color=INK, pad=8)
+    ax2.set_title("Study I \u00b7 paired gain in loss per queue", fontsize=10.2, loc="left", weight="bold", color=INK, pad=8)
     changed = next(c for c in pri["cells"] if c["value"] == 1 and c["context"] == 2)
     changed_counts = changed["within_context"]["changed"]
     fig.text(0.625, 0.232, (
@@ -733,7 +739,7 @@ def sensitivity_figure():
         f"Study II endpoints: faint_follow {sec['levels'][0]:g}\u2192{sec['levels'][-1]:g} changes gain by {fmt(sec['interaction'][0], 4)} (SE {fmt(sec['interaction'][1], 4)}); "
         f"rapid_efficiency {sec['contexts'][0]:g} vs {sec['contexts'][1]:g} shifts both columns. Outlines mark sampled maxima."
     ), fontsize=8.4, color=INK)
-    footer(fig, "Exploratory sensitivity \u00b7 evidence/exploratory/second.json, exploratory/primary.json \u00b7 no new replication")
+    footer(fig, "Exploratory sensitivity \u00b7 exploratory/second.json, exploratory/primary.json \u00b7 no new replication")
     peaks = [f"{lvl:g}" for lvl in levels if any(cell_is_peak(sec, lvl, ctx) for ctx in contexts)]
     caption = (
         "Exploratory two-factor sensitivity grids over 512 matched labels. Left: Study II paired gain in squared prevalence error avoided across "
@@ -885,13 +891,16 @@ def cover(record):
     ax_s2.set_xlim(0, 1)
     ax_s2.set_ylim(0, 1)
     ax_s2.axis("off")
-    for i, (cls, frac, eff) in enumerate((("rapid", p2["rapid_bright"], p2["rapid_efficiency"]), ("slow", p2["slow_bright"], 1.0))):
+    for i, (cls, frac, eff_text) in enumerate((
+        ("rapid", p2["rapid_bright"], f"{p2['rapid_efficiency']:.2f}\u2192{s2['rapid_efficiency']:.2f}"),
+        ("slow", p2["slow_bright"], "1.00"),
+    )):
         y = 0.56 - i * 0.36
         ax_s2.add_patch(Rectangle((0.02, y), 0.28, 0.26, facecolor=WHITE, edgecolor=BLUE, linewidth=1.1))
-        ax_s2.text(0.16, y + 0.13, f"{cls}\nbright {frac:.2f}\neff {eff:.2f}", ha="center", va="center", fontsize=6.5, color=INK, linespacing=1.15)
+        ax_s2.text(0.16, y + 0.13, f"{cls}\nbright {frac:.2f}\neff {eff_text}", ha="center", va="center", fontsize=6.5, color=INK, linespacing=1.15)
         arrow(ax_s2, 0.31, y + 0.13, 0.42, y + 0.13, color=MUTED, lw=1.0)
     ax_s2.add_patch(Rectangle((0.43, 0.20), 0.33, 0.62, facecolor=WHITE, edgecolor=BLUE, linewidth=1.1))
-    ax_s2.text(0.595, 0.51, f"released spectra\nN(k,b)\nbright {p2['bright_follow']:.2f}\nfaint {s2['faint_follow']:.2f}", ha="center", va="center", fontsize=6.5, color=INK, linespacing=1.15)
+    ax_s2.text(0.595, 0.51, f"released spectra\nN(k,b)\nbright {p2['bright_follow']:.2f}\nfaint {p2['faint_follow']:.2f}\u2192{s2['faint_follow']:.2f}", ha="center", va="center", fontsize=6.5, color=INK, linespacing=1.15)
     ax_s2.text(0.04, 0.04, f"field n={p2['population']} objects \u00b7 generating prevalence \u03b8 = {p2['prevalence']:.2f} \u00b7 weighted vs raw fraction", fontsize=7.2, color=INK)
     ax2 = fig.add_axes([0.590, 0.33, 0.31, 0.16])
     g2 = [sec_rest["gain"][0], sec_stress["gain"][0], sec_mech["gain"][0]]
@@ -912,7 +921,7 @@ def cover(record):
     # footer
     fig.lines.append(plt.Line2D([0.035, 0.965], [0.122, 0.122], transform=fig.transFigure, color=RULE, linewidth=1.0))
     fig.text(0.035, 0.090, f"Synthetic paired worlds only \u00b7 n={pri_stress['n']} prospective fresh labels per study (mechanism, stress, restored) \u00b7 no empirical validation claimed", fontsize=8.0, color=INK)
-    fig.text(0.035, 0.054, "Source: evidence/public-summary.json; study design records; exploratory grids \u00b7 graphical abstract generated from committed JSON", fontsize=7.6, color=MUTED)
+    fig.text(0.035, 0.054, "Source: evidence/public-summary.json; study design records \u00b7 graphical abstract generated from committed JSON", fontsize=7.6, color=MUTED)
     save_rgb(fig, FIG / "cover.png")
 
 
