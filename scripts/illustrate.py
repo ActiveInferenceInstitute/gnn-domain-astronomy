@@ -231,7 +231,7 @@ def plate_one():
     inset.set_yticks(ys, [c[0] for c in contrasts], fontsize=8.8)
     inset.set_xlim(-0.25, 0.15)
     inset.set_ylim(-0.55, 1.65)
-    inset.set_xlabel("ordinary log-loss contrast, 1.96 world SE", fontsize=8.4)
+    inset.set_xlabel("ordinary log-loss contrast, 1.96 world SE\n(negative favors Deadline)", fontsize=8.0)
     inset.tick_params(axis="both", labelsize=8.2, length=0)
     inset.grid(axis="x", color=GRID, lw=0.7)
     inset.set_axisbelow(True)
@@ -908,7 +908,7 @@ def cover(record):
     ax2.axvline(0, color=MUTED, lw=1)
     for y, g, e, c, m in ((2, g2[0], e2[0], BLUE, "D"), (1, g2[1], e2[1], ORANGE, "o"), (0, g2[2], e2[2], TEAL, "s")):
         ax2.errorbar([g], [y], xerr=[1.96 * e], fmt=m, color=c, capsize=3, lw=1.8, ms=6.2)
-        ax2.text(g, y + 0.30, f"{fmt(g, 3)}", va="bottom", ha="center", fontsize=7.9, color=c, family="DejaVu Sans Mono")
+        ax2.text(g, y + 0.30, f"{fmt(g, 3)} (SE {e:.5f})", va="bottom", ha="center", fontsize=7.9, color=c, family="DejaVu Sans Mono")
     ax2.set_yticks([2, 1, 0], ["restored", "stress", "mechanism"], fontsize=8.0)
     ax2.set_xlim(0, 0.019)
     ax2.set_ylim(-0.65, 2.85)
@@ -937,13 +937,13 @@ def plate_records():
     caption1 = (
         "Class-balanced log loss averages slow- and fast-class loss with equal weight across 10 matched synthetic worlds "
         f"(fast n={fast}, slow n={slow} terminal decisions). Lower values are better; the inset shows paired ordinary log-loss "
-        "contrasts against Deadline with 1.96 world standard errors."
+        "contrasts against Deadline with 1.96 world standard errors; negative values favor Deadline."
     )
     alt1 = (
         f"Lollipop chart of class-balanced log loss in nats per source across 10 matched worlds (3 sources/world): "
         + ", ".join(f"{n} {fmt(v, 5)}" for n, v in zip(labels1, values1))
         + f". Paired ordinary log-loss contrasts versus Deadline: {contrasts[0][0]} {fmt(contrasts[0][1], 4)} (1.96 SE {fmt(1.96 * contrasts[0][2], 4)}) and "
-        f"{contrasts[1][0]} {fmt(contrasts[1][1], 4)} (1.96 SE {fmt(1.96 * contrasts[1][2], 4)})."
+        f"{contrasts[1][0]} {fmt(contrasts[1][1], 4)} (1.96 SE {fmt(1.96 * contrasts[1][2], 4)}); negative values favor Deadline."
     )
     caption2 = (
         f"Recall of the fast class counts recovered fast sources among {fast_total} fast-source terminal decisions across 10 matched synthetic worlds. "
