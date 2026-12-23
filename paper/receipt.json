@@ -1,5 +1,5 @@
 {
-  "source_sha256": "d0d3b04ad3fa75a7b42dcff6859001541fb4b90abcd7ce35d804e63000a7fdeb",
+  "source_sha256": "4a0e115c0f7e1a27075135c0d340fa58d8e71bd1975bf678377a3073cd6ee221",
   "formal_blocks": {
     "def:decision-window": "Definition 1",
     "prop:transient-conditional-retry": "Proposition 1",
@@ -17,10 +17,10 @@
   "domain_proof_sha256": "a9a31b9601bf2636d97675ae081c1b7186c6fd1ee8fb708ee662835cb07fcdbc",
   "market_sha256": "42fbb2363743247b679660475cb113679068c6b6efe13983fcd4b5311e86f0f2",
   "integration_sha256": "6a4cd58df8ddbc0a9db549c2fac62fd6f783454464f060857e4d339b44af50b1",
-  "offline_sha256": "b41aa3d776695fe6029092d2d083699f2651485836b3352391ea199737fa55ce",
+  "offline_sha256": "6b7a7834f96ee7ed6e42539eb12cd13b4a3f7cca0fb96a84c043f1c4f61633a2",
   "figures": 12,
-  "mathml": 112,
-  "pages": 32,
+  "mathml": 113,
+  "pages": 33,
   "numbered_equations": {
     "weather-transition": "1",
     "transient-release-filter": "2",
@@ -40,8 +40,8 @@
   "model_study_sha256": "7ef0ef92bc34aeee0d39a8c5040d629dbcb08884630432ddea716fd2c72ecc58",
   "acquisition_sha256": "cfa2839c9293c987b831a4010a13d79a44e03950ca4e5806983c4ce2e4c5b068",
   "internal_links": 112,
-  "commit": "b44af75a83fea757905cbc801cf8cec20e14d98d",
-  "pdf_sha256": "72b2cb37e41260c6779bb7c6de3dae21d62008348e40c1aab5f8e63cfe5e3ab2",
+  "commit": "623a250b85c03a7d60a6e14ac96c2ab167fa0230",
+  "pdf_sha256": "2c87a7574db8930317deeabdeb7649be04bbb4e934c7efe40efe5dff3b994b98",
   "pilot_sha256": "d4a90d1c80d46004b2176e01f21ae11453a475eaddda6a4a67f370a4ff98287d",
   "robustness_sha256": "69a35ac3fc6f1503aa423f63ca40f352608f192cf19fa9679ec4c5c1a78ced6f"
 }
