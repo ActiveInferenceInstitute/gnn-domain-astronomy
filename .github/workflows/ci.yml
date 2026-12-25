@@ -12,14 +12,15 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-# Platform note: this workflow uses the standard Ubuntu runner only; the
-# offline suite and reference check are pure Python and require no macOS or
-# GPU/Julia-specific steps. Any future native-backend qualification should be
-# added as a separate explicit job.
+# Platform note: the committed evidence reproduces byte-for-byte on macOS
+# arm64; the Linux runner recomputes it with last-digit differences in
+# evidence/extension.json and the model study, so this job runs on
+# macos-latest where the recorded bytes were produced, matching the sibling
+# gnn-domain-* reference workflows.
 jobs:
   reference:
     name: reference (offline replay)
-    runs-on: ubuntu-24.04
+    runs-on: macos-latest
     timeout-minutes: 15
     strategy:
       fail-fast: false
