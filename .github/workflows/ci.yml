@@ -30,6 +30,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.13.12"
@@ -38,3 +39,23 @@ jobs:
         run: uv lock --check
       - name: Offline replay, publication and evidence suite
         run: PYTHON="$(uv python find '${{ matrix.python-version }}')" sh run.sh check
+      - name: Verify registered ancestry and evidence
+        run: |
+          PYTHON="$(uv python find '${{ matrix.python-version }}')"
+          export PYTHON
+          ancestry="$(sh run.sh round ancestry --all)"
+          printf '%s\n' "$ancestry"
+          "$PYTHON" -c '
+          import json
+          import sys
+
+          labels = [json.loads(line)["labels"] for line in sys.argv[1].splitlines()]
+          if labels != [512, 512]:
+              sys.exit(f"Expected 512 labels for each registered study, got {labels}")
+          ' "$ancestry"
+          sh run.sh round verify --all
+      - name: Round protocol regressions
+        run: |
+          PYTHON="$(uv python find '${{ matrix.python-version }}')"
+          export PYTHON
+          PYTHONPATH=public_core:vendor:. "$PYTHON" -m unittest gnn_round.test_round -v

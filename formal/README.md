@@ -2,7 +2,7 @@
 
 How much is a reserved retry worth when neighboring exposures can fail together?
 
-The paper-specific module `Domain.lean` uses `FepSketches.finite_information`. The checked declarations are `retry_information_contrast`, `fixed_marginals`, `changed_branch`.
+The paper-specific module `Domain.lean` uses `FepSketches.finite_information`. The checked declarations are `retry_information_contrast`, `fixed_marginals`, `changed_branch`, `clear_given_outage` and `nonnegative_retry_option`.
 
 The empirical scope of the executable check is narrower than a claim about real-world performance. This compares two fixed branch rules for equal-cost g-band visits. The weather law is class-independent and common across targets, and the second decision uses only acquisition status.
 
