@@ -8,4 +8,6 @@ From this repository with the exact upstream checkout available, run
 python3 -I bind.py ../Generalized_Notation_Notation
 ```
 
-For an intentional parameter edit, run the same command with `--write`, inspect the [record](../models/record.json) diff and recompute the independent expected values before editing tests. The offline replay is run manually with `sh run.sh check`; it is not automated in CI. A parsed equation is documentation until a tested adapter implements it. The complete pipeline and other backends have separate qualification requirements.
+For an intentional parameter edit, run the same command with `--write`, inspect the [record](../models/record.json) diff and recompute the independent expected values before editing tests. The `reference` job in `.github/workflows/ci.yml` exercises offline replay, not the upstream parser. A parsed equation is documentation until a tested adapter implements it. The complete pipeline and other backends have separate qualification requirements.
+
+The study model records in `studies/primary/` and `studies/second/` (`binding.json` and `model.record.json`) were produced with historical GNN reader commit `65363ceda82a1ee5e048e307bef96078de625829` (version 2026.12.12). That commit is distinct from the current v6.0.0 pin `574a43ed25670d52e1e6c0a8418ab25cb2f47041`, and its parser files are not part of `models/binding.json`. Both study `binding.json` files are pinned in their prospective protocols, so re-parsing under the current reader would change frozen hashes and require a new dated protocol.

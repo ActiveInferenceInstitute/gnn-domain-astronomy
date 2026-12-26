@@ -24,8 +24,8 @@ The deadline rule recursively enumerates each affordable plan, taking visibility
 Replay the default policy and independently verify its results.
 
 ```sh
-PYTHON=python3.13 sh run.sh
-PYTHON=python3.12 sh run.sh
+PYTHON=python3.14 sh run.sh
+PYTHON=python3.15 sh run.sh
 python3 experiment.py --config fixtures/small.json --seed 17 --output output/run-17.json
 python3 tests/independent_scorer.py fixtures/small.json output/run-17.json output/run-17.evaluator.json
 python3 scripts/paper_data.py
@@ -36,6 +36,8 @@ Negative natural log probability scores forecasts. The class-balanced pilot scor
 ## Independent GNN reader check
 
 For the source check, set `GNN` to the standalone Generalized Notation Notation checkout at `574a43ed25670d52e1e6c0a8418ab25cb2f47041`. Run `python3 -I bind.py "$GNN"` for the original v1 control and `python3 -I scripts/verify_model.py "$GNN"` for the new domain declaration. Each command authenticates the parser files against the repository pin before loading them. The domain record in `models/domain-reader.json` captures source digest, declared axes, parameter names and connection count. Parsing establishes the declared graph structure. Tests and independent calculations separately exercise the executable semantics.
+
+The linked study model records (`studies/primary/binding.json`, `studies/second/binding.json`, and their matching `model.record.json` files) were produced with GNN reader commit `65363ceda82a1ee5e048e307bef96078de625829` (version 2026.12.12). This is a historical record-reader revision, not the current v6.0.0 repository pin `574a43ed25670d52e1e6c0a8418ab25cb2f47041`; its parser subset is not covered by `models/binding.json`. Because those records are frozen in both prospective protocols, re-parsing them under the current pin would change binding and model hashes and would require a new dated protocol. They remain documented provenance records rather than first-class checks under the current pin.
 
 ## From passive readings to contingent acquisition
 
