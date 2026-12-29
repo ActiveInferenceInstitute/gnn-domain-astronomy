@@ -14,7 +14,11 @@ When do contingent and rolling schedules diverge under exposure caps and release
 
 Compare schedules that allow later choices to depend on weather and measurements released by that time. The score measures classification, abstention and exposure loss per queue. Lower raw scores are better.
 
-[Design](studies/primary/discussion.md) · [GNN model](studies/primary/model.gnn.md) · [Operators](studies/primary/operators.py) · [Settings](settings/primary.json) · [Earlier results](evidence/primary.json) · [Validation results](evidence/validation-primary.json)
+[Design](studies/primary/discussion.md) · [GNN model](studies/primary/model.gnn.md) · [Sequential operators](studies/primary/sequential.py) · [Frozen operators](studies/primary/operators.py) · [Settings](settings/primary.json) · [Earlier results](evidence/primary.json) · [Validation results](evidence/validation-primary.json)
+
+For new policy work, run the [sequential trace](examples/README.md) with `python3.15 examples/trace.py primary`. It shows the current weather and delivers a single reading for the selected source when a clear exposure reaches its release time. Each arm has its own input digest.
+
+The frozen replay supplies future weather and potential readings of both sources at every clear eligible slot in the initial observation. The original policies restrict which fields they use, but the shared input digest covers the whole packet. Keep the original commands for reproducing the archived results.
 
 ## Transient prevalence under spectroscopic selection
 
@@ -24,7 +28,7 @@ Inverse inclusion weights correct dependence of spectroscopic follow-up on class
 
 [Design](studies/second/discussion.md) · [GNN model](studies/second/model.gnn.md) · [Operators](studies/second/operators.py) · [Settings](settings/second.json) · [Earlier results](evidence/second.json) · [Validation results](evidence/validation-second.json)
 
-Both studies use paired synthetic worlds. Keep their units separate. Each policy acts on the observations it can access by the decision deadline. The evaluator can use hidden states when scoring those choices. A tied score can arise even when the actions differ.
+Both studies use paired synthetic worlds. Keep their units separate. The evaluator can use hidden states when scoring choices. A tied score can arise even when the actions differ.
 
 [Research context](studies/synthesis.md) · [Formal assumptions](formal/README.md) · [Shared methods](https://github.com/ActiveInferenceInstitute/gnn-research) · [Independent checks](https://github.com/ActiveInferenceInstitute/gnn-benchmarks)
 
