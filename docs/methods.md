@@ -10,6 +10,8 @@ A telescope starts at most one attempt per window. Every attempt costs the confi
 
 ## Public event order
 
+For a decoded pre-action record, use the [opt-in parsing example](api/index.md#public-history-and-decisions). Pass a dictionary with exactly `window`, `remaining_minutes` and `observations`. Use a list or tuple of photometry dictionaries for earlier attempts, in strictly increasing window order. The example checks container and numeric types before calling the original parsers. Replay uses the original parsers directly.
+
 1. Construct a public view with the current window, remaining exposure minutes and validated photometry from previous attempts. The configuration supplies known visibility, the model and timing. The public interface rejects unexpected fields and disallows photometry from the current or future windows.
 2. Compute a choice from the pre-action view and record it with the window's start minute. If the best next feasible action is later, wait. Otherwise validate the current selected exposure against visibility, slot capacity and remaining minutes. Log its full charge before fetching its outcome.
 3. Reveal exactly the selected public record with its timestamp, band, source ID, uncertainty, outcome, and bin limits. Charge its budget even for a missing acquisition. Advance the clock by one window for either a wait or an attempt.
